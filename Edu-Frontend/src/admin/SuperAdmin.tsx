@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Building2, Copy, ExternalLink, Eye, Globe, KeyRound, LogOut, Monitor, Plus, RefreshCw, Save, Shield, Smartphone, Trash2, Users, X } from 'lucide-react';
+import { BookOpen, Building2, Copy, ExternalLink, Eye, Globe, KeyRound, LogOut, Monitor, Plus, RefreshCw, Save, Shield, Smartphone, Trash2, Users, X } from 'lucide-react';
 import Admin, { configs, type ActionPerm, type Resource } from './Admin';
 import './admin.css';
 
@@ -51,7 +51,7 @@ export default function SuperAdmin() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const [viewMode, setViewMode] = useState<'colleges' | Resource>('colleges');
+  const [viewMode, setViewMode] = useState<'colleges' | Resource | 'lms'>('colleges');
   const [tenants, setTenants] = useState<TenantRow[]>([]);
   const [modules, setModules] = useState<CatalogModule[]>([]);
   const [sections, setSections] = useState<CatalogSection[]>([]);
@@ -421,6 +421,9 @@ export default function SuperAdmin() {
             </button>
           );
         })}
+        <a href="/lms/dashboard" className="side-link">
+          <BookOpen size={18} /> Library LMS
+        </a>
 
         <div className="side-bottom">
           <a href={`/?tenant=${encodeURIComponent(masterSlug)}`} target="_blank" rel="noreferrer" className="side-link">← View master site</a>
@@ -428,7 +431,28 @@ export default function SuperAdmin() {
         </div>
       </aside>
 
-      {viewMode !== 'colleges' ? (
+      {viewMode === 'lms' ? (
+        <main className="admin-main" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <header className="admin-top">
+            <div>
+              <span className="eyebrow">LIBRARY MANAGEMENT SYSTEM ({masterSlug})</span>
+              <h1>Library LMS Admin Panel</h1>
+            </div>
+            <div className="admin-actions">
+              <a href="/lms/login" target="_blank" rel="noreferrer" className="admin-primary" style={{ textDecoration: 'none' }}>
+                <ExternalLink size={16} /> Open LMS in New Tab
+              </a>
+            </div>
+          </header>
+          <section className="data-card" style={{ flex: 1, padding: 0, overflow: 'hidden', minHeight: '78vh' }}>
+            <iframe
+              src="/lms/dashboard"
+              title="Library LMS Admin Panel"
+              style={{ width: '100%', height: '78vh', border: 0, display: 'block' }}
+            />
+          </section>
+        </main>
+      ) : viewMode !== 'colleges' ? (
         <Admin
           embeddedToken={token}
           embeddedTenantSlug={masterSlug}

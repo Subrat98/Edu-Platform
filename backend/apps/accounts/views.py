@@ -76,6 +76,60 @@ class LoginView(APIView):
         return response
 
 
+class PlatformSsoView(APIView):
+    """POST /api/lms/auth/sso/ — exchanges a Super Admin / College Admin JWT for an LMS session."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        from rest_framework_simplejwt.authentication import JWTAuthentication
+        from apps.core.choices import Role, UserStatus
+        from apps.members.models import Member, MemberDepartment
+
+        auth_res = JWTAuthentication().authenticate(request)
+        if not auth_res:
+            return Response({"detail": "Platform/Admin token required."}, status=status.HTTP_401_UNAUTHORIZED)
+        platform_user, _ = auth_res
+        if not (platform_user.is_superuser or platform_user.is_staff):
+            return Response({"detail": "Admin privileges required."}, status=status.HTTP_403_FORBIDDEN)
+
+        lms_user, created = User.objects.get_or_create(
+            username=platform_user.username,
+            defaults={
+                "name": platform_user.get_full_name() or platform_user.username,
+                "email": platform_user.email or "",
+                "role": Role.ADMIN,
+                "status": UserStatus.ACTIVE,
+            },
+        )
+        if created:
+            lms_user.set_unusable_password()
+            lms_user.save(update_fields=["password"])
+        if not lms_user.member:
+            member_rec, _ = Member.objects.get_or_create(
+                roll_number=lms_user.username,
+                defaults={
+                    "member_id": f"MEM-{lms_user.username.upper()}",
+                    "name": lms_user.name,
+                    "role": Role.ADMIN,
+                    "department": MemberDepartment.ADMINISTRATION,
+                    "email": lms_user.email or f"{lms_user.username}@ourcollege.edu.in",
+                    "phone": "9876543210",
+                },
+            )
+            lms_user.member = member_rec
+            lms_user.save(update_fields=["member"])
+
+        refresh = RefreshToken.for_user(lms_user)
+        refresh["role"] = lms_user.role
+        access = refresh.access_token
+        access["role"] = lms_user.role
+        response = Response({"access": str(access), "user": UserSerializer(lms_user).data})
+        _set_refresh_cookie(response, str(refresh))
+        return response
+
+
 class RefreshView(APIView):
     """POST /api/auth/refresh/ — rotates the access token from the HttpOnly
     refresh cookie (never from the request body)."""

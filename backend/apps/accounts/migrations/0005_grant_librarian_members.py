@@ -5,16 +5,16 @@ from apps.core.choices import Action, Module, Role
 
 def grant_members_permissions(apps, schema_editor):
     PermissionMatrixEntry = apps.get_model("accounts", "PermissionMatrixEntry")
-    PermissionMatrixEntry.objects.filter(
+    PermissionMatrixEntry.objects.using(schema_editor.connection.alias).filter(
         role=Role.STAFF.value,
         module=Module.MEMBERS.value,
     ).delete()
-    PermissionMatrixEntry.objects.filter(
+    PermissionMatrixEntry.objects.using(schema_editor.connection.alias).filter(
         role=Role.LIBRARIAN.value,
         module=Module.MEMBERS.value,
         action__in=[Action.CREATE.value, Action.EDIT.value, Action.DELETE.value],
     ).delete()
-    PermissionMatrixEntry.objects.get_or_create(
+    PermissionMatrixEntry.objects.using(schema_editor.connection.alias).get_or_create(
         role=Role.LIBRARIAN.value,
         module=Module.MEMBERS.value,
         action=Action.VIEW.value,
@@ -23,7 +23,7 @@ def grant_members_permissions(apps, schema_editor):
 
 def revoke_members_permissions(apps, schema_editor):
     PermissionMatrixEntry = apps.get_model("accounts", "PermissionMatrixEntry")
-    PermissionMatrixEntry.objects.filter(
+    PermissionMatrixEntry.objects.using(schema_editor.connection.alias).filter(
         role=Role.LIBRARIAN.value,
         module=Module.MEMBERS.value,
     ).delete()

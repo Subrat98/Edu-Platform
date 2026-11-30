@@ -59,6 +59,12 @@ class User(AbstractBaseUser, PermissionsMixin):
     member = models.OneToOneField(
         "members.Member", on_delete=models.SET_NULL, null=True, blank=True, related_name="user"
     )
+    groups = models.ManyToManyField(
+        "auth.Group", blank=True, related_name="lms_user_set", related_query_name="lms_user"
+    )
+    user_permissions = models.ManyToManyField(
+        "auth.Permission", blank=True, related_name="lms_user_permissions_set", related_query_name="lms_user"
+    )
     # Set when a student account is auto-provisioned with a random password
     # (see accounts.services.ensure_student_user_for_member) or an admin
     # resets a password on someone's behalf — forces a change-password step

@@ -164,7 +164,12 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
         )
         alias = f'tenant_{tenant.pk}'
         configure_tenant_database(alias, db_name)
-        call_command('migrate', database=alias, interactive=False, verbosity=0)
+        from tenants.db_context import reset_current_tenant_db, set_current_tenant_db
+        tok = set_current_tenant_db(alias)
+        try:
+            call_command('migrate', database=alias, interactive=False, verbosity=0)
+        finally:
+            reset_current_tenant_db(tok)
 
         User = get_user_model()
         user, created = User.objects.using('default').get_or_create(

@@ -39,10 +39,26 @@ DEMO_STUDENT_PASSWORD = "student123"
 
 
 class Command(BaseCommand):
-    help = "Seeds demo staff/admin/student accounts for local development."
+    help = "Seeds demo staff/admin/student accounts for a tenant."
 
-    @transaction.atomic
+    def add_arguments(self, parser):
+        parser.add_argument("--slug", default="our-college", help="Tenant slug (default: our-college)")
+
     def handle(self, *args, **options):
+        from tenants.models import Tenant
+        from tenants.db_context import configure_tenant_database, reset_current_tenant_db, set_current_tenant_db
+
+        tenant = Tenant.objects.using("default").get(slug=options["slug"])
+        alias = f"tenant_{tenant.pk}"
+        configure_tenant_database(alias, tenant.database_name)
+        tok = set_current_tenant_db(alias)
+        try:
+            with transaction.atomic(using=alias):
+                self._seed(options)
+        finally:
+            reset_current_tenant_db(tok)
+
+    def _seed(self, options):
         for account in DEMO_STAFF_ACCOUNTS:
             user, created = User.objects.get_or_create(
                 username=account["username"],

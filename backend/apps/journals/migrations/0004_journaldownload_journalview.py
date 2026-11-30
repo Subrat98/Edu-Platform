@@ -9,7 +9,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('journals', '0003_journal_view_count'),
-        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+        ('accounts', '0001_initial'),
     ]
 
     operations = [
@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('downloaded_at', models.DateTimeField(auto_now_add=True)),
                 ('journal', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='user_downloads', to='journals.journal')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='journal_downloads', to=settings.AUTH_USER_MODEL)),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='journal_downloads', to='accounts.user')),
             ],
             options={
                 'constraints': [models.UniqueConstraint(fields=('journal', 'user'), name='unique_journal_user_download')],
@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('viewed_at', models.DateTimeField(auto_now_add=True)),
                 ('journal', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='user_views', to='journals.journal')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='journal_views', to=settings.AUTH_USER_MODEL)),
+                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='journal_views', to='accounts.user')),
             ],
             options={
                 'constraints': [models.UniqueConstraint(fields=('journal', 'user'), name='unique_journal_user_view')],
