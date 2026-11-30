@@ -13,6 +13,7 @@ export function SiteHeader(){
   const [navItems,setNavItems]=useState<NavItem[]>(staticNavigation);
   const [hasApiMenu,setHasApiMenu]=useState(false);
   const [collegeName,setCollegeName]=useState('OUR COLLEGE');
+  const [branding,setBranding]=useState<{logoUrl?:string;naacImageUrl?:string;rightImage1Url?:string;rightImage2Url?:string}>({});
   const [allowedResources,setAllowedResources]=useState<string[]|null>(null);
   const allBarItems=useMemo(()=>{
     const seen=new Set(navItems.map(i=>i.label.trim().toLowerCase()));
@@ -67,10 +68,12 @@ export function SiteHeader(){
     Promise.all([
       fetch(`${API}/menu-sections/`, {headers}).then(r=>r.ok?r.json():null),
       fetch(`${API}/pages/`, {headers}).then(r=>r.ok?r.json():null),
-      fetch(`${API}/tenant-config/`, {headers}).then(r=>r.ok?r.json():null)
-    ]).then(([secData, pagesData, cfgData])=>{
+      fetch(`${API}/tenant-config/`, {headers}).then(r=>r.ok?r.json():null),
+      fetch(`${API}/pages/site-branding/`, {headers}).then(r=>r.ok?r.json():null)
+    ]).then(([secData, pagesData, cfgData, brandData])=>{
       if(cfgData?.name) setCollegeName(cfgData.name);
       if(Array.isArray(cfgData?.permissions?.resources)) setAllowedResources(cfgData.permissions.resources);
+      if(brandData?.content){try{setBranding(JSON.parse(brandData.content))}catch{}}
       if(!secData) return;
       const rawSections = Array.isArray(secData) ? secData : (secData.results || []);
       if(!rawSections.length) return;
@@ -132,7 +135,8 @@ export function SiteHeader(){
         }
         const firstChildHref = children?.[0]?.children?.[0]?.href || (children?.[0]?.href && children[0].href !== '#' ? children[0].href : undefined);
         const defaultHref = directPage ? `/${sec.slug}/${directPage.slug}` : (firstChildHref || (sec.slug === 'home' ? '/' : `/${sec.slug}`));
-        const resolvedHref = secSlugNorm === 'administration' && (!sec.link || sec.link === '/administration/overview') ? defaultHref : (sec.link || defaultHref);
+        const staleLinks = new Set(['/administration/overview', '/academics/overview', '/admission/ug', '/examination']);
+        const resolvedHref = (directPage && (!sec.link || staleLinks.has(sec.link))) ? `/${sec.slug}/${directPage.slug}` : (secSlugNorm === 'administration' && (!sec.link || sec.link === '/administration/overview') ? defaultHref : (sec.link || defaultHref));
         return {
           label: sec.title,
           slug: sec.slug,
@@ -172,12 +176,12 @@ export function SiteHeader(){
       <select className="lang-select" aria-label="Select language" defaultValue="en"><option value="en">English</option><option value="or">ଓଡ଼ିଆ</option></select>
     </div></div>
     <header className="brand-header"><div className="container brand-inner">
-      <Link to="/" className="brand-mark" aria-label={`${collegeName} home`}><img className="brand-logo" src="/logo.png" alt={`${collegeName} logo`}/><span className="brand-copy"><strong>{collegeName.toUpperCase()}</strong><b lang="or">ଆମ କଲେଜ</b><small>Cuttack, Odisha</small></span></Link>
+      <Link to="/" className="brand-mark" aria-label={`${collegeName} home`}><img className="brand-logo" src={branding.logoUrl||'/logo.png'} alt={`${collegeName} logo`}/><span className="brand-copy"><strong>{collegeName.toUpperCase()}</strong><b lang="or">ଆମ କଲେଜ</b><small>Cuttack, Odisha</small></span></Link>
       <div className="brand-right">
-        <div className="accreditation"><span> A+ </span><small>NAAC ACCREDITED</small></div>
+        {branding.naacImageUrl?<img className="brand-right-img" src={branding.naacImageUrl} alt="NAAC Accreditation"/>:<div className="accreditation"><span> A+ </span><small>NAAC ACCREDITED</small></div>}
         <span className="brand-divider"/>
-        <div className="gov-badge"><Shield size={26}/><span><small>Affiliated Department</small><small>State Government</small></span></div>
-        <div className="scheme-badge" aria-hidden="true"><small>Scheme</small><b>LOGO</b></div>
+        {branding.rightImage1Url?<img className="brand-right-img" src={branding.rightImage1Url} alt="Header badge 1"/>:<div className="gov-badge"><Shield size={26}/><span><small>Affiliated Department</small><small>State Government</small></span></div>}
+        {branding.rightImage2Url?<img className="brand-right-img" src={branding.rightImage2Url} alt="Header badge 2"/>:<div className="scheme-badge" aria-hidden="true"><small>Scheme</small><b>LOGO</b></div>}
         <button className="mobile-menu" onClick={()=>setDrawer(true)} aria-label="Open navigation"><Menu/></button>
       </div>
     </div></header>

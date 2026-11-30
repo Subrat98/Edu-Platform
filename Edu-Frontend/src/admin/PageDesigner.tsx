@@ -378,7 +378,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                     <input placeholder="Banner Heading" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <input placeholder="Banner Subtitle" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} />
                     <div className="img-upload-row">
-                      <input placeholder="Image URL (or upload)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
+                      <input placeholder="Banner Image URL (Recommended: 1800 × 600 px)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
                       <label className="upload-btn">
                         <Upload size={13} /> {uploadingId === blk.id ? 'Uploading…' : 'Upload'}
                         <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url })); }} />
@@ -407,7 +407,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                 {blk.type === 'image' && (
                   <div className="block-fields">
                     <div className="img-upload-row">
-                      <input placeholder="Image URL (or upload)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
+                      <input placeholder="Banner Image URL (Recommended: 1800 × 600 px)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
                       <label className="upload-btn">
                         <Upload size={13} /> {uploadingId === blk.id ? 'Uploading…' : 'Upload'}
                         <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url })); }} />

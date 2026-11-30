@@ -8,7 +8,8 @@ function Breadcrumb(){return <div className="breadcrumb"><Link to="/">Home</Link
 export function GenericPage(){
   const loc=useLocation(),params=useParams();
   const path=loc.pathname.split('/').filter(Boolean);
-  const slug=decodeURIComponent(path[path.length-1]||'overview');
+  const rawSlug=decodeURIComponent(path[path.length-1]||'overview');
+  const slug=(rawSlug==='overview'&&path[0]&&path[0]!=='about')?`${path[0]}-overview`:(['admission','examination'].includes(path[0])&&path.length===1)?`${path[0]}-overview`:rawSlug;
   const [apiPage,setApiPage]=useState<{title:string;content:string;meta_description?:string}|null>(null);
   useEffect(()=>{
     setApiPage(null);
