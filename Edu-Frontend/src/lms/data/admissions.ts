@@ -12,7 +12,7 @@ export interface AdmissionStep {
 
 export const ADMISSION_STEPS: AdmissionStep[] = [
   { step: 1, title: 'Online Registration', description: 'Register on the state e-admission portal (SAMS Odisha) with your +2 roll number and basic details.' },
-  { step: 2, title: 'Choice Filling', description: 'List Pathani Samanta College and your preferred honours/general programmes in order of preference.' },
+  { step: 2, title: 'Choice Filling', description: 'List Our College and your preferred honours/general programmes in order of preference.' },
   { step: 3, title: 'Merit Selection', description: 'Seats are allotted by merit list based on +2 marks and category reservation norms.' },
   { step: 4, title: 'Document Verification', description: 'Visit the college with original mark sheets, certificates and photographs for in-person verification.' },
   { step: 5, title: 'Fee Payment & Confirmation', description: 'Pay the admission fee online or at the college counter to confirm your seat.' },

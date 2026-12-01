@@ -24,7 +24,7 @@ export function Sidebar({ navItems, collapsed, onToggle, subtitle = 'Library Man
         </div>
         {!collapsed && (
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">Pathani Samanta College</p>
+            <p className="truncate text-sm font-semibold leading-tight">Our College</p>
             <p className="truncate text-xs text-white/60">{subtitle}</p>
           </div>
         )}
@@ -44,10 +44,11 @@ export function Sidebar({ navItems, collapsed, onToggle, subtitle = 'Library Man
               <NavLink
                 to={item.path}
                 end={item.end}
+                style={({ isActive }) => (isActive ? { color: '#1f3a6e' } : undefined)}
                 className={({ isActive }) =>
                   cn(
                     'relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                    isActive ? 'bg-white text-primary-600' : 'text-white/80 hover:bg-white/10 hover:text-white',
+                    isActive ? 'bg-white text-[#1f3a6e] font-semibold' : 'text-white/80 hover:bg-white/10 hover:text-white',
                   )
                 }
                 title={collapsed ? item.label : undefined}

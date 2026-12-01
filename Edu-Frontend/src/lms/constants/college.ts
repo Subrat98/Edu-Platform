@@ -1,6 +1,6 @@
 export const COLLEGE = {
-  name: 'Pathani Samanta College',
-  nameOdia: 'ପଠାଣି ସାମନ୍ତ ମହାବିଦ୍ୟାଳୟ',
+  name: 'Our College',
+  nameOdia: 'ଆମ କଲେଜ',
   shortName: 'PSC',
   location: 'Khandapara, Nayagarh District, Odisha',
   locationOdia: 'ଖଣ୍ଡପଡ଼ା, ନୟାଗଡ଼',

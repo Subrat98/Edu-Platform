@@ -47,9 +47,36 @@ function CampusSlideshow() {
 
 export function AuthLayout() {
   const site = COLLEGE;
+  let custom: { logoUrl?: string; name?: string; nameOdia?: string; location?: string; tagline?: string; bgImages?: string[]; bgImageUrl?: string; footerText?: string } = {};
+  try {
+    const raw = localStorage.getItem('lms_login_branding');
+    if (raw) custom = JSON.parse(raw);
+  } catch { /* ignore */ }
+  const customSlides = custom.bgImages?.length ? custom.bgImages : (custom.bgImageUrl ? [custom.bgImageUrl] : []);
+  const logoSrc = custom.logoUrl || emblemUrl;
+  const displayName = custom.name || site.name;
+  const displayOdia = custom.nameOdia !== undefined ? custom.nameOdia : [site.nameOdia, site.locationOdia].filter(Boolean).join(', ');
+  const displayLoc = custom.location || site.location;
+  const displayTagline = custom.tagline || site.tagline;
+  const displayFooter = custom.footerText || 'Library Management System — Our College';
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-primary-900">
-      <CampusSlideshow />
+      {customSlides.length > 0 ? (
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-primary-900">
+          {customSlides.map((src, i) => (
+            <img
+              key={src + i}
+              src={src}
+              alt=""
+              className={customSlides.length > 1 ? 'auth-slide absolute inset-0 h-full w-full object-cover' : 'absolute inset-0 h-full w-full object-cover'}
+              style={customSlides.length > 1 ? { animationDuration: `${customSlides.length * SLIDE_SECONDS}s`, animationDelay: `${i * SLIDE_SECONDS}s` } : undefined}
+            />
+          ))}
+          <div className="absolute inset-0 bg-primary-900/80" />
+        </div>
+      ) : (
+        <CampusSlideshow />
+      )}
 
       {/* Home button redirecting to the landing page */}
       {/* <div className="absolute top-4 left-4 z-20 sm:top-6 sm:left-6 lg:top-8 lg:left-8">
@@ -64,15 +91,17 @@ export function AuthLayout() {
       <div className="relative mx-auto grid min-h-screen w-full max-w-6xl content-center items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="text-center text-white lg:text-left">
           <div className="mx-auto mb-4 inline-flex rounded-2xl bg-white p-2.5 shadow-lg lg:mx-0">
-            <img src={emblemUrl} width={66} height={80} alt="" className="h-14 w-auto lg:h-20" />
+            <img src={logoSrc} width={66} height={80} alt="" className="h-14 w-auto lg:h-20" />
           </div>
-          <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">{site.name}</h1>
-          <p lang="or" className="mt-1.5 text-sm text-white sm:text-base lg:text-lg">
-            {[site.nameOdia, site.locationOdia].filter(Boolean).join(', ')}
-          </p>
-          <p className="mt-1 text-sm text-white">{site.location}</p>
+          <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">{displayName}</h1>
+          {displayOdia && (
+            <p lang="or" className="mt-1.5 text-sm text-white sm:text-base lg:text-lg">
+              {displayOdia}
+            </p>
+          )}
+          <p className="mt-1 text-sm text-white">{displayLoc}</p>
           <span aria-hidden className="mx-auto mt-5 block h-1 w-16 rounded-full bg-gold-500 lg:mx-0" />
-          <p className="mt-5 hidden max-w-md text-lg leading-relaxed text-white lg:block">{site.tagline}</p>
+          <p className="mt-5 hidden max-w-md text-lg leading-relaxed text-white lg:block">{displayTagline}</p>
           <p className="mt-4 inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm lg:mt-6">
             Library Management System
           </p>
@@ -85,7 +114,7 @@ export function AuthLayout() {
         </div>
 
         <p className="text-center text-xs text-white/80 lg:col-span-2">
-          Library Management System — demo build · Background pictures are illustrative artwork
+          {displayFooter}
         </p>
       </div>
     </div>

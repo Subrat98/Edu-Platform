@@ -36,7 +36,7 @@ const PAGE_TITLES: [string, string][] = [
 
 function resolveTitle(pathname: string): string {
   const match = PAGE_TITLES.find(([path]) => pathname === path || pathname.startsWith(`${path}/`));
-  return match?.[1] ?? 'Pathani Samanta College LMS';
+  return match?.[1] ?? 'Our College LMS';
 }
 
 export function AdminLibrarianLayout() {
@@ -93,7 +93,7 @@ export function AdminLibrarianLayout() {
           <Outlet />
         </main>
         <footer className="no-print px-4 pb-4 text-center text-xs text-secondary-500 sm:px-6">
-          Demo data only — not connected to a real backend. Built for Pathani Samanta College by Intulet Technologies.
+          Demo data only — not connected to a real backend. Built for Our College by Intulet Technologies.
         </footer>
       </div>
     </div>

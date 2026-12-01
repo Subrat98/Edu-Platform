@@ -11,7 +11,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900" style={{ colorScheme: 'light' }}>
+    <div className="min-h-screen" style={{ backgroundColor: '#F5F7FB', color: '#1b1f2a', colorScheme: 'light' }}>
       <ConfirmDialogProvider>
         <AppRoutes />
       </ConfirmDialogProvider>

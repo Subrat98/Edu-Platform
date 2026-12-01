@@ -152,7 +152,7 @@ export function SettingsForm({ settings, onSave }: SettingsFormProps) {
 
             <div className="sm:col-span-2 lg:col-span-3">
               <Field id="collegeAddress" label="College Address" hint="Full postal address with district and PIN code.">
-                <input id="collegeAddress" placeholder="Pathani Samanta College, Khandapara, Nayagarh District, Odisha, PIN 752054" {...register('collegeAddress')} className={inputClass} />
+                <input id="collegeAddress" placeholder="Our College, Bhubaneswar, Odisha" {...register('collegeAddress')} className={inputClass} />
                 {errors.collegeAddress && <p className="mt-1 text-xs text-danger-600">{errors.collegeAddress.message}</p>}
               </Field>
             </div>
@@ -163,6 +163,7 @@ export function SettingsForm({ settings, onSave }: SettingsFormProps) {
                 {errors.officeHours && <p className="mt-1 text-xs text-danger-600">{errors.officeHours.message}</p>}
               </Field>
             </div>
+            <LoginMediaFields />
           </div>
         </section>
       ) : (
@@ -185,5 +186,98 @@ export function SettingsForm({ settings, onSave }: SettingsFormProps) {
         </Button>
       </div>
     </form>
+  );
+}
+
+
+import { useState as useMediaState } from 'react';
+import toast from 'react-hot-toast';
+
+function LoginMediaFields() {
+  const [brand, setBrand] = useMediaState<{ logoUrl?: string; nameOdia?: string; tagline?: string; bgImages?: string[] }>(() => {
+    try {
+      const raw = localStorage.getItem('lms_login_branding');
+      return raw ? JSON.parse(raw) : {};
+    } catch { return {}; }
+  });
+  const [uploading, setUploading] = useMediaState(false);
+
+  const persist = (next: typeof brand) => {
+    setBrand(next);
+    localStorage.setItem('lms_login_branding', JSON.stringify(next));
+  };
+
+  const uploadToMedia = async (file: File, onUrl: (url: string) => void) => {
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('image', file);
+      const apiRoot = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api').replace(/\/+$/, '');
+      const slug = localStorage.getItem('college_tenant_slug') || 'our-college';
+      const token = localStorage.getItem('college_platform_token') || localStorage.getItem('college_admin_token') || useAuthStore.getState().accessToken || '';
+      const res = await fetch(`${apiRoot}/upload-image/`, {
+        method: 'POST',
+        headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'X-Tenant-Slug': slug },
+        body: fd,
+      });
+      if (!res.ok) throw new Error('Upload failed');
+      const data = await res.json();
+      if (data?.url) {
+        onUrl(data.url);
+        toast.success('Image uploaded to media folder');
+      }
+    } catch (err: any) {
+      toast.error(err.message || 'Could not upload image');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const bgList = brand.bgImages || [];
+  const inputCls = 'mt-1 w-full rounded-lg border border-secondary-300 bg-white px-3 py-1.5 text-sm';
+
+  return (
+    <>
+      <Field id="lmsNameOdia" label="College Name (Odia)" hint="Shown under the English name on the LMS login page.">
+        <input id="lmsNameOdia" value={brand.nameOdia || ''} onChange={(e) => persist({ ...brand, nameOdia: e.target.value })} placeholder="ଆମ କଲେଜ" className={inputCls} />
+      </Field>
+      <Field id="lmsTagline" label="Login Tagline" hint="Welcome tagline shown on the LMS login page.">
+        <input id="lmsTagline" value={brand.tagline || ''} onChange={(e) => persist({ ...brand, tagline: e.target.value })} placeholder="Learning Today. Leading Tomorrow." className={inputCls} />
+      </Field>
+      <Field id="lmsLogoUrl" label="Login College Logo" hint="Upload to backend/media or paste URL.">
+        <div className="flex gap-2">
+          <input id="lmsLogoUrl" value={brand.logoUrl || ''} onChange={(e) => persist({ ...brand, logoUrl: e.target.value })} placeholder="/logo.png" className={inputCls} />
+          <label className="inline-flex cursor-pointer items-center rounded-lg bg-primary-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-800 whitespace-nowrap">
+            {uploading ? 'Uploading…' : 'Upload'}
+            <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadToMedia(f, (url) => persist({ ...brand, logoUrl: url })); e.target.value = ''; }} />
+          </label>
+        </div>
+      </Field>
+      <div className="sm:col-span-2 lg:col-span-3">
+        <Field id="lmsBgImages" label="Login Background Slideshow Images" hint="Upload 1 or more images for the animated cross-fade background (stored in backend/media).">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex cursor-pointer items-center rounded-lg bg-primary-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-800">
+              {uploading ? 'Uploading…' : '+ Upload Background Image'}
+              <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadToMedia(f, (url) => persist({ ...brand, bgImages: [...bgList, url] })); e.target.value = ''; }} />
+            </label>
+            {bgList.length > 0 && (
+              <button type="button" onClick={() => persist({ ...brand, bgImages: [] })} className="rounded-lg border border-secondary-300 px-2.5 py-1.5 text-xs text-secondary-700 hover:bg-secondary-100">
+                Reset to Default Slideshow
+              </button>
+            )}
+          </div>
+          {bgList.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {bgList.map((url, idx) => (
+                <div key={url + idx} className="relative h-14 w-24 overflow-hidden rounded-lg border border-secondary-200">
+                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <button type="button" onClick={() => persist({ ...brand, bgImages: bgList.filter((_, i) => i !== idx) })} className="absolute right-0.5 top-0.5 rounded bg-black/70 px-1 text-[10px] text-white">✕</button>
+                </div>
+              ))}
+            </div>
+          )}
+        </Field>
+      </div>
+    </>
   );
 }

@@ -24,7 +24,7 @@ export function MobileNav({ navItems, isOpen, onClose, subtitle = 'Library Manag
               <GraduationCap className="size-5" />
             </div>
             <div>
-              <p className="text-sm font-semibold leading-tight">Pathani Samanta College</p>
+              <p className="text-sm font-semibold leading-tight">Our College</p>
               <p className="text-xs text-white/60">{subtitle}</p>
             </div>
           </div>
