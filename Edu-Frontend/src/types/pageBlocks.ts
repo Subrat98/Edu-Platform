@@ -1,9 +1,24 @@
+<<<<<<< HEAD
 export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button' | 'documents';
+=======
+export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button' | 'stats' | 'quote' | 'timeline';
+>>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
 
 export interface PageCardItem {
   title: string;
   text: string;
   image?: string;
+}
+
+export interface PageStatItem {
+  value: string;
+  label: string;
+}
+
+export interface PageTimelineItem {
+  year: string;
+  title: string;
+  text: string;
 }
 
 export interface PageBlock {
@@ -17,6 +32,8 @@ export interface PageBlock {
   align?: 'full' | 'left' | 'right' | 'center';
   items?: string[];
   cards?: PageCardItem[];
+  stats?: PageStatItem[];
+  timeline?: PageTimelineItem[];
   link?: string;
   buttonText?: string;
   documentsCategory?: string;

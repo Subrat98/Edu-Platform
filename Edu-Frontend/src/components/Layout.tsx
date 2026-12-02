@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';import {Link,NavLink,useLocation} from 'react-router-dom';import {Building2,CalendarDays,Clock,FileText,GraduationCap,Menu,X,Search,Send,ChevronDown,ExternalLink,Mail,MapPin,Phone,Facebook,Instagram,Youtube,ArrowUp,Accessibility,Home,Sun,Moon,Megaphone,Shield,MoreHorizontal} from 'lucide-react';import {navigation as staticNavigation} from '../data/navigation';import {moreLinks} from '../data/moreLinks';import {useFontScale} from '../hooks/useFontScale';import {useThemeToggle} from '../hooks/useThemeToggle';import {getActiveTenantSlug} from '../utils/tenant';import type {NavItem} from '../types';
+import {useEffect,useMemo,useRef,useState} from 'react';import {Link,NavLink,useLocation} from 'react-router-dom';import {Building2,CalendarDays,Clock,FileText,GraduationCap,Menu,X,Search,Send,ChevronDown,ChevronRight,ExternalLink,Mail,MapPin,Phone,Facebook,Instagram,Youtube,ArrowUp,Accessibility,Home,Sun,Moon,Megaphone,Shield,MoreHorizontal} from 'lucide-react';import {navigation as staticNavigation} from '../data/navigation';import {moreLinks} from '../data/moreLinks';import {useFontScale} from '../hooks/useFontScale';import {useThemeToggle} from '../hooks/useThemeToggle';import {getActiveTenantSlug} from '../utils/tenant';import type {NavItem} from '../types';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 export function SiteHeader(){
   const [drawer,setDrawer]=useState(false),[expanded,setExpanded]=useState(''),[search,setSearch]=useState('');
@@ -13,13 +13,13 @@ export function SiteHeader(){
   const [navItems,setNavItems]=useState<NavItem[]>(staticNavigation);
   const [hasApiMenu,setHasApiMenu]=useState(false);
   const [collegeName,setCollegeName]=useState('OUR COLLEGE');
+  const [branding,setBranding]=useState<{logoUrl?:string;naacImageUrl?:string;rightImage1Url?:string;rightImage2Url?:string}>({});
   const [allowedResources,setAllowedResources]=useState<string[]|null>(null);
   const allBarItems=useMemo(()=>{
-    if(hasApiMenu)return navItems;
     const seen=new Set(navItems.map(i=>i.label.trim().toLowerCase()));
     const extra=moreLinks.filter(m=>!seen.has(m.label.trim().toLowerCase()));
     return [...navItems,...extra];
-  },[navItems,hasApiMenu]);
+  },[navItems]);
   const [visibleCount,setVisibleCount]=useState<number>(staticNavigation.length);
   const [updates,setUpdates]=useState<{id:string|number;title:string}[]>([]);
   useEffect(()=>{setDrawer(false);setExpanded('');setClosedSection('');setMoreOpen(false)},[location.pathname]);
@@ -56,6 +56,7 @@ export function SiteHeader(){
       setVisibleCount(Math.max(1,count));
     };
     calcVisible();
+    document.fonts?.ready?.then(calcVisible);
     const ro=new ResizeObserver(calcVisible);
     if(navRef.current)ro.observe(navRef.current);
     window.addEventListener('resize',calcVisible);
@@ -67,10 +68,12 @@ export function SiteHeader(){
     Promise.all([
       fetch(`${API}/menu-sections/`, {headers}).then(r=>r.ok?r.json():null),
       fetch(`${API}/pages/`, {headers}).then(r=>r.ok?r.json():null),
-      fetch(`${API}/tenant-config/`, {headers}).then(r=>r.ok?r.json():null)
-    ]).then(([secData, pagesData, cfgData])=>{
+      fetch(`${API}/tenant-config/`, {headers}).then(r=>r.ok?r.json():null),
+      fetch(`${API}/pages/site-branding/`, {headers}).then(r=>r.ok?r.json():null)
+    ]).then(([secData, pagesData, cfgData, brandData])=>{
       if(cfgData?.name) setCollegeName(cfgData.name);
       if(Array.isArray(cfgData?.permissions?.resources)) setAllowedResources(cfgData.permissions.resources);
+      if(brandData?.content){try{setBranding(JSON.parse(brandData.content))}catch{}}
       if(!secData) return;
       const rawSections = Array.isArray(secData) ? secData : (secData.results || []);
       if(!rawSections.length) return;
@@ -94,17 +97,50 @@ export function SiteHeader(){
         const dropdownPages = matchingPages.filter((p: any) => p.show_in_dropdown !== false);
         const directPage = matchingPages.find((p: any) => p.show_in_dropdown === false);
         let children: NavItem[] | undefined = undefined;
-        if (dropdownPages.length > 0) {
+        if (secSlugNorm === 'administration') {
+          const adminStatic = staticNavigation.find(n => n.label === 'Administration')?.children || [];
+          const groupMap: Record<string, string[]> = {
+            Administrator: ['chancellor', 'vice-chancellor', 'chairperson-pg-council', 'registrar', 'deans', 'comptroller-of-finance', 'controller-of-examinations'],
+            'Statutory Bodies': ['the-syndicate', 'academic-council', 'college-development-council'],
+          };
+          const allowedDirect = new Set(['students-welfare', 'organogram']);
+          const realPages = dropdownPages.filter((p: any) => p.slug !== 'administration-overview');
+          if (realPages.length <= 1) {
+            children = adminStatic;
+          } else {
+            const grouped = new Map<string, NavItem[]>();
+            const topLevel: NavItem[] = [];
+            realPages.forEach((p: any) => {
+              const item: NavItem = { label: p.title, href: `/${sec.slug}/${p.slug}` };
+              const grp = Object.keys(groupMap).find(g => groupMap[g].includes(p.slug));
+              if (grp) {
+                grouped.set(grp, [...(grouped.get(grp) || []), item]);
+              } else if (allowedDirect.has(p.slug)) {
+                topLevel.push(item);
+              }
+            });
+            children = [
+              ...Object.keys(groupMap).filter(g => grouped.has(g)).map(g => {
+                const items = grouped.get(g)!;
+                return { label: g, href: items[0]?.href || '#', children: items };
+              }),
+              ...topLevel,
+            ];
+          }
+        } else if (dropdownPages.length > 0) {
           children = dropdownPages.map((p: any) => ({
             label: p.title,
             href: `/${sec.slug}/${p.slug}`
           }));
         }
-        const defaultHref = directPage ? `/${sec.slug}/${directPage.slug}` : (children?.length ? children[0].href : (sec.slug === 'home' ? '/' : `/${sec.slug}`));
+        const firstChildHref = children?.[0]?.children?.[0]?.href || (children?.[0]?.href && children[0].href !== '#' ? children[0].href : undefined);
+        const defaultHref = directPage ? `/${sec.slug}/${directPage.slug}` : (firstChildHref || (sec.slug === 'home' ? '/' : `/${sec.slug}`));
+        const staleLinks = new Set(['/administration/overview', '/academics/overview', '/admission/ug', '/examination']);
+        const resolvedHref = (directPage && (!sec.link || staleLinks.has(sec.link))) ? `/${sec.slug}/${directPage.slug}` : (secSlugNorm === 'administration' && (!sec.link || sec.link === '/administration/overview') ? defaultHref : (sec.link || defaultHref));
         return {
           label: sec.title,
           slug: sec.slug,
-          href: sec.link || defaultHref,
+          href: resolvedHref,
           children
         };
       });
@@ -140,12 +176,12 @@ export function SiteHeader(){
       <select className="lang-select" aria-label="Select language" defaultValue="en"><option value="en">English</option><option value="or">ଓଡ଼ିଆ</option></select>
     </div></div>
     <header className="brand-header"><div className="container brand-inner">
-      <Link to="/" className="brand-mark" aria-label={`${collegeName} home`}><img className="brand-logo" src="/logo.png" alt={`${collegeName} logo`}/><span className="brand-copy"><strong>{collegeName.toUpperCase()}</strong><b lang="or">ଆମ କଲେଜ</b><small>Cuttack, Odisha</small></span></Link>
+      <Link to="/" className="brand-mark" aria-label={`${collegeName} home`}><img className="brand-logo" src={branding.logoUrl||'/logo.png'} alt={`${collegeName} logo`}/><span className="brand-copy"><strong>{collegeName.toUpperCase()}</strong><b lang="or">ଆମ କଲେଜ</b><small>Cuttack, Odisha</small></span></Link>
       <div className="brand-right">
-        <div className="accreditation"><span> A+ </span><small>NAAC ACCREDITED</small></div>
+        {branding.naacImageUrl?<img className="brand-right-img" src={branding.naacImageUrl} alt="NAAC Accreditation"/>:<div className="accreditation"><span> A+ </span><small>NAAC ACCREDITED</small></div>}
         <span className="brand-divider"/>
-        <div className="gov-badge"><Shield size={26}/><span><small>Affiliated Department</small><small>State Government</small></span></div>
-        <div className="scheme-badge" aria-hidden="true"><small>Scheme</small><b>LOGO</b></div>
+        {branding.rightImage1Url?<img className="brand-right-img" src={branding.rightImage1Url} alt="Header badge 1"/>:<div className="gov-badge"><Shield size={26}/><span><small>Affiliated Department</small><small>State Government</small></span></div>}
+        {branding.rightImage2Url?<img className="brand-right-img" src={branding.rightImage2Url} alt="Header badge 2"/>:<div className="scheme-badge" aria-hidden="true"><small>Scheme</small><b>LOGO</b></div>}
         <button className="mobile-menu" onClick={()=>setDrawer(true)} aria-label="Open navigation"><Menu/></button>
       </div>
     </div></header>
@@ -176,7 +212,33 @@ export function SiteHeader(){
             {item.children && item.children.length > 0 && (
               <div className="dropdown">
                 {item.children.map(c => {
-                  const isSubActive = location.pathname === c.href;
+                  const hasSub = Boolean(c.children && c.children.length > 0);
+                  const isSubActive = location.pathname === c.href || Boolean(c.children?.some(sc => location.pathname === sc.href));
+                  if (hasSub) {
+                    return (
+                      <div className="dropdown-group" key={c.label}>
+                        <Link
+                          to={c.href || c.children?.[0]?.href || '#'}
+                          className={`dropdown-group-label ${isSubActive ? 'sub-active' : ''}`}
+                          onClick={() => setClosedSection(item.label)}
+                        >
+                          {c.label} <ChevronRight size={14}/>
+                        </Link>
+                        <div className="sub-dropdown">
+                          {c.children!.map(sc => (
+                            <Link
+                              key={sc.label}
+                              to={sc.href || '#'}
+                              className={location.pathname === sc.href ? 'sub-active' : ''}
+                              onClick={() => setClosedSection(item.label)}
+                            >
+                              {sc.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <Link
                       key={c.label}
@@ -226,7 +288,7 @@ export function SiteHeader(){
     </div></div>}
     {drawer&&<div className="drawer-backdrop" onClick={()=>setDrawer(false)}><aside className="drawer" onClick={e=>e.stopPropagation()}>
       <div className="drawer-head"><b>Explore Our College</b><button onClick={()=>setDrawer(false)} aria-label="Close navigation"><X/></button></div>
-      {navItems.map(item=><div className="drawer-item" key={item.label}>{item.children&&item.children.length>0?<><button onClick={()=>setExpanded(expanded===item.label?'':item.label)}>{item.label}<ChevronDown size={16}/></button>{expanded===item.label&&<div className="drawer-sub">{item.children.map(c=><Link key={c.label} to={c.href||'#'}>{c.label}</Link>)}</div>}</>:<Link to={item.href||'#'}>{item.label}</Link>}</div>)}
+      {navItems.map(item=><div className="drawer-item" key={item.label}>{item.children&&item.children.length>0?<><button onClick={()=>setExpanded(expanded===item.label?'':item.label)}>{item.label}<ChevronDown size={16}/></button>{expanded===item.label&&<div className="drawer-sub">{item.children.map(c=>c.children&&c.children.length>0?<div className="drawer-sub-group" key={c.label}><b>{c.label}</b>{c.children.map(sc=><Link key={sc.label} to={sc.href||'#'}>{sc.label}</Link>)}</div>:<Link key={c.label} to={c.href||'#'}>{c.label}</Link>)}</div>}</>:<Link to={item.href||'#'}>{item.label}</Link>}</div>)}
       {!hasApiMenu && <div className="drawer-item" key="more"><button onClick={()=>setExpanded(expanded==='More'?'':'More')}>More<ChevronDown size={16}/></button>{expanded==='More'&&<div className="drawer-sub">{moreLinks.map(c=><Link key={c.label} to={c.href||'#'}>{c.label}</Link>)}</div>}</div>}
     </aside></div>}
     <nav className="quick-action-bar" aria-label="Quick actions">{(!allowedResources||allowedResources.includes('notices'))&&<Link to="/notices"><FileText/><span>Notices</span></Link>}<Link to="/admission/ug"><GraduationCap/><span>Admissions</span></Link>{(!allowedResources||allowedResources.includes('hostels'))&&<Link to="/hostel"><Building2/><span>Hostel</span></Link>}<a href="tel:+911234567890"><Phone/><span>Call</span></a><button onClick={()=>setDrawer(true)} aria-label="Open menu"><Menu/><span>Menu</span></button></nav>

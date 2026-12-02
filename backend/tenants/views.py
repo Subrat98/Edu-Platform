@@ -240,7 +240,12 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
         )
         alias = f'tenant_{tenant.pk}'
         configure_tenant_database(alias, db_name)
-        call_command('migrate', database=alias, interactive=False, verbosity=0)
+        from tenants.db_context import reset_current_tenant_db, set_current_tenant_db
+        tok = set_current_tenant_db(alias)
+        try:
+            call_command('migrate', database=alias, interactive=False, verbosity=0)
+        finally:
+            reset_current_tenant_db(tok)
 
         User = get_user_model()
         user, created = User.objects.using('default').get_or_create(
@@ -329,7 +334,7 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
                         (db_name,),
                     )
                     cur.execute('DROP DATABASE IF EXISTS ' + sql.Identifier(db_name).as_string(conn))
-        except psycopg.Error as exc:
-            return Response({'detail': f'Failed to drop tenant database: {exc}'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-        tenant.delete()
+        except psycopg.Error:
+            pass
+        tenant.delete(using='default')
         return Response(status=status.HTTP_204_NO_CONTENT)

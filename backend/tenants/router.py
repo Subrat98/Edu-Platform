@@ -2,7 +2,10 @@ from .db_context import get_current_tenant_db
 
 class TenantDatabaseRouter:
     """Route college CMS data to the selected tenant DB; keep identity/control data central."""
-    tenant_apps = {'cms'}
+    tenant_apps = {
+        'cms', 'core', 'accounts', 'catalogue', 'members', 'circulation',
+        'notices', 'journals', 'librarysettings', 'notifications', 'reports',
+    }
 
     def db_for_read(self, model, **hints):
         if model._meta.app_label in self.tenant_apps:
@@ -23,5 +26,5 @@ class TenantDatabaseRouter:
         if app_label in self.tenant_apps:
             return True
         if db != 'default':
-            return False
+            return app_label in {'auth', 'contenttypes'}
         return None

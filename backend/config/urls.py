@@ -9,6 +9,7 @@ from cms.views import (
     HostelViewSet, HostelRoomTypeViewSet, HostelMessMenuViewSet, HostelNoticeViewSet, HostelFeeHeadViewSet, HostelFeeViewSet, DocumentViewSet,
 )
 from tenants.views import TenantLoginView, PlatformLoginView, PlatformMasterCatalogView, PlatformTenantViewSet
+from apps.accounts.urls import auth_urlpatterns as lms_auth_urlpatterns, settings_urlpatterns as lms_settings_urlpatterns
 
 router = DefaultRouter()
 router.register('notices', NoticeViewSet, basename='notices')
@@ -38,5 +39,17 @@ urlpatterns = [
     path('api/platform/login/', PlatformLoginView.as_view()),
     path('api/platform/master-catalog/', PlatformMasterCatalogView.as_view()),
     path('api/platform/', include(platform_router.urls)),
+    path('api/lms/auth/', include(lms_auth_urlpatterns)),
+    path('api/lms/settings/', include(lms_settings_urlpatterns)),
+    path('api/lms/settings/', include('apps.librarysettings.urls')),
+    path('api/lms/student/', include('apps.circulation.student_urls')),
+    path('api/lms/reports/', include('apps.reports.urls')),
+    path('api/lms/', include('apps.accounts.urls')),
+    path('api/lms/', include('apps.catalogue.urls')),
+    path('api/lms/', include('apps.members.urls')),
+    path('api/lms/', include('apps.circulation.urls')),
+    path('api/lms/', include('apps.notifications.urls')),
+    path('api/lms/', include('apps.notices.urls')),
+    path('api/lms/', include('apps.journals.urls')),
     path('api/', include(router.urls)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
