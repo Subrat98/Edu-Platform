@@ -10,7 +10,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
-from cms.models import Banner, Department, GalleryImage, Hostel, HostelFee, HostelFeeHead, HostelMessMenu, HostelNotice, HostelRoomType, MenuSection, Notice, Page
+from cms.models import Banner, Department, Document, GalleryImage, Hostel, HostelFee, HostelFeeHead, HostelMessMenu, HostelNotice, HostelRoomType, MenuSection, Notice, Page
 from .db_context import configure_tenant_database
 from .models import Tenant, TenantMembership
 from .serializers import TenantSerializer
@@ -25,11 +25,12 @@ ALL_MODULES = [
     {'key': 'hostels', 'label': 'Hostels & Fees'},
     {'key': 'gallery', 'label': 'Gallery'},
     {'key': 'contact-messages', 'label': 'Contact Messages'},
+    {'key': 'documents', 'label': 'Documents'},
 ]
 
 
 def _clone_cms_data(source_alias, target_alias):
-    for model in [MenuSection, Page, Department, Notice, Banner, GalleryImage]:
+    for model in [MenuSection, Page, Department, Notice, Banner, GalleryImage, Document]:
         for item in model.objects.using(source_alias).all():
             fields = {
                 f.name: getattr(item, f.name)
@@ -47,6 +48,81 @@ def _clone_cms_data(source_alias, target_alias):
                 model.objects.using(target_alias).get_or_create(**lookup, defaults=fields)
             else:
                 model.objects.using(target_alias).create(**fields)
+
+
+def _clone_hostel_data(source_alias, target_alias):
+    """Clone Hostel and its related models (room types, fee heads/fees, mess menu, notices).
+
+    These models have real foreign keys to each other, unlike the FK-free models handled by
+    _clone_cms_data, so a plain per-field copy would carry over source-database primary keys
+    that don't correspond to the right row in the target database. Each FK is remapped here via
+    a slug lookup in the target DB instead.
+
+    Related objects are resolved via the raw _id attname and an explicit .using(source_alias)
+    lookup rather than the normal item.hostel-style relation access: the lazy relation descriptor
+    routes through db_for_read() and the tenant-resolution ContextVar, which isn't set here (this
+    runs outside a tenant-resolved request), so it would silently query the wrong database.
+    """
+    FK_FIELD_NAMES = {'hostel', 'room_type', 'fee_head'}
+
+    def plain_fields(model, item):
+        return {f.name: getattr(item, f.name) for f in model._meta.fields if f.name not in ['id', 'created_at', 'updated_at'] and f.name not in FK_FIELD_NAMES}
+
+    hostel_map = {}
+    source_hostel_slug_by_pk = {}
+    for item in Hostel.objects.using(source_alias).all():
+        fields = plain_fields(Hostel, item)
+        obj, _ = Hostel.objects.using(target_alias).get_or_create(slug=fields['slug'], defaults=fields)
+        hostel_map[item.slug] = obj
+        source_hostel_slug_by_pk[item.pk] = item.slug
+
+    fee_head_map = {}
+    source_fee_head_slug_by_pk = {}
+    for item in HostelFeeHead.objects.using(source_alias).all():
+        fields = plain_fields(HostelFeeHead, item)
+        obj, _ = HostelFeeHead.objects.using(target_alias).get_or_create(slug=fields['slug'], defaults=fields)
+        fee_head_map[item.slug] = obj
+        source_fee_head_slug_by_pk[item.pk] = item.slug
+
+    room_type_map = {}
+    source_room_type_slug_by_pk = {}
+    for item in HostelRoomType.objects.using(source_alias).all():
+        hostel_slug = source_hostel_slug_by_pk.get(item.hostel_id)
+        if hostel_slug not in hostel_map:
+            continue
+        fields = plain_fields(HostelRoomType, item)
+        fields['hostel_id'] = hostel_map[hostel_slug].pk
+        obj, _ = HostelRoomType.objects.using(target_alias).get_or_create(slug=fields['slug'], defaults=fields)
+        room_type_map[item.slug] = obj
+        source_room_type_slug_by_pk[item.pk] = item.slug
+
+    for item in HostelMessMenu.objects.using(source_alias).all():
+        hostel_slug = source_hostel_slug_by_pk.get(item.hostel_id)
+        if hostel_slug not in hostel_map:
+            continue
+        fields = plain_fields(HostelMessMenu, item)
+        fields['hostel_id'] = hostel_map[hostel_slug].pk
+        HostelMessMenu.objects.using(target_alias).get_or_create(slug=fields['slug'], defaults=fields)
+
+    for item in HostelNotice.objects.using(source_alias).all():
+        fields = plain_fields(HostelNotice, item)
+        hostel_slug = source_hostel_slug_by_pk.get(item.hostel_id) if item.hostel_id else None
+        target_hostel = hostel_map.get(hostel_slug) if hostel_slug else None
+        fields['hostel_id'] = target_hostel.pk if target_hostel else None
+        HostelNotice.objects.using(target_alias).get_or_create(title=fields['title'], defaults=fields)
+
+    for item in HostelFee.objects.using(source_alias).all():
+        hostel_slug = source_hostel_slug_by_pk.get(item.hostel_id)
+        fee_head_slug = source_fee_head_slug_by_pk.get(item.fee_head_id)
+        if hostel_slug not in hostel_map or fee_head_slug not in fee_head_map:
+            continue
+        fields = plain_fields(HostelFee, item)
+        fields['hostel_id'] = hostel_map[hostel_slug].pk
+        fields['fee_head_id'] = fee_head_map[fee_head_slug].pk
+        room_type_slug = source_room_type_slug_by_pk.get(item.room_type_id) if item.room_type_id else None
+        target_room_type = room_type_map.get(room_type_slug) if room_type_slug else None
+        fields['room_type_id'] = target_room_type.pk if target_room_type else None
+        HostelFee.objects.using(target_alias).get_or_create(slug=fields['slug'], defaults=fields)
 
 
 class TenantLoginView(APIView):
@@ -187,6 +263,7 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
             master_alias = f'tenant_{master.pk}'
             configure_tenant_database(master_alias, master.database_name)
             _clone_cms_data(master_alias, alias)
+            _clone_hostel_data(master_alias, alias)
 
         return Response(TenantSerializer(tenant).data, status=status.HTTP_201_CREATED)
 
@@ -226,6 +303,7 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
         configure_tenant_database(master_alias, master.database_name)
         configure_tenant_database(target_alias, tenant.database_name)
         _clone_cms_data(master_alias, target_alias)
+        _clone_hostel_data(master_alias, target_alias)
         return Response({'detail': f'Synced new items from {master.name} to {tenant.name}.'})
 
     def destroy(self, request, *args, **kwargs):

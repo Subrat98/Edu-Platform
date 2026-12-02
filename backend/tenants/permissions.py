@@ -15,6 +15,7 @@ RESOURCE_MAP = {
     'hostel-notices': 'hostels',
     'hostel-fee-heads': 'hostels',
     'hostel-fees': 'hostels',
+    'documents': 'documents',
 }
 
 METHOD_ACTION_MAP = {

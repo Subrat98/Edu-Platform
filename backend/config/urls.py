@@ -6,7 +6,7 @@ from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 from cms.views import (
     NoticeViewSet, DepartmentViewSet, BannerViewSet, PageViewSet, GalleryViewSet, ContactMessageViewSet, DashboardStatsView, MenuSectionViewSet, PageImageUploadView, TenantConfigView,
-    HostelViewSet, HostelRoomTypeViewSet, HostelMessMenuViewSet, HostelNoticeViewSet, HostelFeeHeadViewSet, HostelFeeViewSet,
+    HostelViewSet, HostelRoomTypeViewSet, HostelMessMenuViewSet, HostelNoticeViewSet, HostelFeeHeadViewSet, HostelFeeViewSet, DocumentViewSet,
 )
 from tenants.views import TenantLoginView, PlatformLoginView, PlatformMasterCatalogView, PlatformTenantViewSet
 
@@ -24,6 +24,7 @@ router.register('hostel-mess-menu', HostelMessMenuViewSet, basename='hostel-mess
 router.register('hostel-notices', HostelNoticeViewSet, basename='hostel-notices')
 router.register('hostel-fee-heads', HostelFeeHeadViewSet, basename='hostel-fee-heads')
 router.register('hostel-fees', HostelFeeViewSet, basename='hostel-fees')
+router.register('documents', DocumentViewSet, basename='documents')
 platform_router = DefaultRouter()
 platform_router.register('tenants', PlatformTenantViewSet, basename='platform-tenants')
 

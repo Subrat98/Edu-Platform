@@ -4,7 +4,7 @@ from tenants.models import Tenant
 from tenants.db_context import configure_tenant_database
 from cms.models import (
     Page, MenuSection, Department, Notice, Banner, GalleryImage,
-    Hostel, HostelRoomType, HostelFeeHead, HostelFee, HostelMessMenu, HostelNotice,
+    Hostel, HostelRoomType, HostelFeeHead, HostelFee, HostelMessMenu, HostelNotice, Document,
 )
 
 CMS_MODELS = {
@@ -20,6 +20,7 @@ CMS_MODELS = {
     'hostel-fees': HostelFee,
     'hostel-mess-menu': HostelMessMenu,
     'hostel-notices': HostelNotice,
+    'documents': Document,
 }
 
 class Command(BaseCommand):

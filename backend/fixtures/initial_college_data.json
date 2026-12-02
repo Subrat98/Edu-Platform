@@ -1,60 +1,6 @@
 {
   "page": [
     {
-      "title": "About Our College",
-      "slug": "overview",
-      "section": "about",
-      "show_in_dropdown": true,
-      "content": "Welcome to Our College. Dedicated to excellence in higher education and research.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Vision and Mission",
-      "slug": "vision-mission",
-      "section": "about",
-      "show_in_dropdown": true,
-      "content": "Our vision is to provide quality higher education fostering research and innovation.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Administration Overview",
-      "slug": "administration-overview",
-      "section": "administration",
-      "show_in_dropdown": false,
-      "content": "Leadership, governance, statutory bodies, and administrative offices of Our College.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Academics Overview",
-      "slug": "academics-overview",
-      "section": "academics",
-      "show_in_dropdown": false,
-      "content": "Explore academic programmes, faculties, departments, syllabus, and academic calendar.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Admissions Overview",
-      "slug": "admission-overview",
-      "section": "admission",
-      "show_in_dropdown": false,
-      "content": "Undergraduate, Postgraduate, and Ph.D. admission guidelines, eligibility, and schedules.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Examination Cell",
-      "slug": "examination-overview",
-      "section": "examination",
-      "show_in_dropdown": false,
-      "content": "Examination schedules, notifications, rules, results, and student portal.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
       "title": "NAAC Accreditation",
       "slug": "naac",
       "section": "naac",
@@ -118,11 +64,56 @@
       "is_published": true
     },
     {
-      "title": "NIRF Ranking & Data",
-      "slug": "nirf",
-      "section": "nirf",
+      "title": "About Our College",
+      "slug": "overview",
+      "section": "about",
+      "show_in_dropdown": true,
+      "content": "Welcome to Our College. Dedicated to excellence in higher education and research.",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Vision and Mission",
+      "slug": "vision-mission",
+      "section": "about",
+      "show_in_dropdown": true,
+      "content": "Our vision is to provide quality higher education fostering research and innovation.",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Administration Overview",
+      "slug": "administration-overview",
+      "section": "administration",
       "show_in_dropdown": false,
-      "content": "National Institutional Ranking Framework (NIRF) submissions and reports.",
+      "content": "Leadership, governance, statutory bodies, and administrative offices of Our College.",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Academics Overview",
+      "slug": "academics-overview",
+      "section": "academics",
+      "show_in_dropdown": false,
+      "content": "Explore academic programmes, faculties, departments, syllabus, and academic calendar.",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Admissions Overview",
+      "slug": "admission-overview",
+      "section": "admission",
+      "show_in_dropdown": false,
+      "content": "Undergraduate, Postgraduate, and Ph.D. admission guidelines, eligibility, and schedules.",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Examination Cell",
+      "slug": "examination-overview",
+      "section": "examination",
+      "show_in_dropdown": false,
+      "content": "Examination schedules, notifications, rules, results, and student portal.",
       "meta_description": "",
       "is_published": true
     },
@@ -251,6 +242,15 @@
       "content": "Digital file movement and paperless office portal for staff.",
       "meta_description": "",
       "is_published": true
+    },
+    {
+      "title": "NIRF Ranking & Data",
+      "slug": "nirf",
+      "section": "nirf",
+      "show_in_dropdown": false,
+      "content": "{\"version\": 1, \"template\": \"nirf\", \"blocks\": [{\"id\": \"nirf-hero\", \"type\": \"hero\", \"title\": \"NIRF\", \"subtitle\": \"National Institutional Ranking Framework\", \"buttonText\": \"Visit NIRF India\", \"link\": \"https://www.nirfindia.org\"}, {\"id\": \"nirf-heading-1\", \"type\": \"heading\", \"title\": \"About NIRF\"}, {\"id\": \"nirf-text-1\", \"type\": \"text\", \"text\": \"The National Institutional Ranking Framework (NIRF) is an annual ranking system introduced by India's Ministry of Education in 2015 to rank institutions of higher education across the country. Institutions submit verified data each year, which is independently assessed to produce category-wise rankings (overall, university, college, engineering, management, and more).\"}, {\"id\": \"nirf-heading-2\", \"type\": \"heading\", \"title\": \"How Institutions Are Ranked\"}, {\"id\": \"nirf-list-1\", \"type\": \"list\", \"title\": \"The 5 NIRF Parameters\", \"items\": [\"Teaching, Learning & Resources (TLR)\", \"Research and Professional Practice (RP)\", \"Graduation Outcomes (GO)\", \"Outreach and Inclusivity (OI)\", \"Perception (PR)\"]}, {\"id\": \"nirf-documents-1\", \"type\": \"documents\", \"title\": \"NIRF Reports & Submissions\", \"documentsCategory\": \"nirf\"}]}",
+      "meta_description": "",
+      "is_published": true
     }
   ],
   "menusection": [
@@ -346,10 +346,24 @@
       "is_active": true
     },
     {
+      "title": "More",
+      "slug": "more",
+      "link": "/more",
+      "sort_order": 14,
+      "is_active": true
+    },
+    {
       "title": "NIRF",
       "slug": "nirf",
       "link": "/more/nirf",
       "sort_order": 14,
+      "is_active": true
+    },
+    {
+      "title": "Hostel",
+      "slug": "hostel",
+      "link": "/hostel",
+      "sort_order": 15,
       "is_active": true
     },
     {
@@ -538,42 +552,10 @@
   ],
   "notice": [
     {
-      "title": "UG second semester results published",
+      "title": "Online Examination Form Fill-up \u2014 Semester Examination",
       "description": "",
       "date": "2026-11-24",
-      "category": "result",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Tender notice for campus laboratory equipment",
-      "description": "",
-      "date": "2026-11-24",
-      "category": "tender",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Inter-college cultural festival \u2014 registration notice",
-      "description": "",
-      "date": "2026-11-24",
-      "category": "event",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Walk-in interview for guest faculty positions",
-      "description": "",
-      "date": "2026-11-24",
-      "category": "recruitment",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Academic Calendar for the session 2026\u201327 released",
-      "description": "",
-      "date": "2026-11-24",
-      "category": "general",
+      "category": "examination",
       "file": "",
       "is_published": true
     },
@@ -586,20 +568,1042 @@
       "is_published": true
     },
     {
-      "title": "Online Examination Form Fill-up \u2014 Semester Examination",
+      "title": "Academic Calendar for the session 2026\u201327 released",
       "description": "",
       "date": "2026-11-24",
-      "category": "examination",
+      "category": "general",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Walk-in interview for guest faculty positions",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "recruitment",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Inter-college cultural festival \u2014 registration notice",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "event",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Tender notice for campus laboratory equipment",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "tender",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "UG second semester results published",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "result",
       "file": "",
       "is_published": true
     }
   ],
   "banner": [],
   "galleryimage": [],
-  "hostel": [],
-  "hostelroomtype": [],
-  "hostelfeehead": [],
-  "hostelfee": [],
-  "hostelmessmenu": [],
-  "hostelnotice": []
+  "hostel": [
+    {
+      "name": "Boys Hostel A",
+      "slug": "boys-hostel-a",
+      "hostel_type": "boys",
+      "capacity": 150,
+      "location": "North Campus, Block C",
+      "warden_name": "Dr. R. K. Sahoo",
+      "warden_phone": "+91 9000000001",
+      "warden_email": "warden.boysa@ourcollege.ac.in",
+      "description": "A well-maintained hostel for undergraduate and postgraduate boys.",
+      "facilities": [
+        "24x7 Security",
+        "Wi-Fi",
+        "Common Room",
+        "Study Hall",
+        "Indoor Games",
+        "RO Drinking Water"
+      ],
+      "rules_text": "Gates close at 9:30 PM on weekdays and 10:30 PM on weekends. Ragging is strictly prohibited.",
+      "rules_file": "",
+      "image": "",
+      "admission_process": "Hostel seats are allotted on a first-come-first-served basis to eligible admitted students, subject to availability.",
+      "important_dates": "Application window: 1 June - 20 June. Allotment list: 25 June. Reporting deadline: 5 July.",
+      "payment_instructions": "Pay via the college fee portal or by demand draft in favour of 'Our College Hostel Fund'.",
+      "bank_details": "A/C Name: Our College Hostel Fund. Bank: SBI. A/C No.: 00000012345678. IFSC: SBIN0001234.",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "name": "Girls Hostel B",
+      "slug": "girls-hostel-b",
+      "hostel_type": "girls",
+      "capacity": 120,
+      "location": "South Campus, Block D",
+      "warden_name": "Mrs. S. Patnaik",
+      "warden_phone": "+91 9000000002",
+      "warden_email": "warden.girlsb@ourcollege.ac.in",
+      "description": "A secure hostel for girls with dedicated wardens and CCTV surveillance.",
+      "facilities": [
+        "24x7 Security",
+        "CCTV Surveillance",
+        "Wi-Fi",
+        "Common Room",
+        "Reading Room",
+        "Laundry"
+      ],
+      "rules_text": "Residents must return by 8:30 PM. Overnight leave requires written parental consent.",
+      "rules_file": "",
+      "image": "",
+      "admission_process": "Hostel seats are allotted on a first-come-first-served basis to eligible admitted students, subject to availability.",
+      "important_dates": "Application window: 1 June - 20 June. Allotment list: 25 June. Reporting deadline: 5 July.",
+      "payment_instructions": "Pay via the college fee portal or by demand draft in favour of 'Our College Hostel Fund'.",
+      "bank_details": "A/C Name: Our College Hostel Fund. Bank: SBI. A/C No.: 00000012345678. IFSC: SBIN0001234.",
+      "is_published": true,
+      "sort_order": 2
+    }
+  ],
+  "hostelroomtype": [
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-double-nonac",
+      "category": "double",
+      "seats_per_room": 2,
+      "is_ac": false,
+      "bathroom_type": "common",
+      "room_count": 20,
+      "vacant_count": 5,
+      "is_published": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-single-ac",
+      "category": "single",
+      "seats_per_room": 1,
+      "is_ac": true,
+      "bathroom_type": "attached",
+      "room_count": 10,
+      "vacant_count": 2,
+      "is_published": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-dormitory-nonac",
+      "category": "dormitory",
+      "seats_per_room": 6,
+      "is_ac": false,
+      "bathroom_type": "common",
+      "room_count": 5,
+      "vacant_count": 1,
+      "is_published": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-double-ac",
+      "category": "double",
+      "seats_per_room": 2,
+      "is_ac": true,
+      "bathroom_type": "attached",
+      "room_count": 15,
+      "vacant_count": 3,
+      "is_published": true
+    }
+  ],
+  "hostelfeehead": [
+    {
+      "name": "Application Fee",
+      "slug": "application-fee",
+      "fee_type": "one_time",
+      "frequency": "one_time",
+      "is_optional": false,
+      "description": "Non-refundable",
+      "sort_order": 1,
+      "is_active": true
+    },
+    {
+      "name": "Admission Fee",
+      "slug": "admission-fee",
+      "fee_type": "one_time",
+      "frequency": "one_time",
+      "is_optional": false,
+      "description": "Charged on allotment",
+      "sort_order": 2,
+      "is_active": true
+    },
+    {
+      "name": "Caution Deposit",
+      "slug": "caution-deposit",
+      "fee_type": "refundable",
+      "frequency": "one_time",
+      "is_optional": false,
+      "description": "Refunded at the end of stay, subject to no damages.",
+      "sort_order": 3,
+      "is_active": true
+    },
+    {
+      "name": "Room Rent",
+      "slug": "room-rent",
+      "fee_type": "recurring",
+      "frequency": "annual",
+      "is_optional": false,
+      "description": "",
+      "sort_order": 4,
+      "is_active": true
+    },
+    {
+      "name": "Mess Charges",
+      "slug": "mess-charges",
+      "fee_type": "recurring",
+      "frequency": "monthly",
+      "is_optional": false,
+      "description": "",
+      "sort_order": 5,
+      "is_active": true
+    },
+    {
+      "name": "Electricity / Utility",
+      "slug": "electricity-utility",
+      "fee_type": "recurring",
+      "frequency": "monthly",
+      "is_optional": false,
+      "description": "",
+      "sort_order": 6,
+      "is_active": true
+    },
+    {
+      "name": "Wi-Fi",
+      "slug": "wifi",
+      "fee_type": "recurring",
+      "frequency": "monthly",
+      "is_optional": true,
+      "description": "",
+      "sort_order": 7,
+      "is_active": true
+    },
+    {
+      "name": "Security Charges",
+      "slug": "security-charges",
+      "fee_type": "recurring",
+      "frequency": "annual",
+      "is_optional": false,
+      "description": "",
+      "sort_order": 8,
+      "is_active": true
+    }
+  ],
+  "hostelfee": [
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "application-fee",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-application-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "admission-fee",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-admission-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "2000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "caution-deposit",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-caution-deposit-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "5000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "room-rent",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-room-rent-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "24000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "mess-charges",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-mess-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "3000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "electricity-utility",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-electricity-utility-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "wifi",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-wifi-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "300.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "security-charges",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-security-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "1000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "application-fee",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-application-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "admission-fee",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-admission-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "2000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "caution-deposit",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-caution-deposit-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "5000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "room-rent",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-room-rent-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "18000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "mess-charges",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-mess-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "3000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "electricity-utility",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-electricity-utility-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "wifi",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-wifi-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "300.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-double-nonac",
+      "fee_head": "security-charges",
+      "slug": "boys-hostel-a-boys-hostel-a-double-nonac-security-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "1000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "application-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-application-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "admission-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-admission-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "2000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "caution-deposit",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-caution-deposit-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "5000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "room-rent",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-room-rent-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "18000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "mess-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-mess-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "3000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "electricity-utility",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-electricity-utility-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "wifi",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-wifi-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "300.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "security-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-security-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "1000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "application-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-application-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "admission-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-admission-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "2000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "caution-deposit",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-caution-deposit-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "5000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "room-rent",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-room-rent-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "10000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "mess-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-mess-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "3000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "electricity-utility",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-electricity-utility-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "wifi",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-wifi-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "300.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-dormitory-nonac",
+      "fee_head": "security-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-security-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "1000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
+      "fee_head": "room-rent",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-room-rent-2025-2026-general",
+      "academic_year": "2025-2026",
+      "category": "general",
+      "amount": "22000.00",
+      "is_active": true
+    }
+  ],
+  "hostelmessmenu": [
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-friday-breakfast",
+      "day": "Friday",
+      "meal": "breakfast",
+      "items": "Paratha, Curd, Pickle"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-friday-dinner",
+      "day": "Friday",
+      "meal": "dinner",
+      "items": "Chapati, Egg Curry/Veg Kofta, Rice"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-friday-lunch",
+      "day": "Friday",
+      "meal": "lunch",
+      "items": "Veg Pulao, Raita, Salad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-friday-snacks",
+      "day": "Friday",
+      "meal": "snacks",
+      "items": "Bhel Puri, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-monday-breakfast",
+      "day": "Monday",
+      "meal": "breakfast",
+      "items": "Poha, Tea, Banana"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-monday-dinner",
+      "day": "Monday",
+      "meal": "dinner",
+      "items": "Chapati, Paneer Curry, Rice"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-monday-lunch",
+      "day": "Monday",
+      "meal": "lunch",
+      "items": "Rice, Dal, Mixed Vegetable, Curd"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-monday-snacks",
+      "day": "Monday",
+      "meal": "snacks",
+      "items": "Tea, Biscuits"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-saturday-breakfast",
+      "day": "Saturday",
+      "meal": "breakfast",
+      "items": "Cornflakes, Milk, Toast"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-saturday-dinner",
+      "day": "Saturday",
+      "meal": "dinner",
+      "items": "Rice, Sambar, Vegetable, Curd"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-saturday-lunch",
+      "day": "Saturday",
+      "meal": "lunch",
+      "items": "Rice, Dal Fry, Bhindi Fry, Curd"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-saturday-snacks",
+      "day": "Saturday",
+      "meal": "snacks",
+      "items": "Tea, Namkeen"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-sunday-breakfast",
+      "day": "Sunday",
+      "meal": "breakfast",
+      "items": "Puri, Aloo Sabzi, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-sunday-dinner",
+      "day": "Sunday",
+      "meal": "dinner",
+      "items": "Chapati, Dal Makhani, Rice, Salad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-sunday-lunch",
+      "day": "Sunday",
+      "meal": "lunch",
+      "items": "Chapati, Paneer Curry, Rice, Salad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-sunday-snacks",
+      "day": "Sunday",
+      "meal": "snacks",
+      "items": "Vada Pav, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-thursday-breakfast",
+      "day": "Thursday",
+      "meal": "breakfast",
+      "items": "Upma, Tea, Seasonal Fruit"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-thursday-dinner",
+      "day": "Thursday",
+      "meal": "dinner",
+      "items": "Khichdi, Papad, Curd"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-thursday-lunch",
+      "day": "Thursday",
+      "meal": "lunch",
+      "items": "Chapati, Chole, Rice, Curd"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-thursday-snacks",
+      "day": "Thursday",
+      "meal": "snacks",
+      "items": "Sandwich, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-tuesday-breakfast",
+      "day": "Tuesday",
+      "meal": "breakfast",
+      "items": "Idli, Sambar, Chutney"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-tuesday-dinner",
+      "day": "Tuesday",
+      "meal": "dinner",
+      "items": "Rice, Dal, Aloo Gobi, Salad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-tuesday-lunch",
+      "day": "Tuesday",
+      "meal": "lunch",
+      "items": "Chapati, Rajma, Rice, Salad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-tuesday-snacks",
+      "day": "Tuesday",
+      "meal": "snacks",
+      "items": "Samosa, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-wednesday-breakfast",
+      "day": "Wednesday",
+      "meal": "breakfast",
+      "items": "Bread, Butter/Jam, Boiled Eggs, Tea"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-wednesday-dinner",
+      "day": "Wednesday",
+      "meal": "dinner",
+      "items": "Chapati, Mixed Vegetable, Rice"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-wednesday-lunch",
+      "day": "Wednesday",
+      "meal": "lunch",
+      "items": "Rice, Sambar, Vegetable Curry, Papad"
+    },
+    {
+      "hostel": "boys-hostel-a",
+      "slug": "boys-hostel-a-wednesday-snacks",
+      "day": "Wednesday",
+      "meal": "snacks",
+      "items": "Bread Pakora, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-friday-breakfast",
+      "day": "Friday",
+      "meal": "breakfast",
+      "items": "Paratha, Curd, Pickle"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-friday-dinner",
+      "day": "Friday",
+      "meal": "dinner",
+      "items": "Chapati, Egg Curry/Veg Kofta, Rice"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-friday-lunch",
+      "day": "Friday",
+      "meal": "lunch",
+      "items": "Veg Pulao, Raita, Salad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-friday-snacks",
+      "day": "Friday",
+      "meal": "snacks",
+      "items": "Bhel Puri, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-monday-breakfast",
+      "day": "Monday",
+      "meal": "breakfast",
+      "items": "Poha, Tea, Banana"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-monday-dinner",
+      "day": "Monday",
+      "meal": "dinner",
+      "items": "Chapati, Paneer Curry, Rice"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-monday-lunch",
+      "day": "Monday",
+      "meal": "lunch",
+      "items": "Rice, Dal, Mixed Vegetable, Curd"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-monday-snacks",
+      "day": "Monday",
+      "meal": "snacks",
+      "items": "Tea, Biscuits"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-saturday-breakfast",
+      "day": "Saturday",
+      "meal": "breakfast",
+      "items": "Cornflakes, Milk, Toast"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-saturday-dinner",
+      "day": "Saturday",
+      "meal": "dinner",
+      "items": "Rice, Sambar, Vegetable, Curd"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-saturday-lunch",
+      "day": "Saturday",
+      "meal": "lunch",
+      "items": "Rice, Dal Fry, Bhindi Fry, Curd"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-saturday-snacks",
+      "day": "Saturday",
+      "meal": "snacks",
+      "items": "Tea, Namkeen"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-sunday-breakfast",
+      "day": "Sunday",
+      "meal": "breakfast",
+      "items": "Puri, Aloo Sabzi, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-sunday-dinner",
+      "day": "Sunday",
+      "meal": "dinner",
+      "items": "Chapati, Dal Makhani, Rice, Salad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-sunday-lunch",
+      "day": "Sunday",
+      "meal": "lunch",
+      "items": "Chapati, Paneer Curry, Rice, Salad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-sunday-snacks",
+      "day": "Sunday",
+      "meal": "snacks",
+      "items": "Vada Pav, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-thursday-breakfast",
+      "day": "Thursday",
+      "meal": "breakfast",
+      "items": "Upma, Tea, Seasonal Fruit"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-thursday-dinner",
+      "day": "Thursday",
+      "meal": "dinner",
+      "items": "Khichdi, Papad, Curd"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-thursday-lunch",
+      "day": "Thursday",
+      "meal": "lunch",
+      "items": "Chapati, Chole, Rice, Curd"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-thursday-snacks",
+      "day": "Thursday",
+      "meal": "snacks",
+      "items": "Sandwich, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-tuesday-breakfast",
+      "day": "Tuesday",
+      "meal": "breakfast",
+      "items": "Idli, Sambar, Chutney"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-tuesday-dinner",
+      "day": "Tuesday",
+      "meal": "dinner",
+      "items": "Rice, Dal, Aloo Gobi, Salad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-tuesday-lunch",
+      "day": "Tuesday",
+      "meal": "lunch",
+      "items": "Chapati, Rajma, Rice, Salad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-tuesday-snacks",
+      "day": "Tuesday",
+      "meal": "snacks",
+      "items": "Samosa, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-wednesday-breakfast",
+      "day": "Wednesday",
+      "meal": "breakfast",
+      "items": "Bread, Butter/Jam, Boiled Eggs, Tea"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-wednesday-dinner",
+      "day": "Wednesday",
+      "meal": "dinner",
+      "items": "Chapati, Mixed Vegetable, Rice"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-wednesday-lunch",
+      "day": "Wednesday",
+      "meal": "lunch",
+      "items": "Rice, Sambar, Vegetable Curry, Papad"
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "slug": "girls-hostel-b-wednesday-snacks",
+      "day": "Wednesday",
+      "meal": "snacks",
+      "items": "Bread Pakora, Tea"
+    }
+  ],
+  "hostelnotice": [
+    {
+      "hostel": "boys-hostel-a",
+      "title": "Provisional Selection List for Boys Hostel A (2026-27)",
+      "notice_type": "selection_list",
+      "academic_year": "2026-2027",
+      "date": "2026-06-25",
+      "file": "",
+      "description": "",
+      "is_published": true
+    },
+    {
+      "hostel": null,
+      "title": "Hostel Admission Notification 2026-27",
+      "notice_type": "general",
+      "academic_year": "2026-2027",
+      "date": "2026-06-01",
+      "file": "",
+      "description": "",
+      "is_published": true
+    }
+  ],
+  "document": [
+    {
+      "title": "Academic Calendar 2026-27",
+      "slug": "academic-calendar-2026-27",
+      "category": "academic_calendar",
+      "file": "",
+      "year": "2026-2027",
+      "description": "Semester-wise academic calendar.",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "title": "College Act and Statute",
+      "slug": "college-act-and-statute",
+      "category": "act_statute",
+      "file": "",
+      "year": "",
+      "description": "Governing act and statute documents.",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "title": "Holiday List 2026-27",
+      "slug": "holiday-list-2026-27",
+      "category": "holiday_list",
+      "file": "",
+      "year": "2026-2027",
+      "description": "",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "title": "NAAC Accreditation Certificate",
+      "slug": "naac-accreditation-certificate",
+      "category": "naac",
+      "file": "",
+      "year": "",
+      "description": "",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "title": "NIRF Report 2026",
+      "slug": "nirf-report-2026",
+      "category": "nirf",
+      "file": "",
+      "year": "2026",
+      "description": "",
+      "is_published": true,
+      "sort_order": 1
+    },
+    {
+      "title": "B.Sc. Syllabus (CBCS)",
+      "slug": "bsc-syllabus-cbcs",
+      "category": "syllabus",
+      "file": "",
+      "year": "2026-2027",
+      "description": "Undergraduate science syllabus.",
+      "is_published": true,
+      "sort_order": 1
+    }
+  ]
 }

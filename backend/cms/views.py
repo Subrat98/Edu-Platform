@@ -10,11 +10,12 @@ from tenants.permissions import TenantStaffOnly, TenantStaffOrPublicRead
 from tenants.models import TenantMembership
 from .models import (
     Notice, Department, Banner, Page, GalleryImage, ContactMessage, MenuSection,
-    Hostel, HostelRoomType, HostelMessMenu, HostelNotice, HostelFeeHead, HostelFee,
+    Hostel, HostelRoomType, HostelMessMenu, HostelNotice, HostelFeeHead, HostelFee, Document,
 )
 from .serializers import (
     NoticeSerializer, DepartmentSerializer, BannerSerializer, PageSerializer, GallerySerializer, ContactMessageSerializer, MenuSectionSerializer,
     HostelSerializer, HostelRoomTypeSerializer, HostelMessMenuSerializer, HostelNoticeSerializer, HostelFeeHeadSerializer, HostelFeeSerializer,
+    DocumentSerializer,
 )
 
 
@@ -132,6 +133,7 @@ class HostelViewSet(TenantContentViewSet):
     queryset = Hostel.objects.all()
     serializer_class = HostelSerializer
     lookup_field = 'slug'
+    pagination_class = None
     def get_queryset(self):
         qs = Hostel.objects.all()
         if not is_tenant_staff(self.request):
@@ -143,6 +145,7 @@ class HostelViewSet(TenantContentViewSet):
 class HostelRoomTypeViewSet(TenantContentViewSet):
     queryset = HostelRoomType.objects.all()
     serializer_class = HostelRoomTypeSerializer
+    pagination_class = None
     def get_queryset(self):
         qs = HostelRoomType.objects.all()
         if not is_tenant_staff(self.request):
@@ -156,6 +159,7 @@ class HostelRoomTypeViewSet(TenantContentViewSet):
 class HostelMessMenuViewSet(TenantContentViewSet):
     queryset = HostelMessMenu.objects.all()
     serializer_class = HostelMessMenuSerializer
+    pagination_class = None
     def get_queryset(self):
         qs = HostelMessMenu.objects.all()
         if self.request.query_params.get('hostel'):
@@ -165,6 +169,7 @@ class HostelMessMenuViewSet(TenantContentViewSet):
 class HostelNoticeViewSet(TenantContentViewSet):
     queryset = HostelNotice.objects.all()
     serializer_class = HostelNoticeSerializer
+    pagination_class = None
     def get_queryset(self):
         qs = HostelNotice.objects.all()
         if not is_tenant_staff(self.request):
@@ -181,6 +186,7 @@ class HostelFeeHeadViewSet(TenantContentViewSet):
     queryset = HostelFeeHead.objects.all()
     serializer_class = HostelFeeHeadSerializer
     lookup_field = 'slug'
+    pagination_class = None
     def get_queryset(self):
         qs = HostelFeeHead.objects.all()
         return qs if is_tenant_staff(self.request) else qs.filter(is_active=True)
@@ -188,6 +194,7 @@ class HostelFeeHeadViewSet(TenantContentViewSet):
 class HostelFeeViewSet(TenantContentViewSet):
     queryset = HostelFee.objects.all()
     serializer_class = HostelFeeSerializer
+    pagination_class = None
     def get_queryset(self):
         qs = HostelFee.objects.all()
         if not is_tenant_staff(self.request):
@@ -200,6 +207,22 @@ class HostelFeeViewSet(TenantContentViewSet):
             qs = qs.filter(academic_year=self.request.query_params['year'])
         if self.request.query_params.get('category'):
             qs = qs.filter(category=self.request.query_params['category'])
+        return qs
+
+class DocumentViewSet(TenantContentViewSet):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
+    lookup_field = 'slug'
+    pagination_class = None
+
+    def get_queryset(self):
+        qs = Document.objects.all()
+        if not is_tenant_staff(self.request):
+            qs = qs.filter(is_published=True)
+        if self.request.query_params.get('category'):
+            qs = qs.filter(category=self.request.query_params['category'])
+        if self.request.query_params.get('year'):
+            qs = qs.filter(year=self.request.query_params['year'])
         return qs
 
 class ContactMessageViewSet(viewsets.ModelViewSet):
