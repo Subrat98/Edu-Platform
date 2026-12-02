@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Sparkles, Trash2, Type, Upload, AlignLeft, Grid } from 'lucide-react';
+import { ArrowDown, ArrowUp, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Sparkles, Trash2, Type, Upload, AlignLeft, Grid, FileText } from 'lucide-react';
 import type { BlockType, DesignedPageData, PageBlock } from '../types/pageBlocks';
 import { parsePageContent, plainTextToBlocks } from '../types/pageBlocks';
 
@@ -15,6 +15,8 @@ interface PageDesignerProps {
 const SAMPLE_CAMPUS = 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80';
 const SAMPLE_LIBRARY = 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80';
 const SAMPLE_STUDENTS = 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80';
+
+const DOCUMENT_CATEGORIES = ['act_statute', 'academic_calendar', 'syllabus', 'holiday_list', 'organogram', 'naac', 'nirf', 'iqac', 'form', 'other'];
 
 function uid() {
   return `blk-${Math.random().toString(36).slice(2, 9)}`;
@@ -122,6 +124,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
       list: { id: uid(), type: 'list', title: 'Key Points', items: ['First item', 'Second item'] },
       cards: { id: uid(), type: 'cards', title: 'Featured Cards', cards: [{ title: 'Card Title', text: 'Card description', image: SAMPLE_CAMPUS }] },
       button: { id: uid(), type: 'button', buttonText: 'Open Link', link: '/notices' },
+      documents: { id: uid(), type: 'documents', title: 'Documents', documentsCategory: 'nirf' },
     };
     commit([...blocks, base[type]]);
   }
@@ -213,6 +216,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
             <button type="button" onClick={() => addBlock('list')}><List size={13} /> List</button>
             <button type="button" onClick={() => addBlock('cards')}><Grid size={13} /> Cards</button>
             <button type="button" onClick={() => addBlock('button')}><MousePointerClick size={13} /> Button</button>
+            <button type="button" onClick={() => addBlock('documents')}><FileText size={13} /> Documents</button>
           </div>
 
           <div className="blocks-list">
@@ -351,6 +355,15 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                     <input placeholder="Link (e.g. /notices)" value={blk.link || ''} onChange={(e) => updateBlock(blk.id, { link: e.target.value })} />
                   </div>
                 )}
+
+                {blk.type === 'documents' && (
+                  <div className="block-fields two-inputs">
+                    <input placeholder="Section heading (e.g. NIRF Reports & Submissions)" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
+                    <select value={blk.documentsCategory || 'nirf'} onChange={(e) => updateBlock(blk.id, { documentsCategory: e.target.value })}>
+                      {DOCUMENT_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                    </select>
+                  </div>
+                )}
               </div>
             ))}
           </div>
@@ -395,6 +408,12 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                 </div>
               )}
               {blk.type === 'button' && blk.buttonText && <span className="pv-btn">{blk.buttonText}</span>}
+              {blk.type === 'documents' && (
+                <div>
+                  {blk.title && <b>{blk.title}</b>}
+                  <p className="muted">Published "{blk.documentsCategory}" documents will be listed here on the live page.</p>
+                </div>
+              )}
             </div>
           ))}
         </div>

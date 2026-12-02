@@ -1,4 +1,4 @@
-export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button';
+export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button' | 'documents';
 
 export interface PageCardItem {
   title: string;
@@ -19,6 +19,7 @@ export interface PageBlock {
   cards?: PageCardItem[];
   link?: string;
   buttonText?: string;
+  documentsCategory?: string;
 }
 
 export interface DesignedPageData {

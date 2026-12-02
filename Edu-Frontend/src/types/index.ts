@@ -4,6 +4,8 @@ export interface Notice { id:string; title:string; date:string; category:NoticeC
 export interface Department { id:string; name:string; faculty:string; hod?:string; programmes:string[] }
 export interface HeroSlide { id:string; image:string; alt:string; link?:string }
 export interface QuickLink { label:string; href:string; external?:boolean }
+export type DocumentCategory='act_statute'|'academic_calendar'|'syllabus'|'holiday_list'|'organogram'|'naac'|'nirf'|'iqac'|'form'|'other';
+export interface CmsDocument { id:number; slug:string; title:string; category:DocumentCategory; file?:string|null; year:string; description:string; is_published:boolean; sort_order:number }
 
 export type HostelType='boys'|'girls'|'coed';
 export interface Hostel {

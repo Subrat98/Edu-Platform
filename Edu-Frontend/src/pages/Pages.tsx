@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';
+import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
@@ -21,6 +21,17 @@ export function GenericPage(){
   const fallbackTitle=(slug==='overview'?path[0]||'About':slug).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const title=apiPage?.title||fallbackTitle;
   const designed=parsePageContent(apiPage?.content);
+  const [docsByCategory,setDocsByCategory]=useState<Record<string,CmsDocument[]>>({});
+  useEffect(()=>{
+    const cats=Array.from(new Set((designed?.blocks||[]).filter(b=>b.type==='documents'&&b.documentsCategory).map(b=>b.documentsCategory as string)));
+    if(!cats.length) return;
+    const tenantSlug=getActiveTenantSlug();
+    Promise.all(cats.map(cat=>fetch(`${API}/documents/?category=${encodeURIComponent(cat)}`,{headers:{'X-Tenant-Slug':tenantSlug}})
+      .then(r=>r.ok?r.json():null)
+      .then(data=>{const raw=data?(Array.isArray(data)?data:(data.results||[])):[];return [cat,raw] as [string,CmsDocument[]]})
+      .catch(()=>[cat,[]] as [string,CmsDocument[]])
+    )).then(pairs=>setDocsByCategory(Object.fromEntries(pairs)));
+  },[apiPage?.content]);
   const isDept=loc.pathname.includes('/departments');
   const dept=departments.find(d=>d.id===params.id||d.id===slug);
   return <div className="container inner-page"><Breadcrumb/><div className="page-heading"><span>OUR COLLEGE</span><h1>{dept?.name||title}</h1><p>{apiPage?.meta_description||'Explore information, resources and opportunities at Our College.'}</p></div>{isDept?<div className="content-card"><h2>{dept?.name||'Faculties and Departments'}</h2><p>{dept?`${dept.name} is part of ${dept.faculty}. The department offers a supportive academic environment with a focus on teaching, learning and research.`:'Explore our academic departments and discover programmes across the faculties.'}</p>{dept?<><h3>Programmes offered</h3><ul>{dept.programmes.map(p=><li key={p}>{p}</li>)}</ul></>:<div className="department-grid">{departments.map(d=><Link className="department-card" to={`/academics/departments/${d.id}`} key={d.id}><small>{d.faculty}</small><h3>{d.name}</h3><span>View details <ArrowRight size={15}/></span></Link>)}</div>}</div>:<div className="two-col-content"><article className="content-card designed-article">{designed?designed.blocks.map(blk=>{
@@ -31,6 +42,13 @@ export function GenericPage(){
     if(blk.type==='list')return <div className="designed-list" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=><li key={i}>{it}</li>)}</ul></div>;
     if(blk.type==='cards')return <div className="designed-cards-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-cards-grid">{(blk.cards||[]).map((c,i)=><div className="designed-card" key={i}>{c.image&&<img src={c.image} alt={c.title}/>}<h4>{c.title}</h4><p>{c.text}</p></div>)}</div></div>;
     if(blk.type==='button'&&blk.buttonText)return <div className="designed-btn-row" key={blk.id}><Link className="btn btn-primary" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={16}/></Link></div>;
+    if(blk.type==='documents'){
+      const docs=(docsByCategory[blk.documentsCategory||'']||[]).filter(d=>d.is_published!==false);
+      return <div className="designed-documents" key={blk.id}>
+        {blk.title&&<h3>{blk.title}</h3>}
+        {docs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{docs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}
+      </div>;
+    }
     return null;
   }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article><aside className="side-card"><h3>Quick Links</h3><Link to="/academics/calendar">Academic Calendar</Link><Link to="/admission/ug">Admissions</Link><Link to="/academics/departments">Departments</Link><Link to="/notices">Notices</Link><Link to="/contact">Contact Us</Link></aside></div>}</div>
 }

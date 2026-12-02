@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ArrowRight, Bed, Building2, Mail, MapPin, Phone, ShieldCheck, UtensilsCrossed, Wallet } from 'lucide-react';
+import { ArrowRight, Bed, Building2, Download, Mail, MapPin, Phone, ShieldCheck, UtensilsCrossed, Wallet } from 'lucide-react';
 import { ShareButton } from '../components/ShareButton';
+import { getActiveTenantSlug } from '../utils/tenant';
 import type { Hostel, HostelFee, HostelFeeHead, HostelMessMenuRow, HostelNotice, HostelRoomType } from '../types';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
@@ -17,8 +18,7 @@ const OCCURRENCES: Record<string, number> = { one_time: 1, monthly: 12, term: 2,
 const FEE_GROUP_LABEL: Record<string, string> = { one_time: 'One-time charges', recurring: 'Recurring charges', refundable: 'Refundable deposits' };
 
 function tenantHeaders() {
-  const tenantSlug = localStorage.getItem('college_tenant_slug') || 'our-college';
-  return { 'X-Tenant-Slug': tenantSlug };
+  return { 'X-Tenant-Slug': getActiveTenantSlug() };
 }
 
 async function fetchList<T>(path: string): Promise<T[]> {
@@ -61,13 +61,14 @@ export function HostelOverview() {
   useEffect(() => { fetchList<Hostel>('hostels/').then(h => { setHostels(h); setLoading(false); }); }, []);
   return <div className="container inner-page">
     <Breadcrumb trail={[{ label: 'Hostel' }]} />
-    <div className="page-heading"><span>CAMPUS LIFE</span><h1>Hostel</h1><p>Information on hostels, room types, mess facilities and fee structure.</p></div>
+    <div className="page-heading"><span>CAMPUS LIFE</span><h1>Hostel</h1><p>Browse hostel accommodation, amenities, room types, weekly mess menus, fee structures and admission-related notices.</p></div>
     {loading ? <div className="loading">Loading hostels…</div> : <div className="hostel-grid">
       {hostels.map(h => <Link className="hostel-card" to={`/hostel/${h.slug}`} key={h.id}>
-        <div className="hostel-card-icon"><Building2 /></div>
+        {h.image ? <img className="hostel-card-photo" src={h.image} alt={h.name} /> : <div className="hostel-card-icon"><Building2 /></div>}
         <span className="hostel-type-tag">{h.hostel_type === 'coed' ? 'Co-ed' : h.hostel_type === 'boys' ? 'Boys' : 'Girls'}</span>
         <h3>{h.name}</h3>
         <p>{h.location}</p>
+        {h.description && <p className="hostel-card-desc">{h.description}</p>}
         <span>View details <ArrowRight size={15} /></span>
       </Link>)}
       {!hostels.length && <div className="empty-state">No hostels are published yet.</div>}
@@ -99,12 +100,13 @@ export function HostelDetail() {
 
   return <div className="container inner-page">
     <Breadcrumb trail={[{ label: 'Hostel', to: '/hostel' }, { label: hostel.name }]} />
+    {hostel.image && <img className="hostel-banner" src={hostel.image} alt={hostel.name} />}
     <div className="page-heading"><span>{hostel.hostel_type === 'coed' ? 'CO-ED HOSTEL' : hostel.hostel_type === 'boys' ? 'BOYS HOSTEL' : 'GIRLS HOSTEL'}</span><h1>{hostel.name}</h1><p>{hostel.description}</p><ShareButton title={hostel.name} text={`${hostel.name} — Our College Hostel`} /></div>
     <div className="two-col-content">
       <article className="content-card">
         <h2>Facilities</h2>
         <ul className="facility-list">{hostel.facilities.map(f => <li key={f}><ShieldCheck size={15} /> {f}</li>)}</ul>
-        {hostel.rules_text && <><h3>Rules &amp; regulations</h3><p>{hostel.rules_text}</p></>}
+        {hostel.rules_text && <><h3>Rules &amp; regulations</h3><p>{hostel.rules_text}</p>{hostel.rules_file && <a className="download-link" href={hostel.rules_file} target="_blank" rel="noreferrer"><Download size={14} /> Download full rules (PDF)</a>}</>}
         {hostel.admission_process && <><h3>Admission process</h3><p>{hostel.admission_process}</p></>}
         {hostel.important_dates && <><h3>Important dates</h3><p>{hostel.important_dates}</p></>}
 
@@ -119,8 +121,8 @@ export function HostelDetail() {
           {!roomTypes.length && <p>Room type details will be published soon.</p>}
         </div>
 
-        {mess.length > 0 && <>
-          <h3><UtensilsCrossed size={16} /> Weekly mess menu</h3>
+        <h3><UtensilsCrossed size={16} /> Weekly mess menu</h3>
+        {mess.length > 0 ? <>
           <div className="mess-table-wrap">
             <table className="mess-table">
               <thead><tr><th>Day</th>{MEALS.map(m => <th key={m.key}>{m.label}</th>)}</tr></thead>
@@ -128,7 +130,7 @@ export function HostelDetail() {
             </table>
           </div>
           <MessCarousel mess={mess} />
-        </>}
+        </> : <p>Mess menu has not been published yet for this hostel.</p>}
 
         <Link className="btn btn-primary" to={`/hostel/fees?hostel=${hostel.slug}`}><Wallet size={16} /> View fee structure <ArrowRight size={15} /></Link>
       </article>
@@ -266,7 +268,7 @@ export function HostelNotices() {
       {notices.map(n => <article className="hostel-notice-row" key={n.id}>
         <time>{new Date(n.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</time>
         <span className={`notice-type-tag ${n.notice_type}`}>{n.notice_type.replace('_', ' ')}</span>
-        <div><h3>{n.title}</h3><small>{n.academic_year}</small></div>
+        <div><h3>{n.title}</h3><small>{n.academic_year}</small>{n.file && <a className="download-link" href={n.file} target="_blank" rel="noreferrer"><Download size={14} /> Download</a>}</div>
       </article>)}
       {!notices.length && <div className="empty-state">No hostel notices match your filters.</div>}
     </div>}
