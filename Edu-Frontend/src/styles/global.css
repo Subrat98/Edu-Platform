@@ -99,3 +99,6 @@
 
 .brand-right-img{height:58px;width:auto;max-width:120px;object-fit:contain;flex-shrink:0}
 @media(max-width:700px){.brand-right-img{display:none}}
+
+.goog-te-banner-frame,.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}

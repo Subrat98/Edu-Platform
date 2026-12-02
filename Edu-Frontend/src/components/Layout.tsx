@@ -9,6 +9,35 @@ export function SiteHeader(){
   const measureRef=useRef<HTMLDivElement>(null);
   const {increase,decrease,reset}=useFontScale();
   const {isDark,toggle:toggleTheme}=useThemeToggle();
+  const [lang,setLang]=useState<string>(()=>localStorage.getItem('college_lang')||'en');
+  useEffect(()=>{
+    document.documentElement.lang=lang;
+    const applyGoogleTranslate=(targetLang:string)=>{
+      const combo=document.querySelector('.goog-te-combo') as HTMLSelectElement|null;
+      if(combo){combo.value=targetLang;combo.dispatchEvent(new Event('change'));return true}
+      return false;
+    };
+    if(lang==='en'){
+      document.cookie='googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
+      applyGoogleTranslate('en');
+      return;
+    }
+    document.cookie=`googtrans=/en/${lang}; path=/`;
+    if(applyGoogleTranslate(lang))return;
+    (window as any).googleTranslateElementInit=()=>{
+      if((window as any).google?.translate?.TranslateElement){
+        new (window as any).google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,or',autoDisplay:false},'google_translate_element');
+        setTimeout(()=>applyGoogleTranslate(lang),300);
+      }
+    };
+    if(!document.getElementById('google-translate-script')){
+      const s=document.createElement('script');
+      s.id='google-translate-script';
+      s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      s.async=true;
+      document.body.appendChild(s);
+    }
+  },[lang]);
   const location=useLocation();
   const [navItems,setNavItems]=useState<NavItem[]>(staticNavigation);
   const [hasApiMenu,setHasApiMenu]=useState(false);
@@ -173,7 +202,8 @@ export function SiteHeader(){
       <Link to="/contact">Contact Us</Link>
       <Link to="/gallery">Gallery</Link>
       <form className="search-mini" onSubmit={e=>{e.preventDefault();location.pathname!='/search'&&window.location.assign(`/search?q=${encodeURIComponent(search)}`)}}><input aria-label="Search website" placeholder="Search..." value={search} onChange={e=>setSearch(e.target.value)}/><button aria-label="Search"><Search size={17}/></button></form>
-      <select className="lang-select" aria-label="Select language" defaultValue="en"><option value="en">English</option><option value="or">ଓଡ଼ିଆ</option></select>
+      <select className="lang-select notranslate" translate="no" aria-label="Select language" value={lang} onChange={e=>{const next=e.target.value;localStorage.setItem('college_lang',next);setLang(next)}}><option value="en">English</option><option value="hi">हिन्दी</option><option value="or">ଓଡ଼ିଆ</option></select>
+      <div id="google_translate_element" style={{display:'none'}} aria-hidden="true"/>
     </div></div>
     <header className="brand-header"><div className="container brand-inner">
       <Link to="/" className="brand-mark" aria-label={`${collegeName} home`}><img className="brand-logo" src={branding.logoUrl||'/logo.png'} alt={`${collegeName} logo`}/><span className="brand-copy"><strong>{collegeName.toUpperCase()}</strong><b lang="or">ଆମ କଲେଜ</b><small>Cuttack, Odisha</small></span></Link>
