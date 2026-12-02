@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button' | 'documents';
-=======
-export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'button' | 'stats' | 'quote' | 'timeline';
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
+export type BlockType = 'hero' | 'heading' | 'text' | 'image' | 'list' | 'cards' | 'stats' | 'quote' | 'timeline' | 'button' | 'documents';
 
 export interface PageCardItem {
   title: string;

@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react';
-<<<<<<< HEAD
-import { ArrowDown, ArrowUp, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Sparkles, Trash2, Type, Upload, AlignLeft, Grid, FileText } from 'lucide-react';
-=======
-import { ArrowDown, ArrowUp, BarChart3, Clock, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Quote, Sparkles, Trash2, Type, Upload, AlignLeft, Grid } from 'lucide-react';
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
+import { ArrowDown, ArrowUp, BarChart3, Clock, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Quote, Sparkles, Trash2, Type, Upload, AlignLeft, Grid, FileText } from 'lucide-react';
 import type { BlockType, DesignedPageData, PageBlock } from '../types/pageBlocks';
 import { parsePageContent, plainTextToBlocks } from '../types/pageBlocks';
 

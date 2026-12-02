@@ -1,19 +1,11 @@
 {
   "page": [
     {
-<<<<<<< HEAD
       "title": "NAAC Accreditation",
       "slug": "naac",
       "section": "naac",
       "show_in_dropdown": false,
       "content": "NAAC accreditation status, SSR reports, and institutional quality benchmarks.",
-=======
-      "title": "Sports Council",
-      "slug": "sports",
-      "section": "sports",
-      "show_in_dropdown": false,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"sports-hero\", \"type\": \"hero\", \"title\": \"Sports Council\", \"subtitle\": \"Official information and resources for Sports Council at Our College, Bhubaneswar.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"sports-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Sports Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Sports Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
       "meta_description": "",
       "is_published": true
     },
@@ -138,7 +130,6 @@
       "title": "Cells and Centers",
       "slug": "cells-centers",
       "section": "cells-centers",
-<<<<<<< HEAD
       "show_in_dropdown": false,
       "content": "Specialized academic, career guidance, grievance redressal, and welfare cells.",
       "meta_description": "",
@@ -205,11 +196,6 @@
       "show_in_dropdown": false,
       "content": "Online Public Access Catalogue for searching library books and journals.",
       "meta_description": "",
-=======
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"cells-centers-hero\", \"type\": \"hero\", \"title\": \"Cells and Centers\", \"subtitle\": \"Dedicated cells for gender sensitization, anti-ragging, career placement, and skill development.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"cells-centers-list-0\", \"type\": \"list\", \"title\": \"Welfare & Statutory Cells\", \"items\": [\"Women Development Cell & Internal Complaints Committee (ICC)\", \"Anti-Ragging Cell & Grievance Redressal Cell\", \"SC/ST Cell, Minority Cell & Equal Opportunity Cell\", \"Career Counselling & Placement Cell, EDC & Skill Development Centre\", \"Language Lab, Yoga & Wellness Centre, and Eco / Green Club\"]}, {\"id\": \"cells-centers-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Cells and Centers\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Cells and Centers.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Special-purpose cells supporting student welfare, skills, and statutory compliance.",
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
       "is_published": true
     },
     {
@@ -764,73 +750,10 @@
   ],
   "notice": [
     {
-<<<<<<< HEAD
       "title": "Online Examination Form Fill-up \u2014 Semester Examination",
       "description": "",
       "date": "2026-11-24",
       "category": "examination",
-=======
-      "title": "Notice regarding fee payment for 3rd Semester examination form fill-up",
-      "description": "Notice regarding fee payment for 3rd Semester examination form fill-up",
-      "date": "2026-11-27",
-      "category": "examination",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Admission notification 2026\u201327: Online application begins from 01 December 2026",
-      "description": "Admission notification 2026\u201327: Online application begins from 01 December 2026",
-      "date": "2026-11-26",
-      "category": "admission",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Last date for National Scholarship Portal verification extended to 05 December 2026",
-      "description": "Last date for National Scholarship Portal verification extended to 05 December 2026",
-      "date": "2026-11-24",
-      "category": "general",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "UG second semester results published",
-      "description": "UG second semester results published",
-      "date": "2026-11-24",
-      "category": "result",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Tender notice for campus laboratory equipment",
-      "description": "Tender notice for campus laboratory equipment",
-      "date": "2026-11-24",
-      "category": "tender",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Inter-college cultural festival \u2014 registration notice",
-      "description": "Inter-college cultural festival \u2014 registration notice",
-      "date": "2026-11-24",
-      "category": "event",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Walk-in interview for guest faculty positions",
-      "description": "Walk-in interview for guest faculty positions",
-      "date": "2026-11-24",
-      "category": "recruitment",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Academic Calendar for the session 2026\u201327 released",
-      "description": "Academic Calendar for the session 2026\u201327 released",
-      "date": "2026-11-24",
-      "category": "general",
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
       "file": "",
       "is_published": true
     },
@@ -843,13 +766,8 @@
       "is_published": true
     },
     {
-<<<<<<< HEAD
       "title": "Academic Calendar for the session 2026\u201327 released",
       "description": "",
-=======
-      "title": "Online Examination Form Fill-up \u2014 Semester Examination",
-      "description": "Online Examination Form Fill-up \u2014 Semester Examination",
->>>>>>> bf205a7e65ea31b1e12e9abaae647f548e76f05a
       "date": "2026-11-24",
       "category": "general",
       "file": "",
