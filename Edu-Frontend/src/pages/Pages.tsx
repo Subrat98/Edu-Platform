@@ -60,3 +60,56 @@ export function SearchPage(){const loc=useLocation();const q=new URLSearchParams
 function navigationLinks(){return [{label:'About Our College',href:'/about/overview'},{label:'Admissions',href:'/admission/ug'},{label:'Departments',href:'/academics/departments'},{label:'Library',href:'/library'},{label:'Contact Us',href:'/contact'}]}
 export function Gallery(){return <div className="container inner-page"><div className="page-heading"><span>CAMPUS LIFE</span><h1>Photo Gallery</h1><p>A glimpse of learning, discovery and community.</p><ShareButton title="Our College Gallery" text="Check out photos from Our College"/></div><div className="gallery-grid gallery-full">{[campus,...heroImages.slice(1),'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'].map((src,i)=><img src={src} alt={`College gallery ${i+1}`} key={src}/>)}</div></div>}
 export function Contact(){const [sent,setSent]=useState(false);return <div className="container inner-page"><div className="page-heading"><span>WE ARE HERE TO HELP</span><h1>Contact Us</h1><p>Reach out to the college for enquiries and assistance.</p></div><div className="contact-layout"><div className="content-card contact-details"><h2>Get in touch</h2><p><MapPin/> Cuttack, Odisha – 753001, India</p><p><Phone/> <a href="tel:+911234567890">+91 1234 567890</a></p><p><Mail/> <a href="mailto:info@ourcollege.ac.in">info@ourcollege.ac.in</a></p><div className="map-placeholder"><MapPin size={32}/><b>Our College</b><span>Cuttack, Odisha</span><a href="https://maps.google.com/?q=Cuttack+Odisha" target="_blank" rel="noreferrer">Open map <ArrowRight size={14}/></a></div></div><form className="content-card contact-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><h2>Send an enquiry</h2><label>Full name<input required minLength={2} placeholder="Your name"/></label><label>Email address<input required type="email" placeholder="you@example.com"/></label><label>Subject<input required placeholder="How can we help?"/></label><label>Message<textarea required rows={5} placeholder="Write your message..."/></label><button className="btn btn-primary">Send message <ArrowRight size={16}/></button>{sent&&<p className="success-msg">Thank you. Your demo enquiry has been received locally.</p>}</form></div></div>}
+
+export function PortalLoginPage(){
+  return (
+    <div className="container inner-page full-bleed-page">
+      <Breadcrumb/>
+      <div className="portal-banner">
+        <span className="portal-badge">EXAMINATION MANAGEMENT SYSTEM</span>
+        <h1>Examination Portal Login</h1>
+        <p>Access examination schedules, admit cards, internal mark entry, and semester results for Our College.</p>
+      </div>
+      <div className="portal-grid">
+        <div className="portal-card portal-staff">
+          <div className="portal-card-head">
+            <div className="portal-icon"><Users size={28}/></div>
+            <div>
+              <small>FACULTY &amp; ADMINISTRATION</small>
+              <h2>Staff Login</h2>
+            </div>
+          </div>
+          <p>For Principals, Controller of Examinations, HODs, and faculty members.</p>
+          <ul>
+            <li>Upload examination notices &amp; routines</li>
+            <li>Manage internal marks &amp; evaluation records</li>
+            <li>Publish examination circulars &amp; forms</li>
+          </ul>
+          <Link className="btn btn-primary portal-btn" to="/admin">Staff Login <ArrowRight size={16}/></Link>
+        </div>
+        <div className="portal-card portal-student">
+          <div className="portal-card-head">
+            <div className="portal-icon"><GraduationCap size={28}/></div>
+            <div>
+              <small>UG / PG / PHD STUDENTS</small>
+              <h2>Student Login</h2>
+            </div>
+          </div>
+          <p>For students using their Roll Number / Registration ID.</p>
+          <ul>
+            <li>Download Admit Cards &amp; Examination Forms</li>
+            <li>View Internal Assessment &amp; Semester Results</li>
+            <li>Access Library &amp; Academic Portal Services</li>
+          </ul>
+          <Link className="btn btn-gold portal-btn" to="/lms/login">Student Login <ArrowRight size={16}/></Link>
+        </div>
+      </div>
+      <div className="portal-links-bar">
+        <Link to="/examination/results"><ClipboardList size={16}/> Online Exams &amp; Results</Link>
+        <Link to="/examination/rules"><BookOpen size={16}/> Examination Rules</Link>
+        <Link to="/examination/notifications"><Bell size={16}/> Exam Notifications</Link>
+        <Link to="/examination/forms"><Download size={16}/> Download Forms</Link>
+      </div>
+    </div>
+  );
+}
