@@ -1,11 +1,11 @@
 {
   "page": [
     {
-      "title": "NAAC Accreditation",
-      "slug": "naac",
-      "section": "naac",
+      "title": "Sports Council",
+      "slug": "sports",
+      "section": "sports",
       "show_in_dropdown": false,
-      "content": "NAAC accreditation status, SSR reports, and institutional quality benchmarks.",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"sports-hero\", \"type\": \"hero\", \"title\": \"Sports Council\", \"subtitle\": \"Official information and resources for Sports Council at Our College, Bhubaneswar.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"sports-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Sports Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Sports Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "",
       "is_published": true
     },
@@ -16,15 +16,6 @@
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"iqac-hero\", \"type\": \"hero\", \"title\": \"Internal Quality Assurance Cell (IQAC)\", \"subtitle\": \"Post-accreditation quality sustenance mechanism aligned with UGC and NAAC guidelines.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"iqac-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"AAA\", \"label\": \"Annual Audit\"}, {\"value\": \"SSS\", \"label\": \"Student Survey\"}, {\"value\": \"AQAR\", \"label\": \"Annual Report\"}, {\"value\": \"FDP\", \"label\": \"Faculty Dev\"}]}, {\"id\": \"iqac-list-0\", \"type\": \"list\", \"title\": \"Core Functions\", \"items\": [\"Develop quality benchmarks for academic and administrative activities.\", \"Facilitate creation of a learner-centric environment.\", \"Collect and analyse feedback from students, teachers, alumni and employers.\", \"Prepare and submit the AQAR annually to NAAC.\"]}, {\"id\": \"iqac-list-1\", \"type\": \"list\", \"title\": \"Quality Initiatives\", \"items\": [\"Academic and Administrative Audit (AAA) every year\", \"Green Audit, Energy Audit and Gender Audit\", \"Student Satisfaction Survey (SSS) & Bridge courses\"]}, {\"id\": \"iqac-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Internal Quality Assurance Cell (IQAC)\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Internal Quality Assurance Cell (IQAC).\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "Plans, monitors and documents academic and administrative quality initiatives.",
-      "is_published": true
-    },
-    {
-      "title": "NIRF Ranking & Disclosures",
-      "slug": "nirf",
-      "section": "nirf",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"nirf-hero\", \"type\": \"hero\", \"title\": \"NIRF Ranking & Disclosures\", \"subtitle\": \"Annual participation in the NIRF College category with transparent public disclosures.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"nirf-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"40%\", \"label\": \"TLR Weightage\"}, {\"value\": \"25%\", \"label\": \"Graduation Outcomes\"}, {\"value\": \"15%\", \"label\": \"Research Practice\"}, {\"value\": \"201\u2013300\", \"label\": \"2025 Rank Band\"}]}, {\"id\": \"nirf-list-0\", \"type\": \"list\", \"title\": \"Ranking Parameters & Participation\", \"items\": [\"Teaching, Learning & Resources (TLR) \u2013 40%\", \"Graduation Outcomes (GO) \u2013 25% | Research & Professional Practice (RP) \u2013 15%\", \"Outreach & Inclusivity (OI) \u2013 10% | Peer Perception (PR) \u2013 10%\", \"Participated in 2023, 2024, 2025; 2026 submission in progress.\"]}, {\"id\": \"nirf-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 NIRF Ranking & Disclosures\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for NIRF Ranking & Disclosures.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "National Institutional Ranking Framework data and mandatory disclosures.",
       "is_published": true
     },
     {
@@ -41,17 +32,8 @@
       "slug": "vision-mission",
       "section": "about",
       "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"vm-hero\", \"type\": \"hero\", \"title\": \"Vision and Mission\", \"subtitle\": \"Guided by our motto of liberating knowledge, we are committed to academic excellence, inclusivity, innovation, and nation-building.\", \"image\": \"http://127.0.0.1:8000/media/tenants/tenant_1/pages/08b87188_images%20(4).jpeg\", \"buttonText\": \"About Our College\", \"link\": \"/about/overview\"}, {\"id\": \"vm-quote\", \"type\": \"quote\", \"title\": \"\u0938\u093e \u0935\u093f\u0926\u094d\u092f\u093e \u092f\u093e \u0935\u093f\u092e\u0941\u0915\u094d\u0924\u092f\u0947 (Sa Vidya Ya Vimuktaya)\", \"subtitle\": \"\u201cKnowledge is that which liberates.\u201d \u2014 Institutional Motto\"}, {\"id\": \"vm-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"Quality\", \"label\": \"Teaching & Research\"}, {\"value\": \"Inclusive\", \"label\": \"Equitable Campus\"}, {\"value\": \"Skill-Based\", \"label\": \"Future-Ready Courses\"}, {\"value\": \"Global\", \"label\": \"Collaborations & Impact\"}]}, {\"id\": \"vm-vision-list\", \"type\": \"list\", \"title\": \"Our Vision\", \"items\": [\"Holistic development of students through the promotion of quality teaching, mentorship, and interdisciplinary research.\", \"Enhancing global visibility in terms of academic quality, employability, inclusiveness, and student empowerment.\", \"Equipping and enabling learners with knowledge, confidence, and ethical values to lead a purposeful and meaningful life.\"]}, {\"id\": \"vm-mission-list\", \"type\": \"list\", \"title\": \"Our Mission\", \"items\": [\"To strive for excellence by continuously enriching the curriculum and institutional work culture through innovative teaching, research, and extension activities.\", \"To ensure a stress-free and inclusive learning environment by providing accessible facilities and support to students from diverse backgrounds.\", \"To develop entrepreneurial skills and self-reliance among students through well-structured, skill-based, future-ready, and value-added courses.\", \"To build student capacity through hands-on experiential learning in collaboration with institutions of national and international repute.\", \"To maximize active student participation in leadership, community outreach, and nation-building initiatives.\"]}, {\"id\": \"vm-cards\", \"type\": \"cards\", \"title\": \"Core Values & Strategic Pillars\", \"cards\": [{\"title\": \"Academic Excellence\", \"text\": \"Continuous curriculum enrichment, outcome-based education, and research rigor.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=80\"}, {\"title\": \"Inclusiveness & Equity\", \"text\": \"A supportive, accessible, and stress-free campus welcoming learners from every background.\", \"image\": \"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80\"}, {\"title\": \"Skill & Nation Building\", \"text\": \"Entrepreneurial mindset, industry readiness, and ethical leadership for society.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80\"}]}]}",
-      "meta_description": "Institutional motto, vision statement, mission objectives, and core values of Our College.",
-      "is_published": true
-    },
-    {
-      "title": "Registrar",
-      "slug": "registrar",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"reg-hero\", \"type\": \"hero\", \"title\": \"Registrar\", \"subtitle\": \"Custodian of institutional records, statutory compliance, and general administration.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"reg-cards\", \"type\": \"cards\", \"title\": \"Office of the Registrar\", \"cards\": [{\"title\": \"Dr. Registrar\", \"text\": \"Administrative Head & Secretary to Statutory Bodies. Email: registrar@ourcollege.ac.in\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"reg-list\", \"type\": \"list\", \"title\": \"Key Responsibilities\", \"items\": [\"Maintains official records, properties, and institutional seal.\", \"Acts as Secretary to the Syndicate and Academic Council.\", \"Coordinates establishment, RTI, legal, and statutory compliance.\"]}]}",
-      "meta_description": "Custodian of institutional records and administration.",
+      "content": "Our vision is to provide quality higher education fostering research and innovation.",
+      "meta_description": "",
       "is_published": true
     },
     {
@@ -61,6 +43,15 @@
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"otg-monitoring-hero\", \"type\": \"hero\", \"title\": \"OTG Monitoring Dashboard\", \"subtitle\": \"Real-time visibility for Principal, HODs, IQAC, and Higher Education Department.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"otg-monitoring-list-0\", \"type\": \"list\", \"title\": \"Monitored Parameters\", \"items\": [\"Daily Student & Faculty Attendance (biometric / app based)\", \"Weekly Class Engagement & Syllabus Completion percentage\", \"Real-time Infrastructure Complaints & Fee/Scholarship status\", \"Monthly RUSA / civil work progress with geo-tagged photographs\"]}, {\"id\": \"otg-monitoring-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 OTG Monitoring Dashboard\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for OTG Monitoring Dashboard.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "On-The-Go real-time monitoring of attendance, classes, and campus projects.",
+      "is_published": true
+    },
+    {
+      "title": "Registrar",
+      "slug": "registrar",
+      "section": "administration",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"reg-hero\", \"type\": \"hero\", \"title\": \"Registrar\", \"subtitle\": \"Custodian of institutional records, statutory compliance, and general administration.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"reg-cards\", \"type\": \"cards\", \"title\": \"Office of the Registrar\", \"cards\": [{\"title\": \"Dr. Registrar\", \"text\": \"Administrative Head & Secretary to Statutory Bodies. Email: registrar@ourcollege.ac.in\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"reg-list\", \"type\": \"list\", \"title\": \"Key Responsibilities\", \"items\": [\"Maintains official records, properties, and institutional seal.\", \"Acts as Secretary to the Syndicate and Academic Council.\", \"Coordinates establishment, RTI, legal, and statutory compliance.\"]}]}",
+      "meta_description": "Custodian of institutional records and administration.",
       "is_published": true
     },
     {
@@ -79,15 +70,6 @@
       "show_in_dropdown": false,
       "content": "{\"logoUrl\":\"\",\"naacImageUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/ab786a64_naac_a_plus_plus_badge_150x150.png\",\"rightImage1Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/9d411f25_WhatsApp%20Image%202026-11-26%20at%2014.27.43.jpeg\",\"rightImage2Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/43d26ef8_WhatsApp%20Image%202026-11-26%20at%2014.27.43%20(1).jpeg\"}",
       "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Central Library",
-      "slug": "library",
-      "section": "library",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"library-hero\", \"type\": \"hero\", \"title\": \"Central Library\", \"subtitle\": \"Supporting teaching, learning, and research with printed and digital resources.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\", \"buttonText\": \"LMS Login\", \"link\": \"/lms/login\"}, {\"id\": \"library-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"48,000\", \"label\": \"Books (Titles)\"}, {\"value\": \"45\", \"label\": \"Print Journals\"}, {\"value\": \"6,000,000+\", \"label\": \"N-LIST E-Resources\"}, {\"value\": \"350\", \"label\": \"Odia Manuscripts\"}]}, {\"id\": \"library-cards-0\", \"type\": \"cards\", \"title\": \"Collection & Digital Access\", \"cards\": [{\"title\": \"Print & Rare Collection\", \"text\": \"48,000 books, 45 journals, 350 Odia manuscripts, 12 newspapers, and 800 CDs/DVDs.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"E-Resources & Digital Library\", \"text\": \"20 terminals with N-LIST/INFLIBNET, NDLI, SWAYAM, e-PG Pathshala, Shodhganga & DELNET.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student Services\", \"text\": \"Circulation, Reference, Reprography, SC/ST Book Bank, Inter-library loan & Plagiarism check.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"library-list-0\", \"type\": \"list\", \"title\": \"Library Timings\", \"items\": [\"Monday\u2013Friday: 9:00 AM \u2013 5:00 PM\", \"Saturday: 9:00 AM \u2013 1:00 PM\", \"Examination Period: 9:00 AM \u2013 7:00 PM\", \"Sunday & Public Holidays: Closed\"]}, {\"id\": \"library-list-1\", \"type\": \"list\", \"title\": \"Borrowing Rules\", \"items\": [\"UG students: 2 books for 14 days | PG students: 3 books for 21 days | Faculty: 10 books/semester.\", \"Overdue fine: \u20b91 per day per book; bags deposited at counter; Library ID mandatory.\"]}]}",
-      "meta_description": "Fully automated, Wi-Fi enabled knowledge centre with 48,000+ books and N-LIST.",
       "is_published": true
     },
     {
@@ -118,39 +100,12 @@
       "is_published": true
     },
     {
-      "title": "Administration Overview",
-      "slug": "administration-overview",
-      "section": "administration",
-      "show_in_dropdown": false,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"administration-overview-hero\", \"type\": \"hero\", \"title\": \"Administration Overview\", \"subtitle\": \"Official information and resources for Administration Overview at Our College, Bhubaneswar.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"administration-overview-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Administration Overview\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Administration Overview.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Cells and Centers",
-      "slug": "cells-centers",
-      "section": "cells-centers",
-      "show_in_dropdown": false,
-      "content": "Specialized academic, career guidance, grievance redressal, and welfare cells.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "About Our College",
-      "slug": "overview",
-      "section": "about",
+      "title": "Central Library",
+      "slug": "library",
+      "section": "library",
       "show_in_dropdown": true,
-      "content": "Welcome to Our College. Dedicated to excellence in higher education and research.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Vision and Mission",
-      "slug": "vision-mission",
-      "section": "about",
-      "show_in_dropdown": true,
-      "content": "Our vision is to provide quality higher education fostering research and innovation.",
-      "meta_description": "",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"library-hero\", \"type\": \"hero\", \"title\": \"Central Library\", \"subtitle\": \"Supporting teaching, learning, and research with printed and digital resources.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\", \"buttonText\": \"LMS Login\", \"link\": \"/lms/login\"}, {\"id\": \"library-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"48,000\", \"label\": \"Books (Titles)\"}, {\"value\": \"45\", \"label\": \"Print Journals\"}, {\"value\": \"6,000,000+\", \"label\": \"N-LIST E-Resources\"}, {\"value\": \"350\", \"label\": \"Odia Manuscripts\"}]}, {\"id\": \"library-cards-0\", \"type\": \"cards\", \"title\": \"Collection & Digital Access\", \"cards\": [{\"title\": \"Print & Rare Collection\", \"text\": \"48,000 books, 45 journals, 350 Odia manuscripts, 12 newspapers, and 800 CDs/DVDs.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"E-Resources & Digital Library\", \"text\": \"20 terminals with N-LIST/INFLIBNET, NDLI, SWAYAM, e-PG Pathshala, Shodhganga & DELNET.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student Services\", \"text\": \"Circulation, Reference, Reprography, SC/ST Book Bank, Inter-library loan & Plagiarism check.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"library-list-0\", \"type\": \"list\", \"title\": \"Library Timings\", \"items\": [\"Monday\u2013Friday: 9:00 AM \u2013 5:00 PM\", \"Saturday: 9:00 AM \u2013 1:00 PM\", \"Examination Period: 9:00 AM \u2013 7:00 PM\", \"Sunday & Public Holidays: Closed\"]}, {\"id\": \"library-list-1\", \"type\": \"list\", \"title\": \"Borrowing Rules\", \"items\": [\"UG students: 2 books for 14 days | PG students: 3 books for 21 days | Faculty: 10 books/semester.\", \"Overdue fine: \u20b91 per day per book; bags deposited at counter; Library ID mandatory.\"]}]}",
+      "meta_description": "Fully automated, Wi-Fi enabled knowledge centre with 48,000+ books and N-LIST.",
       "is_published": true
     },
     {
@@ -163,38 +118,29 @@
       "is_published": true
     },
     {
-      "title": "Academics Overview",
-      "slug": "academics-overview",
-      "section": "academics",
+      "title": "International Cell",
+      "slug": "international",
+      "section": "international",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"international-hero\", \"type\": \"hero\", \"title\": \"International Cell\", \"subtitle\": \"Facilitating international MoUs, faculty/student exchange, and global scholarships.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"international-list-0\", \"type\": \"list\", \"title\": \"Partner Institutions & Support\", \"items\": [\"University of Colombo (Sri Lanka) \u2013 Faculty exchange & joint seminars\", \"Tribhuvan University (Nepal) \u2013 Student exchange & language programmes\", \"University of Dhaka (Bangladesh) & Edinburgh Napier University (UK)\", \"Contact: international@ourcollege.edu.in\"]}, {\"id\": \"international-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 International Cell\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for International Cell.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Global collaborations, MoUs, and Study in India student support.",
+      "is_published": true
+    },
+    {
+      "title": "NIRF Ranking & Data",
+      "slug": "nirf",
+      "section": "nirf",
       "show_in_dropdown": false,
-      "content": "Explore academic programmes, faculties, departments, syllabus, and academic calendar.",
+      "content": "{\"version\": 1, \"template\": \"nirf\", \"blocks\": [{\"id\": \"nirf-hero\", \"type\": \"hero\", \"title\": \"NIRF\", \"subtitle\": \"National Institutional Ranking Framework\", \"buttonText\": \"Visit NIRF India\", \"link\": \"https://www.nirfindia.org\"}, {\"id\": \"nirf-heading-1\", \"type\": \"heading\", \"title\": \"About NIRF\"}, {\"id\": \"nirf-text-1\", \"type\": \"text\", \"text\": \"The National Institutional Ranking Framework (NIRF) is an annual ranking system introduced by India's Ministry of Education in 2015 to rank institutions of higher education across the country. Institutions submit verified data each year, which is independently assessed to produce category-wise rankings (overall, university, college, engineering, management, and more).\"}, {\"id\": \"nirf-heading-2\", \"type\": \"heading\", \"title\": \"How Institutions Are Ranked\"}, {\"id\": \"nirf-list-1\", \"type\": \"list\", \"title\": \"The 5 NIRF Parameters\", \"items\": [\"Teaching, Learning & Resources (TLR)\", \"Research and Professional Practice (RP)\", \"Graduation Outcomes (GO)\", \"Outreach and Inclusivity (OI)\", \"Perception (PR)\"]}, {\"id\": \"nirf-documents-1\", \"type\": \"documents\", \"title\": \"NIRF Reports & Submissions\", \"documentsCategory\": \"nirf\"}]}",
       "meta_description": "",
       "is_published": true
     },
     {
-      "title": "Admissions Overview",
-      "slug": "admission-overview",
-      "section": "admission",
+      "title": "Cells and Centers",
+      "slug": "cells-centers",
+      "section": "cells-centers",
       "show_in_dropdown": false,
-      "content": "Undergraduate, Postgraduate, and Ph.D. admission guidelines, eligibility, and schedules.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Examination Cell",
-      "slug": "examination-overview",
-      "section": "examination",
-      "show_in_dropdown": false,
-      "content": "Examination schedules, notifications, rules, results, and student portal.",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "OPAC Library Catalogue",
-      "slug": "opac",
-      "section": "opac",
-      "show_in_dropdown": false,
-      "content": "Online Public Access Catalogue for searching library books and journals.",
+      "content": "Specialized academic, career guidance, grievance redressal, and welfare cells.",
       "meta_description": "",
       "is_published": true
     },
@@ -226,12 +172,12 @@
       "is_published": true
     },
     {
-      "title": "Controller of Examinations",
-      "slug": "controller-of-examinations",
+      "title": "Comptroller of Finance",
+      "slug": "comptroller-of-finance",
       "section": "administration",
       "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"coe-hero\", \"type\": \"hero\", \"title\": \"Controller of Examinations\", \"subtitle\": \"Ensuring fair, timely, and transparent conduct of examinations and result publication.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"coe-list\", \"type\": \"list\", \"title\": \"Examination Cell Functions\", \"items\": [\"Schedules semester and annual examinations across UG, PG, and PhD programmes.\", \"Manages question paper moderation, evaluation, and timely result declaration.\", \"Issues mark sheets, provisional certificates, and degree transcripts.\"]}, {\"id\": \"controller-of-examinations-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Controller of Examinations\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Controller of Examinations.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Conduct of examinations and result publication.",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"cof-hero\", \"type\": \"hero\", \"title\": \"Comptroller of Finance\", \"subtitle\": \"Stewarding institutional budgets, grants, audits, and transparent financial management.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"cof-list\", \"type\": \"list\", \"title\": \"Financial Governance\", \"items\": [\"Prepares annual budget estimates and monitors fund utilization.\", \"Manages UGC, RUSA, and State Government grants and scholarships.\", \"Coordinates internal and statutory audits for full financial accountability.\"]}, {\"id\": \"comptroller-of-finance-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Comptroller of Finance\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Comptroller of Finance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Financial planning, budgeting, and accounts.",
       "is_published": true
     },
     {
@@ -244,15 +190,6 @@
       "is_published": true
     },
     {
-      "title": "Comptroller of Finance",
-      "slug": "comptroller-of-finance",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"cof-hero\", \"type\": \"hero\", \"title\": \"Comptroller of Finance\", \"subtitle\": \"Stewarding institutional budgets, grants, audits, and transparent financial management.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"cof-list\", \"type\": \"list\", \"title\": \"Financial Governance\", \"items\": [\"Prepares annual budget estimates and monitors fund utilization.\", \"Manages UGC, RUSA, and State Government grants and scholarships.\", \"Coordinates internal and statutory audits for full financial accountability.\"]}, {\"id\": \"comptroller-of-finance-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Comptroller of Finance\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Comptroller of Finance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Financial planning, budgeting, and accounts.",
-      "is_published": true
-    },
-    {
       "title": "Students\u2019 Welfare",
       "slug": "students-welfare",
       "section": "administration",
@@ -262,12 +199,12 @@
       "is_published": true
     },
     {
-      "title": "Alumni Cell",
-      "slug": "alumni",
-      "section": "alumni",
+      "title": "Controller of Examinations",
+      "slug": "controller-of-examinations",
+      "section": "administration",
       "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"alumni-hero\", \"type\": \"hero\", \"title\": \"Alumni Cell\", \"subtitle\": \"Registered Alumni Association fostering lifelong mentorship, scholarships, and campus growth.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"alumni-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"12,000+\", \"label\": \"Alumni Network\"}, {\"value\": \"28 Dec 2026\", \"label\": \"Alumni Meet\"}, {\"value\": \"Smruti\", \"label\": \"Newsletter\"}, {\"value\": \"\u20b9500\", \"label\": \"Lifetime Fee\"}]}, {\"id\": \"alumni-cards-0\", \"type\": \"cards\", \"title\": \"Distinguished Alumni\", \"cards\": [{\"title\": \"Dr. Subrat Kumar Das (1992)\", \"text\": \"Professor, Central University\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Smt. Pratima Rath (1998)\", \"text\": \"Odisha Administrative Service Officer\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Sri Rajesh Patra (2005)\", \"text\": \"Senior Software Engineer, Bengaluru\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Ms. Sunita Biswal (2012) & Sri Amit Pradhan (2016)\", \"text\": \"Startup Odisha Founder & International Athlete\", \"image\": \"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"alumni-list-0\", \"type\": \"list\", \"title\": \"Objectives & Activities\", \"items\": [\"Maintain alumni database, organise Annual Alumni Meet (28 Dec 2026), and publish newsletter Smruti.\", \"Run Alumni Mentorship Programme, Career Talk Series, and Alumni Scholarship Fund.\", \"Online registration available with name, batch, programme, and current occupation (\u20b9500 lifetime fee).\"]}]}",
-      "meta_description": "Connecting 12,000+ graduates with the college and current students.",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"coe-hero\", \"type\": \"hero\", \"title\": \"Controller of Examinations\", \"subtitle\": \"Ensuring fair, timely, and transparent conduct of examinations and result publication.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"coe-list\", \"type\": \"list\", \"title\": \"Examination Cell Functions\", \"items\": [\"Schedules semester and annual examinations across UG, PG, and PhD programmes.\", \"Manages question paper moderation, evaluation, and timely result declaration.\", \"Issues mark sheets, provisional certificates, and degree transcripts.\"]}, {\"id\": \"controller-of-examinations-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Controller of Examinations\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Controller of Examinations.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Conduct of examinations and result publication.",
       "is_published": true
     },
     {
@@ -277,15 +214,6 @@
       "show_in_dropdown": false,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"academics-overview-hero\", \"type\": \"hero\", \"title\": \"Academics Overview\", \"subtitle\": \"18 departments offering UG, PG, and skill programmes affiliated to Utkal University.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"academics-overview-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"18\", \"label\": \"Departments\"}, {\"value\": \"UG & PG\", \"label\": \"Arts, Science, Commerce\"}, {\"value\": \"NEP 2020\", \"label\": \"CBCS Curriculum\"}, {\"value\": \"July\u2013June\", \"label\": \"Academic Cycle\"}]}, {\"id\": \"academics-overview-cards-0\", \"type\": \"cards\", \"title\": \"Programmes Offered\", \"cards\": [{\"title\": \"Undergraduate (UG)\", \"text\": \"B.A. (Hons), B.Sc. (Hons), and B.Com. (Hons) across 18 departments.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Postgraduate (PG)\", \"text\": \"M.A. (Odia, English, Pol. Science) and M.Sc. (Chemistry, Mathematics).\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Add-On & Skill Courses\", \"text\": \"Certificate & Diploma in Computer Applications, Spoken English, and Tally.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"academics-overview-list-0\", \"type\": \"list\", \"title\": \"Teaching\u2013Learning & Student Resources\", \"items\": [\"Lecture, tutorial, and practical sessions as per Utkal University regulations.\", \"ICT tools, smart classrooms, and LMS for e-content, assignments, and quizzes.\", \"Mentor\u2013mentee system, remedial classes, field visits, and internships.\", \"Syllabus (CBCS/NEP 2020), Class Routine, Question Papers, and Attendance Reports.\"]}]}",
       "meta_description": "18 departments offering UG, PG, and skill programmes affiliated to Utkal University.",
-      "is_published": true
-    },
-    {
-      "title": "Examination Section",
-      "slug": "examination-overview",
-      "section": "examination",
-      "show_in_dropdown": false,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"examination-overview-hero\", \"type\": \"hero\", \"title\": \"Examination Section\", \"subtitle\": \"Internal assessments, Utkal University semester exams, rules, and results.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"examination-overview-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"25 Marks\", \"label\": \"Internal Assessment\"}, {\"value\": \"75%\", \"label\": \"Min Attendance\"}, {\"value\": \"Nov\u2013Dec\", \"label\": \"Odd Semester Exam\"}, {\"value\": \"May\u2013June\", \"label\": \"Even Semester Exam\"}]}, {\"id\": \"examination-overview-cards-0\", \"type\": \"cards\", \"title\": \"Assessment & Results\", \"cards\": [{\"title\": \"Internal Assessment\", \"text\": \"Attendance (5 marks), Mid-Sem Test (10 marks), Assignment/Seminar (10 marks).\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"University Exams\", \"text\": \"Centre for Utkal University Odd (Nov\u2013Dec) and Even (May\u2013June) semester exams.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Results & Revaluation\", \"text\": \"Internal results on LMS dashboard; apply for re-totalling or scrutiny per norms.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"examination-overview-list-0\", \"type\": \"list\", \"title\": \"Examination Rules & Downloads\", \"items\": [\"Carry Admit Card and College ID Card; mobile phones and smart watches are strictly prohibited.\", \"Reporting time is 30 minutes before the examination begins.\", \"Downloads: Examination Routine, Admit Card, Model Question Papers, Revaluation Form.\"]}]}",
-      "meta_description": "Internal assessments, Utkal University semester exams, rules, and results.",
       "is_published": true
     },
     {
@@ -316,48 +244,12 @@
       "is_published": true
     },
     {
-      "title": "Research & Development (R&D)",
-      "slug": "research",
-      "section": "research",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"research-hero\", \"type\": \"hero\", \"title\": \"Research & Development (R&D)\", \"subtitle\": \"Encouraging faculty and students to engage in meaningful research aligned with regional and national priorities.\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"research-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"OSHEC\", \"label\": \"\u20b94.5 Lakh Grant\"}, {\"value\": \"ICSSR\", \"label\": \"\u20b96.0 Lakh Grant\"}, {\"value\": \"State Govt.\", \"label\": \"\u20b93.2 Lakh Grant\"}, {\"value\": \"Seed Fund\", \"label\": \"\u20b91.0 Lakh\"}]}, {\"id\": \"research-list-0\", \"type\": \"list\", \"title\": \"Research Cell Objectives\", \"items\": [\"Promote a research culture and interdisciplinary collaboration.\", \"Facilitate faculty to apply for projects from UGC, DST, ICSSR, ICHR, OSHEC.\", \"Encourage publication in peer-reviewed (UGC-CARE listed) journals.\", \"Create awareness on Intellectual Property Rights (IPR) and research ethics.\"]}, {\"id\": \"research-cards-0\", \"type\": \"cards\", \"title\": \"Ongoing Research Projects\", \"cards\": [{\"title\": \"Medicinal Plants of Khordha\", \"text\": \"Dr. M. Behera \u00b7 OSHEC (\u20b94.5 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Oral Folk Traditions of Odisha\", \"text\": \"Dr. S. Rath \u00b7 ICSSR (\u20b96.0 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Water Quality of Kuakhai River\", \"text\": \"Dr. P. Jena \u00b7 State Govt. (\u20b93.2 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Promotes research culture, funded projects, publications, and IPR.",
-      "is_published": true
-    },
-    {
-      "title": "International Cell",
-      "slug": "international",
-      "section": "international",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"international-hero\", \"type\": \"hero\", \"title\": \"International Cell\", \"subtitle\": \"Facilitating international MoUs, faculty/student exchange, and global scholarships.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"international-list-0\", \"type\": \"list\", \"title\": \"Partner Institutions & Support\", \"items\": [\"University of Colombo (Sri Lanka) \u2013 Faculty exchange & joint seminars\", \"Tribhuvan University (Nepal) \u2013 Student exchange & language programmes\", \"University of Dhaka (Bangladesh) & Edinburgh Napier University (UK)\", \"Contact: international@ourcollege.edu.in\"]}, {\"id\": \"international-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 International Cell\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for International Cell.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Global collaborations, MoUs, and Study in India student support.",
-      "is_published": true
-    },
-    {
       "title": "Academic Bank of Credits (ABC)",
       "slug": "abc",
       "section": "abc",
       "show_in_dropdown": false,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"abc-hero\", \"type\": \"hero\", \"title\": \"Academic Bank of Credits (ABC)\", \"subtitle\": \"Official information and resources for Academic Bank of Credits (ABC) at Our College, Bhubaneswar.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"abc-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Academic Bank of Credits (ABC)\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Academic Bank of Credits (ABC).\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Chancellor",
-      "slug": "chancellor",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"ch-hero\", \"type\": \"hero\", \"title\": \"Hon\u2019ble Chancellor\", \"subtitle\": \"Patron and Constitutional Head of the Institution, guiding academic excellence and governance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"ch-quote\", \"type\": \"quote\", \"title\": \"Guiding Vision & Institutional Patronage\", \"subtitle\": \"\u201cHigher education must empower learners with knowledge, character, and social responsibility.\u201d\"}, {\"id\": \"ch-cards\", \"type\": \"cards\", \"title\": \"Office of the Chancellor\", \"cards\": [{\"title\": \"Hon\u2019ble Governor / Chancellor\", \"text\": \"Constitutional Head and Visitor of the University/College.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Convocation & Honours\", \"text\": \"Presides over Annual Convocations and confers degrees and distinctions.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"ch-list\", \"type\": \"list\", \"title\": \"Key Functions & Powers\", \"items\": [\"Presides over the Convocation and key statutory ceremonies.\", \"Exercises statutory powers under the University Act and Statutes.\", \"Provides overarching guidance on quality, ethics, and institutional growth.\"]}]}",
-      "meta_description": "Patron and Constitutional Head of the Institution.",
-      "is_published": true
-    },
-    {
-      "title": "Admission 2026\u201327",
-      "slug": "admission-overview",
-      "section": "admission",
-      "show_in_dropdown": false,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"admission-overview-hero\", \"type\": \"hero\", \"title\": \"Admission 2026\u201327\", \"subtitle\": \"SAMS Odisha / Samarth admission process, eligibility, seat matrix, and fee structure.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"admission-overview-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"480\", \"label\": \"Arts Intake\"}, {\"value\": \"360\", \"label\": \"Science Intake\"}, {\"value\": \"180\", \"label\": \"Commerce Intake\"}, {\"value\": \"240\", \"label\": \"PG Intake\"}]}, {\"id\": \"admission-overview-cards-0\", \"type\": \"cards\", \"title\": \"Annual Fee Structure (Sample)\", \"cards\": [{\"title\": \"Arts Stream\", \"text\": \"Tuition \u20b93,000 + Dev \u20b91,000 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Science Stream\", \"text\": \"Tuition \u20b93,500 + Dev \u20b91,000 + Lab \u20b91,500 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Commerce Stream\", \"text\": \"Tuition \u20b93,500 + Dev \u20b91,000 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"admission-overview-list-0\", \"type\": \"list\", \"title\": \"5-Step Admission Process & Important Dates\", \"items\": [\"Step 1\u20133: Register on SAMS Odisha / Samarth, select Our College, upload documents & pay fee.\", \"Step 4\u20135: Check merit list (22 Dec 2026), report for verification (23\u201330 Dec 2026).\", \"Online Application Start: 01 Dec 2026 | Last Date: 15 Dec 2026 | Classes Begin: 04 Jan 2027.\", \"Admission Helpdesk: admission@ourcollege.edu.in | 0674-XXXXXXX\"]}]}",
-      "meta_description": "SAMS Odisha / Samarth admission process, eligibility, seat matrix, and fee structure.",
       "is_published": true
     },
     {
@@ -379,12 +271,12 @@
       "is_published": true
     },
     {
-      "title": "OPAC \u2013 Online Library Catalogue",
-      "slug": "opac",
-      "section": "opac",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"opac-hero\", \"type\": \"hero\", \"title\": \"OPAC \u2013 Online Library Catalogue\", \"subtitle\": \"Integrated with library automation software (KOHA / SOUL) for anytime catalogue search.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"opac-list-0\", \"type\": \"list\", \"title\": \"Search & Account Features\", \"items\": [\"Quick Search by Title, Author, Subject, ISBN, or Keyword\", \"Advanced Search by Publisher, Year, Language, and Call Number\", \"View issued books, due dates, renew online, or reserve titles\", \"Helpdesk: library@ourcollege.edu.in\"]}, {\"id\": \"opac-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 OPAC \u2013 Online Library Catalogue\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for OPAC \u2013 Online Library Catalogue.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Search library books, journals, and e-resources online.",
+      "title": "Admission 2026\u201327",
+      "slug": "admission-overview",
+      "section": "admission",
+      "show_in_dropdown": false,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"admission-overview-hero\", \"type\": \"hero\", \"title\": \"Admission 2026\u201327\", \"subtitle\": \"SAMS Odisha / Samarth admission process, eligibility, seat matrix, and fee structure.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"admission-overview-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"480\", \"label\": \"Arts Intake\"}, {\"value\": \"360\", \"label\": \"Science Intake\"}, {\"value\": \"180\", \"label\": \"Commerce Intake\"}, {\"value\": \"240\", \"label\": \"PG Intake\"}]}, {\"id\": \"admission-overview-cards-0\", \"type\": \"cards\", \"title\": \"Annual Fee Structure (Sample)\", \"cards\": [{\"title\": \"Arts Stream\", \"text\": \"Tuition \u20b93,000 + Dev \u20b91,000 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Science Stream\", \"text\": \"Tuition \u20b93,500 + Dev \u20b91,000 + Lab \u20b91,500 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Commerce Stream\", \"text\": \"Tuition \u20b93,500 + Dev \u20b91,000 + Library \u20b9500 + Sports \u20b9400.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"admission-overview-list-0\", \"type\": \"list\", \"title\": \"5-Step Admission Process & Important Dates\", \"items\": [\"Step 1\u20133: Register on SAMS Odisha / Samarth, select Our College, upload documents & pay fee.\", \"Step 4\u20135: Check merit list (22 Dec 2026), report for verification (23\u201330 Dec 2026).\", \"Online Application Start: 01 Dec 2026 | Last Date: 15 Dec 2026 | Classes Begin: 04 Jan 2027.\", \"Admission Helpdesk: admission@ourcollege.edu.in | 0674-XXXXXXX\"]}]}",
+      "meta_description": "SAMS Odisha / Samarth admission process, eligibility, seat matrix, and fee structure.",
       "is_published": true
     },
     {
@@ -397,15 +289,6 @@
       "is_published": true
     },
     {
-      "title": "NAD & Academic Bank of Credits",
-      "slug": "nad",
-      "section": "nad",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"nad-hero\", \"type\": \"hero\", \"title\": \"NAD & Academic Bank of Credits\", \"subtitle\": \"24x7 online repository of verified degrees, mark sheets, and academic credits.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"nad-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"2,850 / 3,200\", \"label\": \"ABC IDs Created\"}, {\"value\": \"2,100\", \"label\": \"NAD Records\"}, {\"value\": \"150\", \"label\": \"Pending Verification\"}, {\"value\": \"NEP 2020\", \"label\": \"Credit Transfer\"}]}, {\"id\": \"nad-list-0\", \"type\": \"list\", \"title\": \"Student Registration Steps\", \"items\": [\"Create a DigiLocker account using mobile number and Aadhaar.\", \"Generate your APAAR ID / ABC ID via the ABC portal.\", \"Link the ID with the college and Utkal University records.\", \"Check the Issued Documents section in DigiLocker.\"]}, {\"id\": \"nad-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 NAD & Academic Bank of Credits\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for NAD & Academic Bank of Credits.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "National Academic Depository (DigiLocker) and ABC ID integration.",
-      "is_published": true
-    },
-    {
       "title": "About Our College",
       "slug": "overview",
       "section": "about",
@@ -415,12 +298,21 @@
       "is_published": true
     },
     {
-      "title": "Chairperson, PG Council",
-      "slug": "chairperson-pg-council",
-      "section": "administration",
+      "title": "NAD & Academic Bank of Credits",
+      "slug": "nad",
+      "section": "nad",
       "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"pgc-hero\", \"type\": \"hero\", \"title\": \"Chairperson, PG Council\", \"subtitle\": \"Coordinating Postgraduate teaching, interdisciplinary research, and doctoral programmes.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"pgc-list\", \"type\": \"list\", \"title\": \"Mandate & Functions\", \"items\": [\"Oversees all Postgraduate departments, timetables, and academic calendars.\", \"Coordinates PG admissions, seminars, and research fellowships.\", \"Chairs the Postgraduate Council meetings and academic review boards.\"]}, {\"id\": \"chairperson-pg-council-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Chairperson, PG Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Chairperson, PG Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Postgraduate academic council leadership.",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"nad-hero\", \"type\": \"hero\", \"title\": \"NAD & Academic Bank of Credits\", \"subtitle\": \"24x7 online repository of verified degrees, mark sheets, and academic credits.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"nad-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"2,850 / 3,200\", \"label\": \"ABC IDs Created\"}, {\"value\": \"2,100\", \"label\": \"NAD Records\"}, {\"value\": \"150\", \"label\": \"Pending Verification\"}, {\"value\": \"NEP 2020\", \"label\": \"Credit Transfer\"}]}, {\"id\": \"nad-list-0\", \"type\": \"list\", \"title\": \"Student Registration Steps\", \"items\": [\"Create a DigiLocker account using mobile number and Aadhaar.\", \"Generate your APAAR ID / ABC ID via the ABC portal.\", \"Link the ID with the college and Utkal University records.\", \"Check the Issued Documents section in DigiLocker.\"]}, {\"id\": \"nad-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 NAD & Academic Bank of Credits\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for NAD & Academic Bank of Credits.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "National Academic Depository (DigiLocker) and ABC ID integration.",
+      "is_published": true
+    },
+    {
+      "title": "OPAC \u2013 Online Library Catalogue",
+      "slug": "opac",
+      "section": "opac",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"opac-hero\", \"type\": \"hero\", \"title\": \"OPAC \u2013 Online Library Catalogue\", \"subtitle\": \"Integrated with library automation software (KOHA / SOUL) for anytime catalogue search.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"opac-list-0\", \"type\": \"list\", \"title\": \"Search & Account Features\", \"items\": [\"Quick Search by Title, Author, Subject, ISBN, or Keyword\", \"Advanced Search by Publisher, Year, Language, and Call Number\", \"View issued books, due dates, renew online, or reserve titles\", \"Helpdesk: library@ourcollege.edu.in\"]}, {\"id\": \"opac-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 OPAC \u2013 Online Library Catalogue\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for OPAC \u2013 Online Library Catalogue.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Search library books, journals, and e-resources online.",
       "is_published": true
     },
     {
@@ -442,12 +334,48 @@
       "is_published": true
     },
     {
-      "title": "NIRF Ranking & Data",
-      "slug": "nirf",
-      "section": "nirf",
+      "title": "Chancellor",
+      "slug": "chancellor",
+      "section": "administration",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"ch-hero\", \"type\": \"hero\", \"title\": \"Hon\u2019ble Chancellor\", \"subtitle\": \"Patron and Constitutional Head of the Institution, guiding academic excellence and governance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"ch-quote\", \"type\": \"quote\", \"title\": \"Guiding Vision & Institutional Patronage\", \"subtitle\": \"\u201cHigher education must empower learners with knowledge, character, and social responsibility.\u201d\"}, {\"id\": \"ch-cards\", \"type\": \"cards\", \"title\": \"Office of the Chancellor\", \"cards\": [{\"title\": \"Hon\u2019ble Governor / Chancellor\", \"text\": \"Constitutional Head and Visitor of the University/College.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Convocation & Honours\", \"text\": \"Presides over Annual Convocations and confers degrees and distinctions.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"ch-list\", \"type\": \"list\", \"title\": \"Key Functions & Powers\", \"items\": [\"Presides over the Convocation and key statutory ceremonies.\", \"Exercises statutory powers under the University Act and Statutes.\", \"Provides overarching guidance on quality, ethics, and institutional growth.\"]}]}",
+      "meta_description": "Patron and Constitutional Head of the Institution.",
+      "is_published": true
+    },
+    {
+      "title": "Chairperson, PG Council",
+      "slug": "chairperson-pg-council",
+      "section": "administration",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"pgc-hero\", \"type\": \"hero\", \"title\": \"Chairperson, PG Council\", \"subtitle\": \"Coordinating Postgraduate teaching, interdisciplinary research, and doctoral programmes.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"pgc-list\", \"type\": \"list\", \"title\": \"Mandate & Functions\", \"items\": [\"Oversees all Postgraduate departments, timetables, and academic calendars.\", \"Coordinates PG admissions, seminars, and research fellowships.\", \"Chairs the Postgraduate Council meetings and academic review boards.\"]}, {\"id\": \"chairperson-pg-council-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Chairperson, PG Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Chairperson, PG Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Postgraduate academic council leadership.",
+      "is_published": true
+    },
+    {
+      "title": "Alumni Cell",
+      "slug": "alumni",
+      "section": "alumni",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"alumni-hero\", \"type\": \"hero\", \"title\": \"Alumni Cell\", \"subtitle\": \"Registered Alumni Association fostering lifelong mentorship, scholarships, and campus growth.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"alumni-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"12,000+\", \"label\": \"Alumni Network\"}, {\"value\": \"28 Dec 2026\", \"label\": \"Alumni Meet\"}, {\"value\": \"Smruti\", \"label\": \"Newsletter\"}, {\"value\": \"\u20b9500\", \"label\": \"Lifetime Fee\"}]}, {\"id\": \"alumni-cards-0\", \"type\": \"cards\", \"title\": \"Distinguished Alumni\", \"cards\": [{\"title\": \"Dr. Subrat Kumar Das (1992)\", \"text\": \"Professor, Central University\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Smt. Pratima Rath (1998)\", \"text\": \"Odisha Administrative Service Officer\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Sri Rajesh Patra (2005)\", \"text\": \"Senior Software Engineer, Bengaluru\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Ms. Sunita Biswal (2012) & Sri Amit Pradhan (2016)\", \"text\": \"Startup Odisha Founder & International Athlete\", \"image\": \"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"alumni-list-0\", \"type\": \"list\", \"title\": \"Objectives & Activities\", \"items\": [\"Maintain alumni database, organise Annual Alumni Meet (28 Dec 2026), and publish newsletter Smruti.\", \"Run Alumni Mentorship Programme, Career Talk Series, and Alumni Scholarship Fund.\", \"Online registration available with name, batch, programme, and current occupation (\u20b9500 lifetime fee).\"]}]}",
+      "meta_description": "Connecting 12,000+ graduates with the college and current students.",
+      "is_published": true
+    },
+    {
+      "title": "Examination Section",
+      "slug": "examination-overview",
+      "section": "examination",
       "show_in_dropdown": false,
-      "content": "{\"version\": 1, \"template\": \"nirf\", \"blocks\": [{\"id\": \"nirf-hero\", \"type\": \"hero\", \"title\": \"NIRF\", \"subtitle\": \"National Institutional Ranking Framework\", \"buttonText\": \"Visit NIRF India\", \"link\": \"https://www.nirfindia.org\"}, {\"id\": \"nirf-heading-1\", \"type\": \"heading\", \"title\": \"About NIRF\"}, {\"id\": \"nirf-text-1\", \"type\": \"text\", \"text\": \"The National Institutional Ranking Framework (NIRF) is an annual ranking system introduced by India's Ministry of Education in 2015 to rank institutions of higher education across the country. Institutions submit verified data each year, which is independently assessed to produce category-wise rankings (overall, university, college, engineering, management, and more).\"}, {\"id\": \"nirf-heading-2\", \"type\": \"heading\", \"title\": \"How Institutions Are Ranked\"}, {\"id\": \"nirf-list-1\", \"type\": \"list\", \"title\": \"The 5 NIRF Parameters\", \"items\": [\"Teaching, Learning & Resources (TLR)\", \"Research and Professional Practice (RP)\", \"Graduation Outcomes (GO)\", \"Outreach and Inclusivity (OI)\", \"Perception (PR)\"]}, {\"id\": \"nirf-documents-1\", \"type\": \"documents\", \"title\": \"NIRF Reports & Submissions\", \"documentsCategory\": \"nirf\"}]}",
-      "meta_description": "",
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"examination-overview-hero\", \"type\": \"hero\", \"title\": \"Examination Section\", \"subtitle\": \"Internal assessments, Utkal University semester exams, rules, and results.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"examination-overview-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"25 Marks\", \"label\": \"Internal Assessment\"}, {\"value\": \"75%\", \"label\": \"Min Attendance\"}, {\"value\": \"Nov\u2013Dec\", \"label\": \"Odd Semester Exam\"}, {\"value\": \"May\u2013June\", \"label\": \"Even Semester Exam\"}]}, {\"id\": \"examination-overview-cards-0\", \"type\": \"cards\", \"title\": \"Assessment & Results\", \"cards\": [{\"title\": \"Internal Assessment\", \"text\": \"Attendance (5 marks), Mid-Sem Test (10 marks), Assignment/Seminar (10 marks).\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"University Exams\", \"text\": \"Centre for Utkal University Odd (Nov\u2013Dec) and Even (May\u2013June) semester exams.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Results & Revaluation\", \"text\": \"Internal results on LMS dashboard; apply for re-totalling or scrutiny per norms.\", \"image\": \"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"examination-overview-list-0\", \"type\": \"list\", \"title\": \"Examination Rules & Downloads\", \"items\": [\"Carry Admit Card and College ID Card; mobile phones and smart watches are strictly prohibited.\", \"Reporting time is 30 minutes before the examination begins.\", \"Downloads: Examination Routine, Admit Card, Model Question Papers, Revaluation Form.\"]}]}",
+      "meta_description": "Internal assessments, Utkal University semester exams, rules, and results.",
+      "is_published": true
+    },
+    {
+      "title": "Research & Development (R&D)",
+      "slug": "research",
+      "section": "research",
+      "show_in_dropdown": true,
+      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"research-hero\", \"type\": \"hero\", \"title\": \"Research & Development (R&D)\", \"subtitle\": \"Encouraging faculty and students to engage in meaningful research aligned with regional and national priorities.\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"research-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"OSHEC\", \"label\": \"\u20b94.5 Lakh Grant\"}, {\"value\": \"ICSSR\", \"label\": \"\u20b96.0 Lakh Grant\"}, {\"value\": \"State Govt.\", \"label\": \"\u20b93.2 Lakh Grant\"}, {\"value\": \"Seed Fund\", \"label\": \"\u20b91.0 Lakh\"}]}, {\"id\": \"research-list-0\", \"type\": \"list\", \"title\": \"Research Cell Objectives\", \"items\": [\"Promote a research culture and interdisciplinary collaboration.\", \"Facilitate faculty to apply for projects from UGC, DST, ICSSR, ICHR, OSHEC.\", \"Encourage publication in peer-reviewed (UGC-CARE listed) journals.\", \"Create awareness on Intellectual Property Rights (IPR) and research ethics.\"]}, {\"id\": \"research-cards-0\", \"type\": \"cards\", \"title\": \"Ongoing Research Projects\", \"cards\": [{\"title\": \"Medicinal Plants of Khordha\", \"text\": \"Dr. M. Behera \u00b7 OSHEC (\u20b94.5 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Oral Folk Traditions of Odisha\", \"text\": \"Dr. S. Rath \u00b7 ICSSR (\u20b96.0 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Water Quality of Kuakhai River\", \"text\": \"Dr. P. Jena \u00b7 State Govt. (\u20b93.2 Lakh)\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
+      "meta_description": "Promotes research culture, funded projects, publications, and IPR.",
       "is_published": true
     }
   ],
@@ -750,42 +678,34 @@
   ],
   "notice": [
     {
-      "title": "Online Examination Form Fill-up \u2014 Semester Examination",
-      "description": "",
-      "date": "2026-11-24",
+      "title": "Notice regarding fee payment for 3rd Semester examination form fill-up",
+      "description": "Notice regarding fee payment for 3rd Semester examination form fill-up",
+      "date": "2026-11-27",
       "category": "examination",
       "file": "",
       "is_published": true
     },
     {
-      "title": "Admission open for undergraduate programmes 2026\u201327",
-      "description": "Admission open for undergraduate programmes 2026\u201327",
-      "date": "2026-11-24",
+      "title": "Admission notification 2026\u201327: Online application begins from 01 December 2026",
+      "description": "Admission notification 2026\u201327: Online application begins from 01 December 2026",
+      "date": "2026-11-26",
       "category": "admission",
       "file": "",
       "is_published": true
     },
     {
-      "title": "Academic Calendar for the session 2026\u201327 released",
-      "description": "",
+      "title": "Last date for National Scholarship Portal verification extended to 05 December 2026",
+      "description": "Last date for National Scholarship Portal verification extended to 05 December 2026",
       "date": "2026-11-24",
       "category": "general",
       "file": "",
       "is_published": true
     },
     {
-      "title": "Walk-in interview for guest faculty positions",
+      "title": "UG second semester results published",
       "description": "",
       "date": "2026-11-24",
-      "category": "recruitment",
-      "file": "",
-      "is_published": true
-    },
-    {
-      "title": "Inter-college cultural festival \u2014 registration notice",
-      "description": "",
-      "date": "2026-11-24",
-      "category": "event",
+      "category": "result",
       "file": "",
       "is_published": true
     },
@@ -798,10 +718,42 @@
       "is_published": true
     },
     {
-      "title": "UG second semester results published",
+      "title": "Inter-college cultural festival \u2014 registration notice",
       "description": "",
       "date": "2026-11-24",
-      "category": "result",
+      "category": "event",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Walk-in interview for guest faculty positions",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "recruitment",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Academic Calendar for the session 2026\u201327 released",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "general",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Admission open for undergraduate programmes 2026\u201327",
+      "description": "Admission open for undergraduate programmes 2026\u201327",
+      "date": "2026-11-24",
+      "category": "admission",
+      "file": "",
+      "is_published": true
+    },
+    {
+      "title": "Online Examination Form Fill-up \u2014 Semester Examination",
+      "description": "",
+      "date": "2026-11-24",
+      "category": "examination",
       "file": "",
       "is_published": true
     },
@@ -1029,86 +981,6 @@
   "hostelfee": [
     {
       "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "application-fee",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-application-fee-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "500.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "admission-fee",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-admission-fee-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "2000.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "caution-deposit",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-caution-deposit-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "5000.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "room-rent",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-room-rent-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "24000.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "mess-charges",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-mess-charges-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "3000.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "electricity-utility",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-electricity-utility-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "500.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "wifi",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-wifi-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "300.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
-      "room_type": "boys-hostel-a-single-ac",
-      "fee_head": "security-charges",
-      "slug": "boys-hostel-a-boys-hostel-a-single-ac-security-charges-2026-2027-general",
-      "academic_year": "2026-2027",
-      "category": "general",
-      "amount": "1000.00",
-      "is_active": true
-    },
-    {
-      "hostel": "boys-hostel-a",
       "room_type": "boys-hostel-a-double-nonac",
       "fee_head": "application-fee",
       "slug": "boys-hostel-a-boys-hostel-a-double-nonac-application-fee-2026-2027-general",
@@ -1188,80 +1060,80 @@
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "application-fee",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-application-fee-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-application-fee-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "500.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "admission-fee",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-admission-fee-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-admission-fee-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "2000.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "caution-deposit",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-caution-deposit-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-caution-deposit-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "5000.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "room-rent",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-room-rent-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-room-rent-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
-      "amount": "18000.00",
+      "amount": "24000.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "mess-charges",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-mess-charges-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-mess-charges-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "3000.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "electricity-utility",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-electricity-utility-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-electricity-utility-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "500.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "wifi",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-wifi-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-wifi-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "300.00",
       "is_active": true
     },
     {
-      "hostel": "girls-hostel-b",
-      "room_type": "girls-hostel-b-double-ac",
+      "hostel": "boys-hostel-a",
+      "room_type": "boys-hostel-a-single-ac",
       "fee_head": "security-charges",
-      "slug": "girls-hostel-b-girls-hostel-b-double-ac-security-charges-2026-2027-general",
+      "slug": "boys-hostel-a-boys-hostel-a-single-ac-security-charges-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "1000.00",
@@ -1342,6 +1214,86 @@
       "room_type": "girls-hostel-b-dormitory-nonac",
       "fee_head": "security-charges",
       "slug": "girls-hostel-b-girls-hostel-b-dormitory-nonac-security-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "1000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "application-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-application-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "admission-fee",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-admission-fee-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "2000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "caution-deposit",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-caution-deposit-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "5000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "room-rent",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-room-rent-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "18000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "mess-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-mess-charges-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "3000.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "electricity-utility",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-electricity-utility-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "500.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "wifi",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-wifi-2026-2027-general",
+      "academic_year": "2026-2027",
+      "category": "general",
+      "amount": "300.00",
+      "is_active": true
+    },
+    {
+      "hostel": "girls-hostel-b",
+      "room_type": "girls-hostel-b-double-ac",
+      "fee_head": "security-charges",
+      "slug": "girls-hostel-b-girls-hostel-b-double-ac-security-charges-2026-2027-general",
       "academic_year": "2026-2027",
       "category": "general",
       "amount": "1000.00",
