@@ -12,7 +12,7 @@ DEBUG = os.getenv('DJANGO_DEBUG', '1') == '1'
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 INSTALLED_APPS = [
     'django.contrib.admin','django.contrib.auth','django.contrib.contenttypes','django.contrib.sessions','django.contrib.messages','django.contrib.staticfiles',
-    'corsheaders','rest_framework','rest_framework_simplejwt','django_filters','tenants','cms',
+    'corsheaders','rest_framework','rest_framework_simplejwt','django_filters','tenants','cms','erp',
     'apps.core','apps.accounts','apps.catalogue','apps.members','apps.circulation',
     'apps.notices','apps.journals','apps.librarysettings','apps.notifications','apps.reports',
 ]

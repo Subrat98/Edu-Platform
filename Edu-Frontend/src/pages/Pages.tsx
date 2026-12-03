@@ -85,7 +85,7 @@ export function PortalLoginPage(){
             <li>Manage internal marks &amp; evaluation records</li>
             <li>Publish examination circulars &amp; forms</li>
           </ul>
-          <Link className="btn btn-primary portal-btn" to="/admin">Staff Login <ArrowRight size={16}/></Link>
+          <Link className="btn btn-primary portal-btn" to="/portal">Staff Login <ArrowRight size={16}/></Link>
         </div>
         <div className="portal-card portal-student">
           <div className="portal-card-head">
@@ -101,7 +101,7 @@ export function PortalLoginPage(){
             <li>View Internal Assessment &amp; Semester Results</li>
             <li>Access Library &amp; Academic Portal Services</li>
           </ul>
-          <Link className="btn btn-gold portal-btn" to="/lms/login">Student Login <ArrowRight size={16}/></Link>
+          <Link className="btn btn-gold portal-btn" to="/portal">Student Login <ArrowRight size={16}/></Link>
         </div>
       </div>
       <div className="portal-links-bar">
@@ -109,6 +109,62 @@ export function PortalLoginPage(){
         <Link to="/examination/rules"><BookOpen size={16}/> Examination Rules</Link>
         <Link to="/examination/notifications"><Bell size={16}/> Exam Notifications</Link>
         <Link to="/examination/forms"><Download size={16}/> Download Forms</Link>
+      </div>
+    </div>
+  );
+}
+
+export function LibraryPortalPage(){
+  const hasErpSession = Boolean(localStorage.getItem('erp_token'));
+  const staffTarget = hasErpSession ? '/lms' : '/lms/login?role=staff';
+  const studentTarget = hasErpSession ? '/lms' : '/lms/login?role=student';
+
+  return (
+    <div className="portal-login-page">
+      <div className="portal-banner">
+        <span className="portal-badge">CENTRAL LIBRARY MANAGEMENT SYSTEM</span>
+        <h1>Central Library Portal</h1>
+        <p>Access the book catalogue, issue &amp; return circulation, member accounts, and digital e-resources for Our College.</p>
+      </div>
+      <div className="portal-grid">
+        <div className="portal-card portal-staff">
+          <div className="portal-card-head">
+            <div className="portal-icon"><Users size={28}/></div>
+            <div>
+              <small>LIBRARIANS &amp; FACULTY</small>
+              <h2>Staff Login</h2>
+            </div>
+          </div>
+          <p>For Librarians, Library Assistants, Principals, and Faculty members.</p>
+          <ul>
+            <li>Manage book catalogue &amp; barcoded circulation</li>
+            <li>Issue, return &amp; renew student and staff books</li>
+            <li>Track overdue fines, reports &amp; library members</li>
+          </ul>
+          <Link className="btn btn-primary portal-btn" to={staffTarget}>Staff Login <ArrowRight size={16}/></Link>
+        </div>
+        <div className="portal-card portal-student">
+          <div className="portal-card-head">
+            <div className="portal-icon"><GraduationCap size={28}/></div>
+            <div>
+              <small>UG / PG / PHD STUDENTS</small>
+              <h2>Student Login</h2>
+            </div>
+          </div>
+          <p>For students using their Roll Number / Registration ID.</p>
+          <ul>
+            <li>Search library books, journals &amp; N-LIST e-resources</li>
+            <li>View issued books, due dates &amp; borrowing history</li>
+            <li>Request book reservations &amp; check fine status</li>
+          </ul>
+          <Link className="btn btn-gold portal-btn" to={studentTarget}>Student Login <ArrowRight size={16}/></Link>
+        </div>
+      </div>
+      <div className="portal-links-bar">
+        <Link to="/lms"><Library size={16}/> Open Library LMS</Link>
+        <Link to="/academics/departments"><BookOpen size={16}/> Departments</Link>
+        <Link to="/notices"><Bell size={16}/> Library Notices</Link>
+        <Link to="/contact"><ClipboardList size={16}/> Contact Library</Link>
       </div>
     </div>
   );

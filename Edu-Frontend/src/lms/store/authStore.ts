@@ -52,7 +52,7 @@ export const useAuthStore = create<AuthState>()(
           void useAccessStore.getState().fetchMatrix();
           return true;
         } catch {
-          const ssoToken = localStorage.getItem('college_platform_token') || localStorage.getItem('college_admin_token');
+          const ssoToken = localStorage.getItem('erp_token') || localStorage.getItem('college_platform_token') || localStorage.getItem('college_admin_token');
           if (ssoToken) {
             try {
               const apiBase = (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000/api/lms').replace(/\/+$/, '');

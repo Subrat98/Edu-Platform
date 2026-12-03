@@ -424,6 +424,9 @@ export default function SuperAdmin() {
         <a href="/lms/dashboard" className="side-link">
           <BookOpen size={18} /> Library LMS
         </a>
+        <a href="/portal" className="side-link">
+          <Users size={18} /> College ERP Portal
+        </a>
 
         <div className="side-bottom">
           <a href={`/?tenant=${encodeURIComponent(masterSlug)}`} target="_blank" rel="noreferrer" className="side-link">← View master site</a>

@@ -3,7 +3,7 @@ from .db_context import get_current_tenant_db
 class TenantDatabaseRouter:
     """Route college CMS data to the selected tenant DB; keep identity/control data central."""
     tenant_apps = {
-        'cms', 'core', 'accounts', 'catalogue', 'members', 'circulation',
+        'cms', 'erp', 'core', 'accounts', 'catalogue', 'members', 'circulation',
         'notices', 'journals', 'librarysettings', 'notifications', 'reports',
     }
 

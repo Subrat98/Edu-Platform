@@ -39,6 +39,7 @@ urlpatterns = [
     path('api/platform/login/', PlatformLoginView.as_view()),
     path('api/platform/master-catalog/', PlatformMasterCatalogView.as_view()),
     path('api/platform/', include(platform_router.urls)),
+    path('api/erp/', include('erp.urls')),
     path('api/lms/auth/', include(lms_auth_urlpatterns)),
     path('api/lms/settings/', include(lms_settings_urlpatterns)),
     path('api/lms/settings/', include('apps.librarysettings.urls')),

@@ -1,11 +1,13 @@
 import {Suspense,lazy} from 'react';import {BrowserRouter,Routes,Route,Link,useLocation} from 'react-router-dom';import {Helmet,HelmetProvider} from 'react-helmet-async';import {useRegisterSW} from 'virtual:pwa-register/react';import {SiteHeader,SiteFooter} from './components/Layout';import {UpdatePrompt} from './components/UpdatePrompt';import {InstallPrompt} from './components/InstallPrompt';
-const Home=lazy(()=>import('./pages/Pages').then(m=>({default:m.Home})));const Notices=lazy(()=>import('./pages/Pages').then(m=>({default:m.Notices})));const GenericPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.GenericPage})));const SearchPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.SearchPage})));const Gallery=lazy(()=>import('./pages/Pages').then(m=>({default:m.Gallery})));const Contact=lazy(()=>import('./pages/Pages').then(m=>({default:m.Contact})));const PortalLoginPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.PortalLoginPage})));const Admin=lazy(()=>import('./admin/Admin'));const SuperAdmin=lazy(()=>import('./admin/SuperAdmin'));
+const Home=lazy(()=>import('./pages/Pages').then(m=>({default:m.Home})));const Notices=lazy(()=>import('./pages/Pages').then(m=>({default:m.Notices})));const GenericPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.GenericPage})));const SearchPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.SearchPage})));const Gallery=lazy(()=>import('./pages/Pages').then(m=>({default:m.Gallery})));const Contact=lazy(()=>import('./pages/Pages').then(m=>({default:m.Contact})));const PortalLoginPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.PortalLoginPage})));
+const LibraryPortalPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.LibraryPortalPage})));const Admin=lazy(()=>import('./admin/Admin'));const SuperAdmin=lazy(()=>import('./admin/SuperAdmin'));
 const HostelOverview=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelOverview})));const HostelDetail=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelDetail})));const HostelFees=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelFees})));const HostelNotices=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelNotices})));
 const LmsApp=lazy(()=>import('./lms/App'));
+const ErpPortal=lazy(()=>import('./portal/ErpPortal'));
 function NotFound(){return <div className="container inner-page not-found"><span>404</span><h1>Page not found</h1><p>The page you are looking for may have moved or is not available.</p><Link className="btn btn-primary" to="/">Return home</Link></div>}
 function AppShell(){
   const location=useLocation();
-  const isAdmin=location.pathname==='/admin'||location.pathname.startsWith('/admin/')||location.pathname==='/super-admin'||location.pathname.startsWith('/super-admin/');
+  const isAdmin=location.pathname==='/admin'||location.pathname.startsWith('/admin/')||location.pathname==='/super-admin'||location.pathname.startsWith('/super-admin/')||location.pathname==='/portal'||location.pathname.startsWith('/portal/');
   const isLms=location.pathname==='/lms'||location.pathname.startsWith('/lms/');
   const {needRefresh:[needRefresh],updateServiceWorker}=useRegisterSW();
 
@@ -22,6 +24,7 @@ function AppShell(){
       <Routes>
         <Route path="/admin/*" element={<Admin/>}/>
         <Route path="/super-admin/*" element={<SuperAdmin/>}/>
+        <Route path="/portal/*" element={<ErpPortal/>}/>
       </Routes>
     </Suspense>;
   }
@@ -47,6 +50,7 @@ function AppShell(){
           <Route path="/admission/*" element={<GenericPage/>}/>
           <Route path="/examination/portal-login" element={<PortalLoginPage/>}/>
           <Route path="/examination/*" element={<GenericPage/>}/>
+          <Route path="/library" element={<LibraryPortalPage/>}/>
           <Route path="/extension-activities/*" element={<GenericPage/>}/>
           <Route path="/more/*" element={<GenericPage/>}/>
           {['naac','iqac','research','library','alumni','cells-centers','privacy','terms','sitemap'].map(p=><Route key={p} path={`/${p}/*`} element={<GenericPage/>}/>)}
