@@ -143,7 +143,24 @@ export default function SuperAdmin() {
     loadAll();
   }, [token]);
 
-  function openCreate() {
+  async function refreshCatalog() {
+    if (!token) return { modules, sections };
+    try {
+      const cRes = await fetch(`${API}/platform/catalog/`, { headers });
+      if (cRes.ok) {
+        const cData = await cRes.json();
+        const nextMods = cData.modules || [];
+        const nextSecs = cData.sections || [];
+        setModules(nextMods);
+        setSections(nextSecs);
+        return { modules: nextMods, sections: nextSecs };
+      }
+    } catch { /* ignore */ }
+    return { modules, sections };
+  }
+
+  async function openCreate() {
+    const cat = await refreshCatalog();
     setSlugTouched(false);
     setNewForm({
       name: '',
@@ -153,8 +170,8 @@ export default function SuperAdmin() {
       admin_email: '',
       admin_password: '',
       template_slug: masterSlug || 'our-college',
-      actions: buildActions(modules, { read: true, create: true, edit: true, delete: false }),
-      sections: sections.map((s) => s.slug),
+      actions: buildActions(cat.modules, { read: true, create: true, edit: true, delete: false }),
+      sections: [],
     });
     setCreateOpen(true);
   }
@@ -196,12 +213,13 @@ export default function SuperAdmin() {
     }
   }
 
-  function openPermissions(t: TenantRow) {
+  async function openPermissions(t: TenantRow) {
+    const cat = await refreshCatalog();
     setPermTarget(t);
     const p = t.permissions || {};
-    const existingRes = Array.isArray(p.resources) ? p.resources : modules.map((m) => m.key);
+    const existingRes = Array.isArray(p.resources) ? p.resources : cat.modules.map((m: CatalogModule) => m.key);
     const nextActions: Record<string, ActionPerm> = {};
-    modules.forEach((m) => {
+    cat.modules.forEach((m: CatalogModule) => {
       if (p.actions && p.actions[m.key]) {
         nextActions[m.key] = { ...p.actions[m.key] };
       } else {
@@ -210,7 +228,7 @@ export default function SuperAdmin() {
       }
     });
     setPermActions(nextActions);
-    setPermSections(Array.isArray(p.sections) ? p.sections : sections.map((s) => s.slug));
+    setPermSections(Array.isArray(p.sections) ? p.sections : []);
   }
 
   async function savePermissions(e: React.FormEvent) {
@@ -234,8 +252,15 @@ export default function SuperAdmin() {
       let d: any = {};
       try { d = text ? JSON.parse(text) : {}; } catch { throw new Error(`Server error (${r.status}): ${r.statusText || 'Invalid response'}`); }
       if (!r.ok) throw new Error(d.detail || JSON.stringify(d));
+      if (permTarget.slug !== masterSlug) {
+        await fetch(`${API}/platform/tenants/${permTarget.id}/sync_master/`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ template_slug: masterSlug || 'our-college' }),
+        }).catch(() => {});
+      }
       setPermTarget(null);
-      setNotice(`Updated RBAC permissions for "${permTarget.name}".`);
+      setNotice(`Synced master content & updated RBAC permissions for "${permTarget.name}".`);
       await loadAll();
     } catch (err: any) {
       setError(err.message);

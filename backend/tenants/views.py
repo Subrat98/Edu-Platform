@@ -26,6 +26,8 @@ ALL_MODULES = [
     {'key': 'gallery', 'label': 'Gallery'},
     {'key': 'contact-messages', 'label': 'Contact Messages'},
     {'key': 'documents', 'label': 'Documents'},
+    {'key': 'erp', 'label': 'College ERP Portal'},
+    {'key': 'library', 'label': 'Library LMS'},
 ]
 
 

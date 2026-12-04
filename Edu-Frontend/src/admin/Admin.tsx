@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { Activity, Bed, Bell, BookOpen, Building2, Compass, FileText, Home, Image, LogOut, Mail, Plus, Receipt, RefreshCw, Save, Shield, Trash2, UtensilsCrossed, Wallet, X, FolderArchive, Upload } from 'lucide-react';
+import { Activity, Bed, Bell, BookOpen, Building2, Compass, FileText, Home, Image, LogOut, Mail, Plus, Receipt, RefreshCw, Save, Shield, Trash2, Users, UtensilsCrossed, Wallet, X, FolderArchive, Upload } from 'lucide-react';
 import PageDesigner from './PageDesigner';
+import { getActiveTenantSlug, getPathTenantSlug, tenantPath } from '../utils/tenant';
 import './admin.css';
 
 export type Resource = 'notices'|'departments'|'pages'|'menu-sections'|'contact-messages'|'hostels'|'hostel-room-types'|'hostel-fee-heads'|'hostel-fees'|'hostel-mess-menu'|'hostel-notices'|'documents';
@@ -99,14 +100,17 @@ export const configs: Record<Resource,{label:string;icon:any;fields:FieldCfg[];s
     {name:'is_published',label:'Published',type:'checkbox'}
   ]}
 };
-const emptyToken = () => localStorage.getItem('college_admin_token') || '';
+const tokenKeyFor = (slug: string) => `college_admin_token_${slug || 'our-college'}`;
+const emptyToken = (slug?: string) => localStorage.getItem(tokenKeyFor(slug || getPathTenantSlug() || localStorage.getItem('college_tenant_slug') || 'our-college')) || '';
 export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResource, embeddedSuperuser }: AdminProps = {}){
  const isEmbedded = Boolean(embeddedToken);
- const [localToken,setToken]=useState(emptyToken); const [username,setUsername]=useState(''); const [password,setPassword]=useState(''); const [localTenantSlug,setTenantSlug]=useState(localStorage.getItem('college_tenant_slug')||''); const [error,setError]=useState('');
+ const [localTenantSlug,setTenantSlug]=useState(()=>getPathTenantSlug()||localStorage.getItem('college_tenant_slug')||getActiveTenantSlug());
+ const [localToken,setToken]=useState(()=>emptyToken(getPathTenantSlug()||localStorage.getItem('college_tenant_slug')||getActiveTenantSlug())); const [username,setUsername]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState('');
  const [localResource,setResource]=useState<Resource>(embeddedResource||'notices'); const [selectedMenuSection,setSelectedMenuSection]=useState<string|null>(null); const [selectedSubGroup,setSelectedSubGroup]=useState<string|null>(null); const [pageNum,setPageNum]=useState(1); const [brandModal,setBrandModal]=useState(false); const [brandForm,setBrandForm]=useState<{logoUrl:string;naacImageUrl:string;rightImage1Url:string;rightImage2Url:string}>({logoUrl:'',naacImageUrl:'',rightImage1Url:'',rightImage2Url:''}); const [brandBusy,setBrandBusy]=useState(false); const [rows,setRows]=useState<Row[]>([]); const [stats,setStats]=useState<Row>({}); const [busy,setBusy]=useState(false); const [editing,setEditing]=useState<Row|null>(null); const [form,setForm]=useState<Row>({}); const [slugTouched,setSlugTouched]=useState(false);
  const [relatedData,setRelatedData]=useState<Record<string,{id:number;slug?:string;label:string}[]>>({});
  const [localSuperuser,setIsSuperuser]=useState(()=>localStorage.getItem('college_is_superuser')==='1');
- const [allowedResources,setAllowedResources]=useState<string[]|null>(null);
+ const [allowedResources,setAllowedResources]=useState<string[]|null>(()=>{try{const r=sessionStorage.getItem('college_allowed_resources');return r?JSON.parse(r):null}catch{return null}});
+ const [permsLoaded,setPermsLoaded]=useState(()=>localStorage.getItem('college_is_superuser')==='1'||Boolean(sessionStorage.getItem('college_allowed_resources')));
  const [actionPerms,setActionPerms]=useState<Record<string,ActionPerm>|null>(null);
  const token = embeddedToken ?? localToken;
  const tenantSlug = embeddedTenantSlug ?? localTenantSlug;
@@ -115,7 +119,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  useEffect(()=>{if(embeddedResource){setEditing(null);setLocalResourceClean()}},[embeddedResource]);
  function setLocalResourceClean(){if(embeddedResource)setResource(embeddedResource)}
  const headers=useMemo(()=>({Authorization:`Bearer ${token}`,'Content-Type':'application/json','X-Tenant-Slug':tenantSlug}),[token,tenantSlug]);
- async function login(e:React.FormEvent){e.preventDefault();setError('');try{const r=await fetch(`${API}/auth/token/`,{method:'POST',headers:{'Content-Type':'application/json','X-Tenant-Slug':tenantSlug},body:JSON.stringify({username,password})});if(!r.ok)throw new Error('Invalid credentials or API unavailable');const d=await r.json();localStorage.setItem('college_admin_token',d.access);localStorage.setItem('college_tenant_slug',tenantSlug);localStorage.setItem('college_is_superuser',d.is_superuser?'1':'0');setIsSuperuser(Boolean(d.is_superuser));if(!d.is_superuser&&Array.isArray(d.tenant?.permissions?.resources)){setAllowedResources(d.tenant.permissions.resources)}else{setAllowedResources(null)}if(!d.is_superuser&&d.tenant?.permissions?.actions){setActionPerms(d.tenant.permissions.actions)}else{setActionPerms(null)}setToken(d.access)}catch(e:any){setError(e.message)}}
+ async function login(e:React.FormEvent){e.preventDefault();setError('');try{const r=await fetch(`${API}/auth/token/`,{method:'POST',headers:{'Content-Type':'application/json','X-Tenant-Slug':tenantSlug},body:JSON.stringify({username,password})});if(!r.ok)throw new Error('Invalid credentials or API unavailable');const d=await r.json();localStorage.setItem(tokenKeyFor(tenantSlug),d.access);localStorage.setItem('college_admin_token',d.access);localStorage.setItem('college_tenant_slug',tenantSlug);localStorage.setItem('college_is_superuser',d.is_superuser?'1':'0');setIsSuperuser(Boolean(d.is_superuser));if(!d.is_superuser&&Array.isArray(d.tenant?.permissions?.resources)){setAllowedResources(d.tenant.permissions.resources);sessionStorage.setItem('college_allowed_resources',JSON.stringify(d.tenant.permissions.resources))}else{setAllowedResources(null);sessionStorage.removeItem('college_allowed_resources')}setPermsLoaded(true);if(!d.is_superuser&&d.tenant?.permissions?.actions){setActionPerms(d.tenant.permissions.actions)}else{setActionPerms(null)}setToken(d.access)}catch(e:any){setError(e.message)}}
  async function load(){
   if(!token)return;
   setBusy(true);
@@ -129,9 +133,12 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
     const tc=await tCfg.json();
     if(!isSuperuser&&Array.isArray(tc?.permissions?.resources)){
      setAllowedResources(tc.permissions.resources);
+     sessionStorage.setItem('college_allowed_resources',JSON.stringify(tc.permissions.resources));
     }else{
      setAllowedResources(null);
+     sessionStorage.removeItem('college_allowed_resources');
     }
+    setPermsLoaded(true);
     if(!isSuperuser&&tc?.permissions?.actions){
      setActionPerms(tc.permissions.actions);
     }else{
@@ -155,7 +162,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
   }catch(e:any){setError(e.message)}finally{setBusy(false)}
  }
  useEffect(()=>{load()},[resource,token,tenantSlug]);
- function logout(){localStorage.removeItem('college_admin_token');setToken('');setRows([])}
+ function logout(){localStorage.removeItem(tokenKeyFor(tenantSlug));localStorage.removeItem('college_admin_token');localStorage.removeItem('college_is_superuser');sessionStorage.removeItem('college_allowed_resources');setAllowedResources(null);setPermsLoaded(false);setToken('');setRows([])}
  function openNew(){
   setEditing({});
   setSlugTouched(false);
@@ -234,6 +241,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  const canDelete=curAct.delete!==false;
  const visibleKeys=(Object.keys(configs) as Resource[]).filter(k=>{
   if(isSuperuser)return true;
+  if(!permsLoaded)return false;
   const rk=getResKey(k);
   if(allowedResources&&!allowedResources.includes(rk))return false;
   if(actionPerms&&actionPerms[rk]&&actionPerms[rk].read===false)return false;
@@ -248,5 +256,5 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  {editing!==null&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setEditing(null)}}><form className={`edit-modal ${resource==='pages'?'wide-modal':''}`} onSubmit={save}><div className="modal-title"><div><span className="eyebrow">{resource==='pages'?'PAGE DESIGNER':'CONTENT EDITOR'}</span><h2>{editing.id||editing.slug?'Edit':'Create'} {cfg.label.slice(0,-1)}</h2></div><button type="button" className="admin-icon" onClick={()=>setEditing(null)}><X/></button></div>{cfg.fields.map(f=>f.name==='content'&&resource==='pages'?<PageDesigner key={f.name} value={form[f.name]??''} pageTitle={form.title||''} apiBase={API} token={token} tenantSlug={tenantSlug} onChange={val=>setForm({...form,[f.name]:val})}/>:f.relation?<label key={f.name}><span>{f.label}{f.required?' *':''}</span><select value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})} required={f.required}><option value="">-- Select {configs[f.relation].label} --</option>{(relatedData[f.relation]||[]).map(r=>{const val=f.relation==='menu-sections'?(r.slug||r.id):r.id;return <option key={r.id} value={val}>{r.label}</option>})}</select></label>:<label className={f.type==='checkbox'?'check-field':''} key={f.name}>{f.type==='checkbox'?<><input type="checkbox" checked={Boolean(form[f.name])} onChange={e=>setForm({...form,[f.name]:e.target.checked})}/>{f.label}</>:<>{f.label}{f.type==='textarea'?<textarea rows={4} required={f.required} value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})}/>:f.type==='select'?<select value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})}>{f.options?.map(o=><option key={o}>{o}</option>)}</select>:f.type==='file'?<>{typeof form[f.name]==='string'&&form[f.name]&&<a href={form[f.name]} target="_blank" rel="noreferrer">Current file ↗</a>}<input type="file" required={f.required&&!(editing?.id||editing?.slug)} onChange={e=>setForm({...form,[f.name]:e.target.files?.[0]||null})}/></>:<input type={f.type||'text'} required={f.required} value={form[f.name]??''} onChange={e=>{const val=e.target.value;if(f.name==='slug'){setSlugTouched(val.length>0);setForm({...form,slug:val})}else if((f.name==='title'||f.name==='name')&&!slugTouched&&!editing?.id&&!editing?.slug&&cfg.fields.some(x=>x.name==='slug')){const autoSlug=val.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');setForm({...form,[f.name]:val,slug:autoSlug})}else{setForm({...form,[f.name]:val})}}}/>}</>}</label>)}<div className="modal-footer"><button type="button" className="admin-secondary" onClick={()=>setEditing(null)}>Cancel</button><button className="admin-primary" disabled={busy}><Save size={16}/> Save changes</button></div></form></div>}
  </main>;
  if(isEmbedded) return workspace;
- return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-brand"><div className="admin-mark">OC</div><div><b>College CMS</b><small>ADMINISTRATION</small></div></div><div className="side-caption">CONTENT MANAGEMENT</div>{visibleKeys.map(k=>{const I=configs[k].icon;return <button key={k} className={`side-link ${resource===k?'active':''}`} onClick={()=>{setResource(k);setEditing(null)}}><I size={18}/>{configs[k].label}</button>})}<div className="side-bottom">{isSuperuser&&<a href="/super-admin" className="side-link"><Shield size={18}/>Super Admin</a>}<a href="/lms/dashboard" className="side-link"><BookOpen size={18}/>Library LMS</a><a href="/" className="side-link">← View website</a><button className="side-link" onClick={logout}><LogOut size={18}/>Sign out</button></div></aside>{workspace}</div>
+ return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-brand"><div className="admin-mark">OC</div><div><b>College CMS</b><small>ADMINISTRATION</small></div></div><div className="side-caption">CONTENT MANAGEMENT</div>{visibleKeys.map(k=>{const I=configs[k].icon;return <button key={k} className={`side-link ${resource===k?'active':''}`} onClick={()=>{setResource(k);setEditing(null)}}><I size={18}/>{configs[k].label}</button>})}<div className="side-bottom">{isSuperuser&&<a href="/super-admin" className="side-link"><Shield size={18}/>Super Admin</a>}{permsLoaded&&(!allowedResources||allowedResources.includes('erp'))&&<a href={tenantPath('/portal')} className="side-link"><Users size={18}/>College ERP Portal</a>}{permsLoaded&&(!allowedResources||allowedResources.includes('library'))&&<a href={tenantPath('/lms/dashboard')} className="side-link"><BookOpen size={18}/>Library LMS</a>}<a href={tenantPath('/')} className="side-link">← View website</a><button className="side-link" onClick={logout}><LogOut size={18}/>Sign out</button></div></aside>{workspace}</div>
 }
