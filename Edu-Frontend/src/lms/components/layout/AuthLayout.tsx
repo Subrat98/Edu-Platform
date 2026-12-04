@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 // import { Home } from 'lucide-react';
 import { emblemUrl, getImage, type ImageSlug } from '@/assets/images/images';
 import { COLLEGE } from '@/constants/college';
+import { getActiveTenantSlug } from '../../../utils/tenant';
+import { toOdiaScript } from '../../../utils/odia';
+
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 /** Campus scenes that cross-fade behind the sign-in card, in this order. Each one holds for `SLIDE_SECONDS`. */
 const SLIDES: ImageSlug[] = ['hero-gate', 'campus-lawn', 'classroom-lecture', 'library', 'annual-function', 'classroom-learn'];
@@ -47,18 +51,41 @@ function CampusSlideshow() {
 
 export function AuthLayout() {
   const site = COLLEGE;
+  const [tenantName, setTenantName] = useState<string>('');
+  const [tenantBranding, setTenantBranding] = useState<{ logoUrl?: string; nameOdia?: string }>({});
+
+  useEffect(() => {
+    const slug = getActiveTenantSlug();
+    const headers = { 'X-Tenant-Slug': slug };
+    Promise.all([
+      fetch(`${API}/tenant-config/`, { headers }).then((r) => (r.ok ? r.json() : null)),
+      fetch(`${API}/pages/site-branding/`, { headers }).then((r) => (r.ok ? r.json() : null)),
+    ])
+      .then(([cfgData, brandData]) => {
+        if (cfgData?.name) setTenantName(cfgData.name);
+        if (brandData?.content) {
+          try {
+            setTenantBranding(JSON.parse(brandData.content));
+          } catch {
+            /* ignore */
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   let custom: { logoUrl?: string; name?: string; nameOdia?: string; location?: string; tagline?: string; bgImages?: string[]; bgImageUrl?: string; footerText?: string } = {};
   try {
     const raw = localStorage.getItem('lms_login_branding');
     if (raw) custom = JSON.parse(raw);
   } catch { /* ignore */ }
   const customSlides = custom.bgImages?.length ? custom.bgImages : (custom.bgImageUrl ? [custom.bgImageUrl] : []);
-  const logoSrc = custom.logoUrl || emblemUrl;
-  const displayName = custom.name || site.name;
-  const displayOdia = custom.nameOdia !== undefined ? custom.nameOdia : [site.nameOdia, site.locationOdia].filter(Boolean).join(', ');
-  const displayLoc = custom.location || site.location;
+  const logoSrc = tenantBranding.logoUrl || custom.logoUrl || emblemUrl;
+  const displayName = tenantName || custom.name || site.name;
+  const isDefaultCollege = displayName.trim().toLowerCase() === 'our college';
+  const displayOdia = tenantBranding.nameOdia || (custom.nameOdia !== undefined ? custom.nameOdia : (isDefaultCollege ? site.nameOdia : toOdiaScript(displayName)));
   const displayTagline = custom.tagline || site.tagline;
-  const displayFooter = custom.footerText || 'Library Management System — Our College';
+  const displayFooter = custom.footerText || `Library Management System — ${displayName}`;
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-primary-900">
       {customSlides.length > 0 ? (
@@ -99,7 +126,6 @@ export function AuthLayout() {
               {displayOdia}
             </p>
           )}
-          <p className="mt-1 text-sm text-white">{displayLoc}</p>
           <span aria-hidden className="mx-auto mt-5 block h-1 w-16 rounded-full bg-gold-500 lg:mx-0" />
           <p className="mt-5 hidden max-w-md text-lg leading-relaxed text-white lg:block">{displayTagline}</p>
           <p className="mt-4 inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm lg:mt-6">

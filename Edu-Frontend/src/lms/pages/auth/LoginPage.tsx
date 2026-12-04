@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -30,8 +30,16 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [resetModalOpen, setResetModalOpen] = useState(false);
   const login = useAuthStore((s) => s.login);
+  const currentUser = useAuthStore((s) => s.currentUser);
+  const matrix = useAccessStore((s) => s.matrix);
   const lastUsername = useAuthStore((s) => s.lastUsername);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (currentUser) {
+      navigate(homePathFor(currentUser.role, matrix), { replace: true });
+    }
+  }, [currentUser, matrix, navigate]);
 
   const {
     register,

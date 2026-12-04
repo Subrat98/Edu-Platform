@@ -115,9 +115,7 @@ export function PortalLoginPage(){
 }
 
 export function LibraryPortalPage(){
-  const hasErpSession = Boolean(localStorage.getItem('erp_token'));
-  const staffTarget = hasErpSession ? '/lms' : '/lms/login?role=staff';
-  const studentTarget = hasErpSession ? '/lms' : '/lms/login?role=student';
+  const loginTarget = '/lms/login';
 
   return (
     <div className="portal-login-page">
@@ -126,38 +124,22 @@ export function LibraryPortalPage(){
         <h1>Central Library Portal</h1>
         <p>Access the book catalogue, issue &amp; return circulation, member accounts, and digital e-resources for Our College.</p>
       </div>
-      <div className="portal-grid">
+      <div className="portal-grid" style={{ maxWidth: 560, gridTemplateColumns: '1fr' }}>
         <div className="portal-card portal-staff">
           <div className="portal-card-head">
-            <div className="portal-icon"><Users size={28}/></div>
+            <div className="portal-icon"><Library size={28}/></div>
             <div>
-              <small>LIBRARIANS &amp; FACULTY</small>
-              <h2>Staff Login</h2>
+              <small>STAFF &amp; STUDENTS</small>
+              <h2>Library Login</h2>
             </div>
           </div>
-          <p>For Librarians, Library Assistants, Principals, and Faculty members.</p>
-          <ul>
-            <li>Manage book catalogue &amp; barcoded circulation</li>
-            <li>Issue, return &amp; renew student and staff books</li>
-            <li>Track overdue fines, reports &amp; library members</li>
-          </ul>
-          <Link className="btn btn-primary portal-btn" to={staffTarget}>Staff Login <ArrowRight size={16}/></Link>
-        </div>
-        <div className="portal-card portal-student">
-          <div className="portal-card-head">
-            <div className="portal-icon"><GraduationCap size={28}/></div>
-            <div>
-              <small>UG / PG / PHD STUDENTS</small>
-              <h2>Student Login</h2>
-            </div>
-          </div>
-          <p>For students using their Roll Number / Registration ID.</p>
+          <p>Sign in with your college ERP credentials to access Library services.</p>
           <ul>
             <li>Search library books, journals &amp; N-LIST e-resources</li>
-            <li>View issued books, due dates &amp; borrowing history</li>
-            <li>Request book reservations &amp; check fine status</li>
+            <li>View issued books, due dates, reservations &amp; fine status</li>
+            <li>Manage book catalogue, circulation &amp; members (as permitted)</li>
           </ul>
-          <Link className="btn btn-gold portal-btn" to={studentTarget}>Student Login <ArrowRight size={16}/></Link>
+          <Link className="btn btn-primary portal-btn" to={loginTarget}>Login <ArrowRight size={16}/></Link>
         </div>
       </div>
       <div className="portal-links-bar">

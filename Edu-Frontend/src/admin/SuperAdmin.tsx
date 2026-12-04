@@ -429,7 +429,7 @@ export default function SuperAdmin() {
         </a>
 
         <div className="side-bottom">
-          <a href={`/?tenant=${encodeURIComponent(masterSlug)}`} target="_blank" rel="noreferrer" className="side-link">← View master site</a>
+          <a href={`/${encodeURIComponent(masterSlug)}/`} target="_blank" rel="noreferrer" className="side-link">← View master site</a>
           <button className="side-link" onClick={logout}><LogOut size={18} /> Sign out</button>
         </div>
       </aside>
@@ -513,7 +513,7 @@ export default function SuperAdmin() {
                       <tr key={t.id}>
                         <td data-label="College">
                           <b>{t.name}</b>
-                          <small>slug: {t.slug}{t.domain ? ` · ${t.domain}` : ''}</small>
+                          <small>slug: {t.slug}{t.domain ? ` · ${t.domain}` : ''} · /{t.slug}/</small>
                         </td>
                         <td data-label="Database"><small>{t.database_name}</small></td>
                         <td data-label="Admin Login">
@@ -686,7 +686,7 @@ export default function SuperAdmin() {
                   <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                     <button type="button" className={`admin-icon ${previewDevice === 'desktop' ? 'active-dev' : ''}`} onClick={() => setPreviewDevice('desktop')} title="Desktop view"><Monitor size={16} /></button>
                     <button type="button" className={`admin-icon ${previewDevice === 'mobile' ? 'active-dev' : ''}`} onClick={() => setPreviewDevice('mobile')} title="Mobile view"><Smartphone size={16} /></button>
-                    <a href={`/?tenant=${encodeURIComponent(previewTenant.slug)}`} target="_blank" rel="noreferrer" className="admin-primary" style={{ textDecoration: 'none' }}>
+                    <a href={`/${encodeURIComponent(previewTenant.slug)}/`} target="_blank" rel="noreferrer" className="admin-primary" style={{ textDecoration: 'none' }}>
                       <ExternalLink size={14} /> Open Full Tab
                     </a>
                     <button type="button" className="admin-icon" onClick={() => setPreviewTenant(null)}><X /></button>
@@ -695,7 +695,7 @@ export default function SuperAdmin() {
                 <div className={`preview-frame-wrap ${previewDevice}`}>
                   <iframe
                     title={`Preview ${previewTenant.name}`}
-                    src={`/?tenant=${encodeURIComponent(previewTenant.slug)}`}
+                    src={`/${encodeURIComponent(previewTenant.slug)}/`}
                   />
                 </div>
               </div>

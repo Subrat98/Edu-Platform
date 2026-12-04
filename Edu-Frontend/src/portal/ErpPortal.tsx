@@ -3,7 +3,7 @@ import { Award, BookOpen, Building2, ClipboardList, KeyRound, LogOut, Plus, Refr
 import AccountsPayrollModule from './AccountsPayrollModule';
 import ExaminationModule from './ExaminationModule';
 import OperationsModule from './OperationsModule';
-import { getActiveTenantSlug } from '../utils/tenant';
+import { getActiveTenantSlug, tenantPath } from '../utils/tenant';
 import '../admin/admin.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
@@ -219,7 +219,7 @@ export default function ErpPortal() {
           <button className={`side-link ${tab === 'operations' ? 'active' : ''}`} onClick={() => setTab('operations')}><Building2 size={18} />Attendance, Hostel & Placement</button>
         )}
         {(can('library_books') || can('library_circulation') || can('library_members')) && (
-          <a href="/lms" className="side-link"><BookOpen size={18} />Library LMS</a>
+          <a href={tenantPath('/lms')} className="side-link"><BookOpen size={18} />Library LMS</a>
         )}
         <div className="side-bottom">
           <a href="/lms/dashboard" className="side-link"><BookOpen size={18} />Library LMS</a>
