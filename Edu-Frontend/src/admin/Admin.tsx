@@ -131,19 +131,24 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
    ]);
    if(tCfg&&tCfg.ok){
     const tc=await tCfg.json();
-    if(!isSuperuser&&Array.isArray(tc?.permissions?.resources)){
-     setAllowedResources(tc.permissions.resources);
-     sessionStorage.setItem('college_allowed_resources',JSON.stringify(tc.permissions.resources));
+    if(!isSuperuser){
+     const resList=Array.isArray(tc?.permissions?.resources)?tc.permissions.resources:[];
+     setAllowedResources(resList);
+     sessionStorage.setItem('college_allowed_resources',JSON.stringify(resList));
     }else{
      setAllowedResources(null);
      sessionStorage.removeItem('college_allowed_resources');
     }
     setPermsLoaded(true);
-    if(!isSuperuser&&tc?.permissions?.actions){
-     setActionPerms(tc.permissions.actions);
+    if(!isSuperuser){
+     setActionPerms(tc?.permissions?.actions&&typeof tc.permissions.actions==='object'?tc.permissions.actions:{});
     }else{
      setActionPerms(null);
     }
+   }else if(!isSuperuser){
+    setAllowedResources([]);
+    setActionPerms({});
+    setPermsLoaded(true);
    }
    if(list.status===401||summary.status===401){if(!isEmbedded)logout();return}
    if(!list.ok)throw new Error('Could not load records');
@@ -235,15 +240,15 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  if(!token&&!isEmbedded)return <div className="admin-login"><form onSubmit={login} className="login-card"><div className="admin-mark">OC</div><p className="eyebrow">COLLEGE CONTENT MANAGEMENT</p><h1>Admin sign in</h1><p className="muted">Sign in with an account assigned to this college or company.</p>{error&&<div className="admin-error">{error}</div>}<label>College / company ID<input value={tenantSlug} onChange={e=>setTenantSlug(e.target.value.toLowerCase())} required placeholder="e.g. our-college" autoComplete="organization"/></label><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} required autoComplete="username"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required autoComplete="current-password"/></label><button className="admin-primary">Sign in</button><a href="/super-admin" className="back-site" style={{color:'#1f3a6e',fontWeight:700}}>Super Admin Portal →</a><a href="/" className="back-site">← Back to college website</a></form></div>;
  const getResKey=(k:Resource)=>k.startsWith('hostel')?'hostels':k;
  const curKey=getResKey(resource);
- const curAct=isSuperuser||!actionPerms?{read:true,create:true,edit:true,delete:true}:(actionPerms[curKey]||{read:true,create:true,edit:true,delete:true});
+ const curAct=isSuperuser?{read:true,create:true,edit:true,delete:true}:(actionPerms?.[curKey]||{read:false,create:false,edit:false,delete:false});
  const canCreate=curAct.create!==false&&(resource!=='pages'||isSuperuser);
  const canEdit=curAct.edit!==false;
  const canDelete=curAct.delete!==false;
  const visibleKeys=(Object.keys(configs) as Resource[]).filter(k=>{
   if(isSuperuser)return true;
-  if(!permsLoaded)return false;
+  if(!permsLoaded||!allowedResources)return false;
   const rk=getResKey(k);
-  if(allowedResources&&!allowedResources.includes(rk))return false;
+  if(!allowedResources.includes(rk))return false;
   if(actionPerms&&actionPerms[rk]&&actionPerms[rk].read===false)return false;
   return true;
  });
@@ -256,5 +261,5 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  {editing!==null&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setEditing(null)}}><form className={`edit-modal ${resource==='pages'?'wide-modal':''}`} onSubmit={save}><div className="modal-title"><div><span className="eyebrow">{resource==='pages'?'PAGE DESIGNER':'CONTENT EDITOR'}</span><h2>{editing.id||editing.slug?'Edit':'Create'} {cfg.label.slice(0,-1)}</h2></div><button type="button" className="admin-icon" onClick={()=>setEditing(null)}><X/></button></div>{cfg.fields.map(f=>f.name==='content'&&resource==='pages'?<PageDesigner key={f.name} value={form[f.name]??''} pageTitle={form.title||''} apiBase={API} token={token} tenantSlug={tenantSlug} onChange={val=>setForm({...form,[f.name]:val})}/>:f.relation?<label key={f.name}><span>{f.label}{f.required?' *':''}</span><select value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})} required={f.required}><option value="">-- Select {configs[f.relation].label} --</option>{(relatedData[f.relation]||[]).map(r=>{const val=f.relation==='menu-sections'?(r.slug||r.id):r.id;return <option key={r.id} value={val}>{r.label}</option>})}</select></label>:<label className={f.type==='checkbox'?'check-field':''} key={f.name}>{f.type==='checkbox'?<><input type="checkbox" checked={Boolean(form[f.name])} onChange={e=>setForm({...form,[f.name]:e.target.checked})}/>{f.label}</>:<>{f.label}{f.type==='textarea'?<textarea rows={4} required={f.required} value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})}/>:f.type==='select'?<select value={form[f.name]??''} onChange={e=>setForm({...form,[f.name]:e.target.value})}>{f.options?.map(o=><option key={o}>{o}</option>)}</select>:f.type==='file'?<>{typeof form[f.name]==='string'&&form[f.name]&&<a href={form[f.name]} target="_blank" rel="noreferrer">Current file ↗</a>}<input type="file" required={f.required&&!(editing?.id||editing?.slug)} onChange={e=>setForm({...form,[f.name]:e.target.files?.[0]||null})}/></>:<input type={f.type||'text'} required={f.required} value={form[f.name]??''} onChange={e=>{const val=e.target.value;if(f.name==='slug'){setSlugTouched(val.length>0);setForm({...form,slug:val})}else if((f.name==='title'||f.name==='name')&&!slugTouched&&!editing?.id&&!editing?.slug&&cfg.fields.some(x=>x.name==='slug')){const autoSlug=val.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');setForm({...form,[f.name]:val,slug:autoSlug})}else{setForm({...form,[f.name]:val})}}}/>}</>}</label>)}<div className="modal-footer"><button type="button" className="admin-secondary" onClick={()=>setEditing(null)}>Cancel</button><button className="admin-primary" disabled={busy}><Save size={16}/> Save changes</button></div></form></div>}
  </main>;
  if(isEmbedded) return workspace;
- return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-brand"><div className="admin-mark">OC</div><div><b>College CMS</b><small>ADMINISTRATION</small></div></div><div className="side-caption">CONTENT MANAGEMENT</div>{visibleKeys.map(k=>{const I=configs[k].icon;return <button key={k} className={`side-link ${resource===k?'active':''}`} onClick={()=>{setResource(k);setEditing(null)}}><I size={18}/>{configs[k].label}</button>})}<div className="side-bottom">{isSuperuser&&<a href="/super-admin" className="side-link"><Shield size={18}/>Super Admin</a>}{permsLoaded&&(!allowedResources||allowedResources.includes('erp'))&&<a href={tenantPath('/portal')} className="side-link"><Users size={18}/>College ERP Portal</a>}{permsLoaded&&(!allowedResources||allowedResources.includes('library'))&&<a href={tenantPath('/lms/dashboard')} className="side-link"><BookOpen size={18}/>Library LMS</a>}<a href={tenantPath('/')} className="side-link">← View website</a><button className="side-link" onClick={logout}><LogOut size={18}/>Sign out</button></div></aside>{workspace}</div>
+ return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-brand"><div className="admin-mark">OC</div><div><b>College CMS</b><small>ADMINISTRATION</small></div></div><div className="side-caption">CONTENT MANAGEMENT</div>{visibleKeys.map(k=>{const I=configs[k].icon;return <button key={k} className={`side-link ${resource===k?'active':''}`} onClick={()=>{setResource(k);setEditing(null)}}><I size={18}/>{configs[k].label}</button>})}<div className="side-bottom">{isSuperuser&&<a href="/super-admin" className="side-link"><Shield size={18}/>Super Admin</a>}{(isSuperuser||(permsLoaded&&allowedResources?.includes('erp')))&&<a href={tenantPath('/portal')} className="side-link"><Users size={18}/>College ERP Portal</a>}{(isSuperuser||(permsLoaded&&allowedResources?.includes('library')))&&<a href={tenantPath('/lms/dashboard')} className="side-link"><BookOpen size={18}/>Library LMS</a>}<a href={tenantPath('/')} className="side-link">← View website</a><button className="side-link" onClick={logout}><LogOut size={18}/>Sign out</button></div></aside>{workspace}</div>
 }

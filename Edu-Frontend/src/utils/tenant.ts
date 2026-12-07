@@ -54,10 +54,7 @@ export function getActiveTenantSlug(): string {
       sessionStorage.setItem('preview_tenant_slug', qTenant);
       return qTenant;
     }
-    const preview = sessionStorage.getItem('preview_tenant_slug');
-    if (preview) return preview;
-    const saved = localStorage.getItem('college_tenant_slug');
-    if (saved) return saved;
+    sessionStorage.removeItem('preview_tenant_slug');
   }
   return 'our-college';
 }

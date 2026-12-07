@@ -259,6 +259,9 @@ class DashboardStatsView(APIView):
         })
 
 
+from tenants.permissions_helper import get_effective_permissions
+
+
 class TenantConfigView(APIView):
     permission_classes = [permissions.AllowAny]
 
@@ -266,10 +269,11 @@ class TenantConfigView(APIView):
         tenant = getattr(request, 'tenant', None)
         if not tenant:
             return Response({'detail': 'Tenant not found.'}, status=404)
+        user = request.user if getattr(request, 'user', None) and request.user.is_authenticated else None
         return Response({
             'name': tenant.name,
             'slug': tenant.slug,
-            'permissions': tenant.permissions or {},
+            'permissions': get_effective_permissions(tenant, user),
         })
 
 

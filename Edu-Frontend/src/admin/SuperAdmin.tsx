@@ -467,7 +467,7 @@ export default function SuperAdmin() {
               <h1>Library LMS Admin Panel</h1>
             </div>
             <div className="admin-actions">
-              <a href="/lms/login" target="_blank" rel="noreferrer" className="admin-primary" style={{ textDecoration: 'none' }}>
+              <a href={`/${encodeURIComponent(masterSlug || 'our-college')}/lms/login`} target="_blank" rel="noreferrer" className="admin-primary" style={{ textDecoration: 'none' }}>
                 <ExternalLink size={16} /> Open LMS in New Tab
               </a>
             </div>

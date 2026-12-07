@@ -13,6 +13,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from cms.models import Banner, Department, Document, GalleryImage, Hostel, HostelFee, HostelFeeHead, HostelMessMenu, HostelNotice, HostelRoomType, MenuSection, Notice, Page
 from .db_context import configure_tenant_database
 from .models import Tenant, TenantMembership
+from .permissions_helper import get_effective_permissions
 from .serializers import TenantSerializer
 
 SLUG_RE = re.compile(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$')
@@ -147,7 +148,7 @@ class TenantLoginView(APIView):
             'refresh': str(refresh),
             'access': str(refresh.access_token),
             'is_superuser': bool(user.is_superuser),
-            'tenant': {'name': tenant.name, 'slug': tenant.slug, 'permissions': tenant.permissions or {}},
+            'tenant': {'name': tenant.name, 'slug': tenant.slug, 'permissions': get_effective_permissions(tenant, user)},
         })
 
 

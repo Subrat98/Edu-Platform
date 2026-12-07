@@ -104,7 +104,27 @@ class ErpLoginView(APIView):
     def post(self, request):
         username = (request.data.get('username') or '').strip()
         password = request.data.get('password') or ''
+        tenant = getattr(request, 'tenant', None)
+        if not ErpUser.objects.exists() and tenant:
+            from django.core.management import call_command
+            call_command('seed_erp_data', slug=tenant.slug)
         user = ErpUser.objects.filter(username=username).first()
+        if not user and tenant:
+            from django.contrib.auth import authenticate
+            from tenants.models import TenantMembership
+            dj_user = authenticate(request, username=username, password=password)
+            if dj_user and dj_user.is_active and (
+                dj_user.is_superuser or TenantMembership.objects.using('default').filter(tenant=tenant, user=dj_user, is_active=True).exists()
+            ):
+                role = ErpRole.SUPER_ADMIN if dj_user.is_superuser else ErpRole.COLLEGE_ADMIN
+                user = ErpUser.objects.create(
+                    username=dj_user.username,
+                    full_name=dj_user.get_full_name() or dj_user.username,
+                    email=dj_user.email or '',
+                    role=role,
+                    designation='Administrator',
+                    password_hash=make_password(password),
+                )
         if not user or not check_password(password, user.password_hash):
             log_audit(username or 'anonymous', 'unknown', 'LOGIN_FAILED', 'auth', username or '-', 'Invalid credentials')
             return Response({'detail': 'Invalid username or password.'}, status=status.HTTP_401_UNAUTHORIZED)

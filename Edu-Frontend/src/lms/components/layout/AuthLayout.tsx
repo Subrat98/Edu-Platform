@@ -80,8 +80,12 @@ export function AuthLayout() {
     if (raw) custom = JSON.parse(raw);
   } catch { /* ignore */ }
   const customSlides = custom.bgImages?.length ? custom.bgImages : (custom.bgImageUrl ? [custom.bgImageUrl] : []);
+  const activeSlug = getActiveTenantSlug();
+  const slugFallbackName = activeSlug === 'our-college'
+    ? site.name
+    : activeSlug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
   const logoSrc = tenantBranding.logoUrl || custom.logoUrl || emblemUrl;
-  const displayName = tenantName || custom.name || site.name;
+  const displayName = tenantName || slugFallbackName;
   const isDefaultCollege = displayName.trim().toLowerCase() === 'our college';
   const displayOdia = tenantBranding.nameOdia || (custom.nameOdia !== undefined ? custom.nameOdia : (isDefaultCollege ? site.nameOdia : toOdiaScript(displayName)));
   const displayTagline = custom.tagline || site.tagline;

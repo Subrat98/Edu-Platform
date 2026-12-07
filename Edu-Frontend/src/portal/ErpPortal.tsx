@@ -64,13 +64,23 @@ const FUNCTION_LABELS: Record<string, string> = {
 
 export default function ErpPortal() {
   const tenantSlug = getActiveTenantSlug();
-  const [token, setToken] = useState(() => localStorage.getItem('erp_token') || '');
+  const [collegeName, setCollegeName] = useState(() =>
+    tenantSlug === 'our-college' ? 'Our College' : tenantSlug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  );
+  const [token, setToken] = useState(() => localStorage.getItem(`erp_token_${tenantSlug}`) || '');
   const [user, setUser] = useState<ErpUser | null>(() => {
-    try { return JSON.parse(localStorage.getItem('erp_user') || 'null'); } catch { return null; }
+    try { return JSON.parse(localStorage.getItem(`erp_user_${tenantSlug}`) || 'null'); } catch { return null; }
   });
   const [perms, setPerms] = useState<Record<string, string>>(() => {
-    try { return JSON.parse(localStorage.getItem('erp_perms') || '{}'); } catch { return {}; }
+    try { return JSON.parse(localStorage.getItem(`erp_perms_${tenantSlug}`) || '{}'); } catch { return {}; }
   });
+
+  useEffect(() => {
+    fetch(`${API}/tenant-config/`, { headers: { 'X-Tenant-Slug': tenantSlug } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d?.name) setCollegeName(d.name); })
+      .catch(() => {});
+  }, [tenantSlug]);
 
   const [username, setUsername] = useState('superadmin');
   const [password, setPassword] = useState('erp123');
@@ -116,6 +126,9 @@ export default function ErpPortal() {
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || 'Login failed');
+      localStorage.setItem(`erp_token_${tenantSlug}`, d.access);
+      localStorage.setItem(`erp_user_${tenantSlug}`, JSON.stringify(d.user));
+      localStorage.setItem(`erp_perms_${tenantSlug}`, JSON.stringify(d.permissions || {}));
       localStorage.setItem('erp_token', d.access);
       localStorage.setItem('erp_user', JSON.stringify(d.user));
       localStorage.setItem('erp_perms', JSON.stringify(d.permissions || {}));
@@ -129,6 +142,9 @@ export default function ErpPortal() {
   }
 
   function logout() {
+    localStorage.removeItem(`erp_token_${tenantSlug}`);
+    localStorage.removeItem(`erp_user_${tenantSlug}`);
+    localStorage.removeItem(`erp_perms_${tenantSlug}`);
     localStorage.removeItem('erp_token');
     localStorage.removeItem('erp_user');
     localStorage.removeItem('erp_perms');
