@@ -109,3 +109,74 @@
 .admin-pagination button:disabled{opacity:.45;cursor:not-allowed}
 
 .admin-pagination button.active{background:#8C1116;border-color:#8C1116;color:#fff}
+
+/* === DropX Admin Dark Theme (College Admin & ERP Portal; excludes LMS) === */
+.admin-theme-dark.admin-login{background:#0b1120;color:#e2e8f0}
+.admin-theme-dark .login-card{background:#111827;border:1px solid #1e293b;box-shadow:0 24px 64px rgba(0,0,0,.45)}
+.admin-theme-dark .login-card h1,.admin-theme-dark .admin-top h1{color:#f8fafc}
+.admin-theme-dark .muted,.admin-theme-dark .data-heading p{color:#94a3b8}
+.admin-theme-dark .login-card label,.admin-theme-dark .edit-modal label{color:#cbd5e1}
+.admin-theme-dark .login-card input,.admin-theme-dark .edit-modal input:not([type=checkbox]),.admin-theme-dark .edit-modal textarea,.admin-theme-dark .edit-modal select,.admin-theme-dark .input{background:#0f172a;border:1px solid #334155;color:#f1f5f9}
+.admin-theme-dark.admin-shell{background:#0b1120;color:#e2e8f0}
+.admin-theme-dark .admin-sidebar{background:#0f172a;border-right:1px solid #1e293b;color:#cbd5e1}
+.admin-theme-dark .admin-mark{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.admin-theme-dark .admin-brand b{color:#f8fafc}
+.admin-theme-dark .admin-brand small,.admin-theme-dark .side-caption{color:#64748b}
+.admin-theme-dark .side-link{color:#94a3b8;transition:all .15s ease}
+.admin-theme-dark .side-link:hover{background:#1e293b;color:#f8fafc}
+.admin-theme-dark .side-link.active{background:linear-gradient(90deg,rgba(99,102,241,.22),rgba(139,92,246,.12));color:#fff;border-left:3px solid #6366f1}
+.admin-theme-dark .side-bottom{border-top:1px solid #1e293b}
+.admin-theme-dark .admin-main{background:#0b1120}
+.admin-theme-dark .admin-top{padding-bottom:18px;border-bottom:1px solid #1e293b}
+.admin-theme-dark .admin-primary,.admin-theme-dark .btn-primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.admin-theme-dark .admin-secondary,.admin-theme-dark .admin-icon,.admin-theme-dark .btn-ghost{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.admin-theme-dark .stats-grid .stat-card{border:0;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.25);transition:transform .15s ease}
+.admin-theme-dark .stats-grid .stat-card:hover{transform:translateY(-2px)}
+.admin-theme-dark .stats-grid .stat-card:nth-child(4n+1){background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.admin-theme-dark .stats-grid .stat-card:nth-child(4n+2){background:linear-gradient(135deg,#10b981,#059669)}
+.admin-theme-dark .stats-grid .stat-card:nth-child(4n+3){background:linear-gradient(135deg,#06b6d4,#0284c7)}
+.admin-theme-dark .stats-grid .stat-card:nth-child(4n+4){background:linear-gradient(135deg,#f97316,#ea580c)}
+.admin-theme-dark .stats-grid .stat-card .stat-icon{background:rgba(255,255,255,.18);color:#fff}
+.admin-theme-dark .stats-grid .stat-card span,.admin-theme-dark .stats-grid .stat-card .stat-label{color:rgba(255,255,255,.85)}
+.admin-theme-dark .stats-grid .stat-card strong{color:#fff}
+.admin-theme-dark .data-card,.admin-theme-dark .admin-card{background:#111827;border:1px solid #1e293b;color:#e2e8f0}
+.admin-theme-dark .data-heading{border-bottom:1px solid #1e293b}
+.admin-theme-dark .data-heading h2,.admin-theme-dark .admin-card h3{color:#f8fafc}
+.admin-theme-dark .record-count,.admin-theme-dark .badge{background:#1e293b;color:#cbd5e1;border:1px solid #334155}
+.admin-theme-dark .admin-table th{background:#0f172a;color:#94a3b8;border-bottom:1px solid #1e293b}
+.admin-theme-dark .admin-table td{border-bottom:1px solid #1e293b;color:#e2e8f0}
+.admin-theme-dark .admin-table td small{color:#94a3b8}
+.admin-theme-dark .row-actions button{background:#1e293b;color:#cbd5e1}
+.admin-theme-dark .row-actions button:hover{background:#334155;color:#fff}
+.admin-theme-dark .edit-modal{background:#111827;border:1px solid #1e293b;color:#e2e8f0}
+.admin-theme-dark .modal-title{border-bottom:1px solid #1e293b}
+.admin-theme-dark .modal-title h2{color:#f8fafc}
+.admin-theme-dark .modal-footer{border-top:1px solid #1e293b}
+.admin-theme-dark .menu-section-card{background:#111827;border:1px solid #1e293b;color:#e2e8f0}
+.admin-theme-dark .menu-section-card:hover{border-color:#6366f1;background:#1e293b}
+.admin-theme-dark .status-toggle-btn{background:#0f172a;border-color:#334155;color:#cbd5e1}
+
+/* === DropX Light Mode Polish (matches DropX Light Mode screenshot) === */
+.admin-theme-light.admin-shell{background:#f8fafc;color:#0f172a}
+.admin-theme-light .admin-sidebar{background:#ffffff;border-right:1px solid #e2e8f0;color:#475569}
+.admin-theme-light .admin-brand b{color:#0f172a}
+.admin-theme-light .admin-brand small,.admin-theme-light .side-caption{color:#94a3b8}
+.admin-theme-light .side-link{color:#475569}
+.admin-theme-light .side-link:hover{background:#f1f5f9;color:#0f172a}
+.admin-theme-light .side-link.active{background:#eef2ff;color:#4f46e5;font-weight:700}
+.admin-theme-light .side-bottom{border-top:1px solid #e2e8f0}
+.admin-theme-light .admin-main{background:#f8fafc}
+.admin-theme-light .admin-top{padding-bottom:18px;border-bottom:1px solid #e2e8f0}
+.admin-theme-light .stats-grid .stat-card{border:0;color:#fff;box-shadow:0 8px 20px rgba(15,23,42,.08)}
+.admin-theme-light .stats-grid .stat-card:nth-child(4n+1){background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.admin-theme-light .stats-grid .stat-card:nth-child(4n+2){background:linear-gradient(135deg,#06b6d4,#0284c7)}
+.admin-theme-light .stats-grid .stat-card:nth-child(4n+3){background:linear-gradient(135deg,#10b981,#059669)}
+.admin-theme-light .stats-grid .stat-card:nth-child(4n+4){background:linear-gradient(135deg,#f97316,#ea580c)}
+.admin-theme-light .stats-grid .stat-card .stat-icon{background:rgba(255,255,255,.2);color:#fff}
+.admin-theme-light .stats-grid .stat-card span,.admin-theme-light .stats-grid .stat-card .stat-label{color:rgba(255,255,255,.9)}
+.admin-theme-light .stats-grid .stat-card strong{color:#fff}
+
+/* === Compact Top Header & Typography Polish === */
+.admin-main{padding:18px 28px 28px}
+.admin-top{margin-bottom:18px;padding-bottom:14px}
+.admin-top h1{font-family:Inter,system-ui,sans-serif;font-size:22px;font-weight:700;margin:4px 0 0}

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Award, BookOpen, Building2, ClipboardList, KeyRound, LogOut, Plus, RefreshCw, Shield, Users, Activity, Check, Wallet } from 'lucide-react';
+import { Award, BookOpen, Building2, ClipboardList, KeyRound, LogOut, Moon, Plus, RefreshCw, Shield, Sun, Users, Activity, Check, Wallet } from 'lucide-react';
 import AccountsPayrollModule from './AccountsPayrollModule';
 import ExaminationModule from './ExaminationModule';
 import OperationsModule from './OperationsModule';
+import AdminCharts from '../admin/AdminCharts';
+import AdminProfileMenu from '../admin/AdminProfileMenu';
 import { getActiveTenantSlug, tenantPath } from '../utils/tenant';
 import '../admin/admin.css';
 
@@ -87,6 +89,12 @@ export default function ErpPortal() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [tab, setTab] = useState<'dashboard' | 'users' | 'rbac' | 'audit' | 'courses' | 'examination' | 'accounts' | 'operations'>('dashboard');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('admin_theme') === 'light' ? 'light' : 'dark'));
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('admin_theme', next);
+  };
 
   const [users, setUsers] = useState<ErpUser[]>([]);
   const [roles, setRoles] = useState<RoleInfo[]>([]);
@@ -188,7 +196,7 @@ export default function ErpPortal() {
 
   if (!token || !user) {
     return (
-      <div className="admin-login">
+      <div className={`admin-login ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
         <form onSubmit={login} className="login-card" style={{ maxWidth: 480 }}>
           <div className="admin-mark">ERP</div>
           <p className="eyebrow">COLLEGE MANAGEMENT SYSTEM</p>
@@ -216,7 +224,7 @@ export default function ErpPortal() {
   }
 
   return (
-    <div className="admin-shell">
+    <div className={`admin-shell ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
       <aside className="admin-sidebar">
         <div className="admin-brand"><div className="admin-mark">ERP</div><div><b>{user.full_name}</b><small>{user.role.replace('_', ' ').toUpperCase()}</small></div></div>
         <div className="side-caption">ROLE WORKSPACE</div>
@@ -247,7 +255,7 @@ export default function ErpPortal() {
       <main className="admin-main">
         <header className="admin-top">
           <div><span className="eyebrow">COLLEGE ERP · {user.role.replace('_', ' ').toUpperCase()}</span><h1>{tab === 'dashboard' ? 'Role Dashboard' : tab === 'users' ? 'Users & Roles' : tab === 'rbac' ? 'Role-Based Access Matrix' : tab === 'audit' ? 'System Audit Logs' : tab === 'examination' ? 'Examination & Student Portal' : tab === 'accounts' ? 'Accounts & Payroll' : tab === 'operations' ? 'Attendance, Leave, Hostel & Placement' : 'Courses & Subjects'}</h1></div>
-          <div className="admin-actions"><button className="admin-icon" onClick={loadAll} title="Refresh"><RefreshCw size={17} /></button></div>
+          <div className="admin-actions"><button type="button" className="admin-icon" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>{theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}</button><button className="admin-icon" onClick={loadAll} title="Refresh"><RefreshCw size={17} /></button><AdminProfileMenu name={user.full_name} role={user.role.replace('_', ' ')} onLogout={logout} /></div>
         </header>
 
         {error && <div className="admin-error inline-error">{error}<button onClick={() => setError('')}>✕</button></div>}
@@ -261,6 +269,7 @@ export default function ErpPortal() {
               <div className="stat-card"><span>Courses</span><strong>{courses.length}</strong></div>
               <div className="stat-card"><span>Audit Events</span><strong>{logs.length}</strong></div>
             </section>
+            <AdminCharts title="ERP & Academic Overview" />
             <section className="data-card" style={{ padding: 20 }}>
               <h2 style={{ marginTop: 0 }}>Your Role Permissions (F = Full, E = Edit, V = View, O = Own)</h2>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 10 }}>

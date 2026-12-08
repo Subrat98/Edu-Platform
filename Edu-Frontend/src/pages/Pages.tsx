@@ -54,7 +54,7 @@ export function GenericPage(){
       </div>;
     }
     return null;
-  }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}</div>
+  }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter/>}</div>
 }
 export function SearchPage(){const loc=useLocation();const q=new URLSearchParams(loc.search).get('q')||'';const results=[...navigationLinks(),...notices.map(n=>({label:n.title,href:`/notices/${n.id}`}))].filter(x=>x.label.toLowerCase().includes(q.toLowerCase()));return <div className="container inner-page"><div className="page-heading"><span>FIND INFORMATION</span><h1>Search results</h1><p>Results for “{q}”</p></div><div className="content-card search-results">{results.map(x=><Link to={x.href} key={x.href+x.label}>{x.label}<ArrowRight/></Link>)}{!results.length&&<p>No results found.</p>}</div></div>}
 function navigationLinks(){return [{label:'About Our College',href:'/about/overview'},{label:'Admissions',href:'/admission/ug'},{label:'Departments',href:'/academics/departments'},{label:'Library',href:'/library'},{label:'Contact Us',href:'/contact'}]}
@@ -149,5 +149,46 @@ export function LibraryPortalPage(){
         <Link to="/contact"><ClipboardList size={16}/> Contact Library</Link>
       </div>
     </div>
+  );
+}
+
+function AnimatedDigit({ target, suffix = '' }: { target: number; suffix?: string }) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    let start: number | null = null;
+    const duration = 1200;
+    let raf = 0;
+    const step = (ts: number) => {
+      if (start === null) start = ts;
+      const progress = Math.min((ts - start) / duration, 1);
+      setVal(Math.floor(progress * target));
+      if (progress < 1) raf = requestAnimationFrame(step);
+      else setVal(target);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return <div className="count-digit counter-loaded" style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-gold, #f59e0b)', lineHeight: 1.1 }}>{val}{suffix}</div>;
+}
+
+function AboutFactsCounter() {
+  const facts = [
+    { target: 94, suffix: '%', title: 'Succeeded Students' },
+    { target: 126, suffix: '', title: 'Current Teachers' },
+    { target: 2345, suffix: '+', title: 'New Students' },
+    { target: 32, suffix: '', title: 'Awards' },
+  ];
+  return (
+    <section className="content-card" style={{ marginTop: 24, background: 'linear-gradient(135deg, #0f172a, #1e293b)', color: '#fff', border: '1px solid #334155' }}>
+      <h2 style={{ color: '#fff', marginBottom: 20 }}>A Few Facts About Our University</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
+        {facts.map((f) => (
+          <div key={f.title} className="count-area-content" style={{ background: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: '22px 18px', textAlign: 'center', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <AnimatedDigit target={f.target} suffix={f.suffix} />
+            <div className="count-title" style={{ marginTop: 8, fontSize: 14, fontWeight: 600, color: '#e2e8f0' }}>{f.title}</div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

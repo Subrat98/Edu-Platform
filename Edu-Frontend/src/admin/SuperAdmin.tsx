@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Building2, Copy, ExternalLink, Eye, Globe, KeyRound, LogOut, Monitor, Plus, RefreshCw, Save, Shield, Smartphone, Trash2, Users, X } from 'lucide-react';
+import { BookOpen, Building2, Copy, ExternalLink, Eye, Globe, KeyRound, LayoutDashboard, LogOut, Monitor, Moon, Plus, RefreshCw, Save, Shield, Smartphone, Sun, Trash2, Users, X } from 'lucide-react';
 import Admin, { configs, type ActionPerm, type Resource } from './Admin';
+import AdminCharts from './AdminCharts';
+import AdminProfileMenu from './AdminProfileMenu';
 import './admin.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
@@ -51,7 +53,13 @@ export default function SuperAdmin() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const [viewMode, setViewMode] = useState<'colleges' | Resource | 'lms'>('colleges');
+  const [viewMode, setViewMode] = useState<'dashboard' | 'colleges' | Resource | 'lms'>('dashboard');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => (localStorage.getItem('admin_theme') === 'light' ? 'light' : 'dark'));
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('admin_theme', next);
+  };
   const [tenants, setTenants] = useState<TenantRow[]>([]);
   const [modules, setModules] = useState<CatalogModule[]>([]);
   const [sections, setSections] = useState<CatalogSection[]>([]);
@@ -409,7 +417,7 @@ export default function SuperAdmin() {
 
   if (!token) {
     return (
-      <div className="admin-login">
+      <div className={`admin-login ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
         <form onSubmit={login} className="login-card">
           <div className="admin-mark">SA</div>
           <p className="eyebrow">PLATFORM CONTROL PLANE</p>
@@ -426,13 +434,16 @@ export default function SuperAdmin() {
   }
 
   return (
-    <div className="admin-shell">
+    <div className={`admin-shell ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
       <aside className="admin-sidebar">
         <div className="admin-brand">
           <div className="admin-mark">SA</div>
           <div><b>Super Admin</b><small>MASTER & RBAC</small></div>
         </div>
         <div className="side-caption">PLATFORM CONTROL</div>
+        <button className={`side-link ${viewMode === 'dashboard' ? 'active' : ''}`} onClick={() => setViewMode('dashboard')}>
+          <LayoutDashboard size={18} /> Dashboard
+        </button>
         <button className={`side-link ${viewMode === 'colleges' ? 'active' : ''}`} onClick={() => setViewMode('colleges')}>
           <Building2 size={18} /> Colleges & RBAC
         </button>
@@ -455,7 +466,6 @@ export default function SuperAdmin() {
 
         <div className="side-bottom">
           <a href={`/${encodeURIComponent(masterSlug)}/`} target="_blank" rel="noreferrer" className="side-link">← View master site</a>
-          <button className="side-link" onClick={logout}><LogOut size={18} /> Sign out</button>
         </div>
       </aside>
 
@@ -480,6 +490,29 @@ export default function SuperAdmin() {
             />
           </section>
         </main>
+      ) : viewMode === 'dashboard' ? (
+        <main className="admin-main">
+          <header className="admin-top">
+            <div>
+              <span className="eyebrow">PLATFORM OVERVIEW</span>
+              <h1>Super Admin Dashboard</h1>
+            </div>
+            <div className="admin-actions">
+              <button type="button" className="admin-icon" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
+                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+              <button className="admin-icon" onClick={loadAll} title="Refresh"><RefreshCw size={17} /></button>
+              <AdminProfileMenu name="Super Admin" role="Master & RBAC" onLogout={logout} />
+            </div>
+          </header>
+          <section className="stats-grid">
+            <div className="stat-card"><div className="stat-icon"><Building2 size={18} /></div><span>Total Colleges</span><strong>{tenants.length}</strong></div>
+            <div className="stat-card"><div className="stat-icon"><Shield size={18} /></div><span>Active Colleges</span><strong>{tenants.filter((t) => t.is_active).length}</strong></div>
+            <div className="stat-card"><div className="stat-icon"><Users size={18} /></div><span>CMS Modules</span><strong>{modules.length}</strong></div>
+            <div className="stat-card"><div className="stat-icon"><Globe size={18} /></div><span>Master Sections</span><strong>{sections.length}</strong></div>
+          </section>
+          <AdminCharts title="Platform & Multi-College Overview" />
+        </main>
       ) : viewMode !== 'colleges' ? (
         <Admin
           embeddedToken={token}
@@ -495,6 +528,9 @@ export default function SuperAdmin() {
               <h1>Colleges & Role-Based Access</h1>
             </div>
             <div className="admin-actions">
+              <button type="button" className="admin-icon" onClick={toggleTheme} title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}>
+                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
               <button className="admin-icon" onClick={loadAll} title="Refresh"><RefreshCw size={17} /></button>
               <button className="admin-primary" onClick={openCreate}><Plus size={17} /> Create College</button>
             </div>
