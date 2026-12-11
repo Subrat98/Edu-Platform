@@ -95,6 +95,11 @@
 .menu-section-card:hover{border-color:#8C1116;background:#fdf6f6;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .menu-section-card b{display:block;font-size:15px;color:#1d3152}
 .menu-section-card small{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.menu-section-actions{display:flex;align-items:center;gap:8px;shrink:0}
+.menu-section-edit-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:1px solid #dbe2ec;background:#f8fafc;color:#475569;cursor:pointer;transition:all .15s ease}
+.menu-section-edit-btn:hover{border-color:#8C1116;background:#8C1116;color:#fff}
+.admin-theme-dark .menu-section-edit-btn{background:#1e293b;border-color:#334155;color:#cbd5e1}
+.admin-theme-dark .menu-section-edit-btn:hover{border-color:#6366f1;background:#6366f1;color:#fff}
 .menu-section-count{font-size:12px;font-weight:700;color:#8C1116;white-space:nowrap;background:#fdf2f2;padding:5px 10px;border-radius:20px}
 .admin-back-btn{border:1px solid #dbe2ec;background:#f8fafc;color:#1d3152;border-radius:6px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;margin-bottom:8px;display:inline-block}
 .admin-back-btn:hover{border-color:#8C1116;color:#8C1116}

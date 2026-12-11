@@ -46,15 +46,6 @@
       "is_published": true
     },
     {
-      "title": "Registrar",
-      "slug": "registrar",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"reg-hero\", \"type\": \"hero\", \"title\": \"Registrar\", \"subtitle\": \"Custodian of institutional records, statutory compliance, and general administration.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"reg-cards\", \"type\": \"cards\", \"title\": \"Office of the Registrar\", \"cards\": [{\"title\": \"Dr. Registrar\", \"text\": \"Administrative Head & Secretary to Statutory Bodies. Email: registrar@ourcollege.ac.in\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"reg-list\", \"type\": \"list\", \"title\": \"Key Responsibilities\", \"items\": [\"Maintains official records, properties, and institutional seal.\", \"Acts as Secretary to the Syndicate and Academic Council.\", \"Coordinates establishment, RTI, legal, and statutory compliance.\"]}]}",
-      "meta_description": "Custodian of institutional records and administration.",
-      "is_published": true
-    },
-    {
       "title": "College Development Council",
       "slug": "college-development-council",
       "section": "administration",
@@ -79,24 +70,6 @@
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"facilities-hero\", \"type\": \"hero\", \"title\": \"Campus Facilities\", \"subtitle\": \"Safe, green, and Wi-Fi enabled 8.5-acre campus in Bhubaneswar.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"facilities-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"32\", \"label\": \"Classrooms (8 Smart)\"}, {\"value\": \"220\", \"label\": \"Hostel Seats\"}, {\"value\": \"600\", \"label\": \"Auditorium Seats\"}, {\"value\": \"4 Routes\", \"label\": \"College Buses\"}]}, {\"id\": \"facilities-cards-0\", \"type\": \"cards\", \"title\": \"Campus Infrastructure\", \"cards\": [{\"title\": \"Academic Facilities\", \"text\": \"32 classrooms (8 smart), Physics/Chemistry/Botany/Zoology/Computer labs, Seminar Hall (200) & Auditorium (600).\", \"image\": \"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Residential Hostels\", \"text\": \"Girls\u2019 Hostel (120 seats, 24x7 security) & Boys\u2019 Hostel (100 seats, study room, Wi-Fi & mess).\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Sports, Safety & Transport\", \"text\": \"Playground, multi-gym, CCTV, fire audit, medical room, ATM, and 4 bus routes + Mo Bus stop.\", \"image\": \"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"facilities-list-0\", \"type\": \"list\", \"title\": \"Student Amenities\", \"items\": [\"Hygienic canteen, RO drinking water, and clean washrooms on each floor.\", \"Medical room with first-aid and visiting doctor (twice a week).\", \"Ramps, lifts, and accessible washrooms for Divyangjan; bicycle and two-wheeler parking.\"]}]}",
       "meta_description": "Academic, residential, sports, safety, and transport amenities.",
-      "is_published": true
-    },
-    {
-      "title": "Vice Chancellor",
-      "slug": "vice-chancellor",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"vc-hero\", \"type\": \"hero\", \"title\": \"Vice Chancellor\", \"subtitle\": \"Chief Executive and Academic Officer leading institutional strategy, research, and student success.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"vc-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"Academic\", \"label\": \"Leadership\"}, {\"value\": \"Research\", \"label\": \"Innovation\"}, {\"value\": \"Quality\", \"label\": \"NAAC & NEP 2020\"}, {\"value\": \"Governance\", \"label\": \"Transparency\"}]}, {\"id\": \"vc-cards\", \"type\": \"cards\", \"title\": \"Vice Chancellor Profile\", \"cards\": [{\"title\": \"Prof. (Dr.) Vice Chancellor\", \"text\": \"Principal Academic & Executive Officer. Email: vc@ourcollege.ac.in\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"vc-list\", \"type\": \"list\", \"title\": \"Core Responsibilities\", \"items\": [\"Chairs the Syndicate, Academic Council, and Finance Committee.\", \"Steers curriculum modernization, research collaborations, and faculty development.\", \"Ensures transparent administration and student-centric campus governance.\"]}]}",
-      "meta_description": "Chief Executive and Academic Officer.",
-      "is_published": true
-    },
-    {
-      "title": "Deans",
-      "slug": "deans",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"deans-hero\", \"type\": \"hero\", \"title\": \"Deans of Faculties\", \"subtitle\": \"Academic leadership across Humanities, Science, Commerce, and Professional Studies.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"deans-cards\", \"type\": \"cards\", \"title\": \"Faculty Deans\", \"cards\": [{\"title\": \"Dean, Faculty of Science\", \"text\": \"Oversees Physics, Chemistry, Mathematics, Life Sciences & Computer Science.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Dean, Faculty of Humanities & Social Sciences\", \"text\": \"Oversees English, Odia, History, Economics, Political Science & Sociology.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Dean, Faculty of Commerce & Management\", \"text\": \"Oversees Commerce, Business Administration, and Entrepreneurship.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Deans of Faculties overseeing academic schools.",
       "is_published": true
     },
     {
@@ -178,24 +151,6 @@
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"sw-hero\", \"type\": \"hero\", \"title\": \"Students\u2019 Welfare\", \"subtitle\": \"Supporting student well-being, scholarships, counseling, hostels, and co-curricular life.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"sw-cards\", \"type\": \"cards\", \"title\": \"Student Support Services\", \"cards\": [{\"title\": \"Scholarships & Financial Aid\", \"text\": \"Guidance for State, Central, and institutional merit-cum-means scholarships.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Counseling & Mentorship\", \"text\": \"Dedicated wellness, career guidance, and anti-ragging support.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Clubs, Cultural & Sports\", \"text\": \"Vibrant campus life through NCC, NSS, YRC, and cultural societies.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "Student support, scholarships, and campus welfare.",
-      "is_published": true
-    },
-    {
-      "title": "Controller of Examinations",
-      "slug": "controller-of-examinations",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"coe-hero\", \"type\": \"hero\", \"title\": \"Controller of Examinations\", \"subtitle\": \"Ensuring fair, timely, and transparent conduct of examinations and result publication.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"coe-list\", \"type\": \"list\", \"title\": \"Examination Cell Functions\", \"items\": [\"Schedules semester and annual examinations across UG, PG, and PhD programmes.\", \"Manages question paper moderation, evaluation, and timely result declaration.\", \"Issues mark sheets, provisional certificates, and degree transcripts.\"]}, {\"id\": \"controller-of-examinations-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Controller of Examinations\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Controller of Examinations.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Conduct of examinations and result publication.",
-      "is_published": true
-    },
-    {
-      "title": "Comptroller of Finance",
-      "slug": "comptroller-of-finance",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"cof-hero\", \"type\": \"hero\", \"title\": \"Comptroller of Finance\", \"subtitle\": \"Stewarding institutional budgets, grants, audits, and transparent financial management.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"cof-list\", \"type\": \"list\", \"title\": \"Financial Governance\", \"items\": [\"Prepares annual budget estimates and monitors fund utilization.\", \"Manages UGC, RUSA, and State Government grants and scholarships.\", \"Coordinates internal and statutory audits for full financial accountability.\"]}, {\"id\": \"comptroller-of-finance-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Comptroller of Finance\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Comptroller of Finance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Financial planning, budgeting, and accounts.",
       "is_published": true
     },
     {
@@ -289,30 +244,12 @@
       "is_published": true
     },
     {
-      "title": "Chancellor",
-      "slug": "chancellor",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"ch-hero\", \"type\": \"hero\", \"title\": \"Hon\u2019ble Chancellor\", \"subtitle\": \"Patron and Constitutional Head of the Institution, guiding academic excellence and governance.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"ch-quote\", \"type\": \"quote\", \"title\": \"Guiding Vision & Institutional Patronage\", \"subtitle\": \"\u201cHigher education must empower learners with knowledge, character, and social responsibility.\u201d\"}, {\"id\": \"ch-cards\", \"type\": \"cards\", \"title\": \"Office of the Chancellor\", \"cards\": [{\"title\": \"Hon\u2019ble Governor / Chancellor\", \"text\": \"Constitutional Head and Visitor of the University/College.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Convocation & Honours\", \"text\": \"Presides over Annual Convocations and confers degrees and distinctions.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}]}, {\"id\": \"ch-list\", \"type\": \"list\", \"title\": \"Key Functions & Powers\", \"items\": [\"Presides over the Convocation and key statutory ceremonies.\", \"Exercises statutory powers under the University Act and Statutes.\", \"Provides overarching guidance on quality, ethics, and institutional growth.\"]}]}",
-      "meta_description": "Patron and Constitutional Head of the Institution.",
-      "is_published": true
-    },
-    {
       "title": "The Syndicate",
       "slug": "the-syndicate",
       "section": "administration",
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"syn-hero\", \"type\": \"hero\", \"title\": \"The Syndicate\", \"subtitle\": \"The apex executive governing body responsible for policy, finance, and institutional administration.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"syn-list\", \"type\": \"list\", \"title\": \"Powers & Composition\", \"items\": [\"Chaired by the Vice Chancellor with statutory, government, and academic nominees.\", \"Approves annual budgets, faculty appointments, and infrastructure projects.\", \"Reviews recommendations of the Academic Council and Finance Committee.\"]}, {\"id\": \"the-syndicate-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 The Syndicate\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for The Syndicate.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "Apex executive governing body.",
-      "is_published": true
-    },
-    {
-      "title": "Chairperson, PG Council",
-      "slug": "chairperson-pg-council",
-      "section": "administration",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"pgc-hero\", \"type\": \"hero\", \"title\": \"Chairperson, PG Council\", \"subtitle\": \"Coordinating Postgraduate teaching, interdisciplinary research, and doctoral programmes.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"pgc-list\", \"type\": \"list\", \"title\": \"Mandate & Functions\", \"items\": [\"Oversees all Postgraduate departments, timetables, and academic calendars.\", \"Coordinates PG admissions, seminars, and research fellowships.\", \"Chairs the Postgraduate Council meetings and academic review boards.\"]}, {\"id\": \"chairperson-pg-council-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Chairperson, PG Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Chairperson, PG Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Postgraduate academic council leadership.",
       "is_published": true
     },
     {
