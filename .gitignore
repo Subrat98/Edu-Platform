@@ -22,7 +22,7 @@ htmlcov/
 db.sqlite3
 db.sqlite3-journal
 /backend/staticfiles/
-/backend/media/
+
 
 # Node / Vite / React (Edu-Frontend)
 node_modules/
