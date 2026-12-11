@@ -16,6 +16,8 @@ export interface AdminProps {
   embeddedTenantSlug?: string;
   embeddedResource?: Resource;
   embeddedSuperuser?: boolean;
+  embeddedTheme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
@@ -104,7 +106,7 @@ export const configs: Record<Resource,{label:string;icon:any;fields:FieldCfg[];s
 };
 const tokenKeyFor = (slug: string) => `college_admin_token_${slug || 'our-college'}`;
 const emptyToken = (slug?: string) => localStorage.getItem(tokenKeyFor(slug || getPathTenantSlug() || localStorage.getItem('college_tenant_slug') || 'our-college')) || '';
-export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResource, embeddedSuperuser }: AdminProps = {}){
+export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResource, embeddedSuperuser, embeddedTheme, onToggleTheme }: AdminProps = {}){
  const isEmbedded = Boolean(embeddedToken);
  const [localTenantSlug,setTenantSlug]=useState(()=>getPathTenantSlug()||localStorage.getItem('college_tenant_slug')||getActiveTenantSlug());
  const [localToken,setToken]=useState(()=>emptyToken(getPathTenantSlug()||localStorage.getItem('college_tenant_slug')||getActiveTenantSlug())); const [username,setUsername]=useState(''); const [password,setPassword]=useState(''); const [error,setError]=useState('');
@@ -114,8 +116,10 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
  const [allowedResources,setAllowedResources]=useState<string[]|null>(()=>{try{const r=sessionStorage.getItem('college_allowed_resources');return r?JSON.parse(r):null}catch{return null}});
  const [permsLoaded,setPermsLoaded]=useState(()=>localStorage.getItem('college_is_superuser')==='1'||Boolean(sessionStorage.getItem('college_allowed_resources')));
  const [actionPerms,setActionPerms]=useState<Record<string,ActionPerm>|null>(null);
- const [theme,setTheme]=useState<'dark'|'light'>(()=>localStorage.getItem('admin_theme')==='light'?'light':'dark');
- const toggleTheme=()=>{const next=theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('admin_theme',next)};
+ const [localTheme,setTheme]=useState<'dark'|'light'>(()=>localStorage.getItem('admin_theme')==='light'?'light':'dark');
+ const localToggleTheme=()=>{const next=localTheme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('admin_theme',next)};
+ const theme = embeddedTheme ?? localTheme;
+ const toggleTheme = onToggleTheme ?? localToggleTheme;
  const token = embeddedToken ?? localToken;
  const tenantSlug = embeddedTenantSlug ?? localTenantSlug;
  const resource = embeddedResource ?? localResource;

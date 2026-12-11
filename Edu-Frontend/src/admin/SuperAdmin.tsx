@@ -519,6 +519,8 @@ export default function SuperAdmin() {
           embeddedTenantSlug={masterSlug}
           embeddedResource={viewMode}
           embeddedSuperuser={true}
+          embeddedTheme={theme}
+          onToggleTheme={toggleTheme}
         />
       ) : (
         <main className="admin-main">
