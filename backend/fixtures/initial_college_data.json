@@ -46,21 +46,21 @@
       "is_published": true
     },
     {
+      "title": "Site Branding",
+      "slug": "site-branding",
+      "section": "general",
+      "show_in_dropdown": false,
+      "content": "{\"logoUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/3e9298e3_logo.png\",\"naacImageUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/ab786a64_naac_a_plus_plus_badge_150x150.png\",\"rightImage1Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/9d411f25_WhatsApp%20Image%202026-11-26%20at%2014.27.43.jpeg\",\"rightImage2Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/43d26ef8_WhatsApp%20Image%202026-11-26%20at%2014.27.43%20(1).jpeg\"}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
       "title": "College Development Council",
       "slug": "college-development-council",
       "section": "administration",
       "show_in_dropdown": true,
       "content": "{\"version\": 1, \"blocks\": [{\"id\": \"cdc-hero\", \"type\": \"hero\", \"title\": \"College Development Council\", \"subtitle\": \"Facilitating affiliated college growth, academic quality, and UGC/State grant coordination.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"cdc-list\", \"type\": \"list\", \"title\": \"Key Objectives\", \"items\": [\"Guides affiliated colleges on infrastructure, accreditation, and academic standards.\", \"Coordinates inspection, affiliation renewal, and development grants.\", \"Organizes capacity-building workshops for principals and faculty.\"]}, {\"id\": \"college-development-council-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 College Development Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for College Development Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
       "meta_description": "Planning, affiliation, and institutional development.",
-      "is_published": true
-    },
-    {
-      "title": "Site Branding",
-      "slug": "site-branding",
-      "section": "general",
-      "show_in_dropdown": false,
-      "content": "{\"logoUrl\":\"\",\"naacImageUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/ab786a64_naac_a_plus_plus_badge_150x150.png\",\"rightImage1Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/9d411f25_WhatsApp%20Image%202026-11-26%20at%2014.27.43.jpeg\",\"rightImage2Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/43d26ef8_WhatsApp%20Image%202026-11-26%20at%2014.27.43%20(1).jpeg\"}",
-      "meta_description": "",
       "is_published": true
     },
     {
