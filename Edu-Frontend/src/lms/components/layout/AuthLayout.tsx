@@ -121,8 +121,8 @@ export function AuthLayout() {
       </div> */}
       <div className="relative mx-auto grid min-h-screen w-full max-w-6xl content-center items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="text-center text-white lg:text-left">
-          <div className="mx-auto mb-4 inline-flex rounded-2xl bg-white p-2.5 shadow-lg lg:mx-0">
-            <img src={logoSrc} width={66} height={80} alt="" className="h-14 w-auto lg:h-20" />
+          <div className="mx-auto mb-4 inline-flex rounded-2xl bg-white p-2 shadow-lg lg:mx-0">
+            <img src={logoSrc} width={56} height={56} alt="" className="h-12 w-12 object-contain lg:h-14 lg:w-14" />
           </div>
           <h1 className="font-display text-2xl font-bold leading-tight sm:text-3xl lg:text-5xl">{displayName}</h1>
           {displayOdia && (
