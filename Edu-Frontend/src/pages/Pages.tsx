@@ -1,8 +1,146 @@
-import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';
+import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';import '../styles/home-redesign.css';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
-export function Home(){const latest=notices.slice(0,8);return <><section className="hero"><img src={campus} alt="Students and campus at a university"/><div className="hero-shade"/><div className="hero-content"><span className="eyebrow">WELCOME TO OUR COLLEGE</span><h1>Learning Today.<br/>Leading Tomorrow.</h1><p>Explore opportunities, discover knowledge,<br className="desktop-only"/> shape your future.</p><Link className="btn btn-gold" to="/academics/departments">Explore Academics <ArrowRight size={17}/></Link></div></section><section className="container quick-section"><h2 className="section-title"><span/>Quick Access</h2><div className="quick-grid">{quick.map(({name,to,icon:Icon})=><Link className="quick-card" to={to} key={name}><Icon/><b>{name}</b></Link>)}</div></section><section className="container home-columns"><div className="panel"><div className="panel-head"><h2><Bell/> Important Updates</h2><Link to="/notices">View all notices <ArrowRight size={15}/></Link></div><div className="notice-preview">{latest.map(n=><Link className="notice-row" to={`/notices/${n.id}`} key={n.id}><time><b>{new Date(n.date).toLocaleDateString('en-IN',{day:'2-digit'})}</b><span>{new Date(n.date).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span></time><span className={`category ${n.category}`}>{n.category}</span><span className="notice-title">{n.title}{n.isNew&&<em>NEW</em>}</span><ArrowRight className="notice-arrow" size={17}/></Link>)}</div></div><div className="panel about-panel"><div className="panel-head"><h2>About Our College</h2></div><div className="about-content"><img src={campus} alt="College campus building"/><div><p>Our College is committed to providing quality higher education, fostering research and innovation, and nurturing the talent of our students. With a rich academic heritage and a dynamic learning environment, we strive for excellence in education.</p><Link className="btn btn-gold" to="/about/overview">Read more <ArrowRight size={15}/></Link></div></div></div></section><section className="stats-strip"><div className="container stats-grid">{[[Users,'5,000+','Students'],[GraduationCap,'120+','Faculty'],[BookOpen,'18','Departments'],[Building2,'50 Years','of Excellence']].map(([Icon,num,label]:any)=><div className="stat" key={label}><Icon/><strong>{num}</strong><span>{label}</span></div>)}</div></section><section className="container lower-home"><div><div className="section-heading"><span>LEARN AND GROW</span><h2>Explore Our Departments</h2><p>Discover academic programmes designed to help you build your future.</p></div><div className="department-grid">{departments.slice(0,3).map((d,i)=><Link className="department-card" to={`/academics/departments/${d.id}`} key={d.id}><div className="department-icon">{i===0?<FlaskConical/>:i===1?<BookOpen/>:<Globe2/>}</div><small>{d.faculty}</small><h3>{d.name}</h3><span>Explore department <ArrowRight size={15}/></span></Link>)}</div></div><div className="contact-card"><span className="eyebrow">GET IN TOUCH</span><h2>Start your journey with us.</h2><p>Have a question about admissions, academics or campus life? Our team is here to help.</p><Link className="btn btn-gold" to="/contact">Contact Us <ArrowRight size={16}/></Link></div></section><section className="container gallery-preview"><div className="section-heading"><span>CAMPUS LIFE</span><h2>Life at Our College</h2></div><div className="gallery-grid"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Students studying together"/><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80" alt="Students on campus"/><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80" alt="College students"/><Link to="/gallery"><Images/> View gallery</Link></div></section></>}
+export function Home(){
+  const [liveNotices,setLiveNotices]=useState<any[]>(notices);
+  const [liveDepts,setLiveDepts]=useState<any[]>(departments);
+  const [homePage,setHomePage]=useState<any>(null);
+  useEffect(()=>{
+    const tenant=getActiveTenantSlug();
+    const headers={'X-Tenant-Slug':tenant};
+    fetch(`${API}/pages/home/`,{headers,cache:'no-store'})
+      .then(r=>r.ok?r.json():null)
+      .then(d=>{
+        if(d&&d.is_published!==false){setHomePage(d);return;}
+        return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
+          const arr=Array.isArray(list)?list:(list?.results||[]);
+          const found=arr.find((p:any)=>p.section==='home'&&p.is_published!==false);
+          if(found)setHomePage(found);
+        });
+      })
+      .catch(()=>{});
+    fetch(`${API}/notices/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      const arr=Array.isArray(d)?d:(d?.results||[]);
+      if(arr.length)setLiveNotices(arr);
+    }).catch(()=>{});
+    fetch(`${API}/departments/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      const arr=Array.isArray(d)?d:(d?.results||[]);
+      if(arr.length)setLiveDepts(arr);
+    }).catch(()=>{});
+  },[]);
+  const latest=liveNotices.slice(0,8);
+  const designed=useMemo(()=>homePage?.content?parsePageContent(homePage.content):null,[homePage?.content]);
+  const blocks=designed?.blocks||[];
+  const heroBlk=blocks.find(b=>b.id==='home-hero')||blocks.find(b=>b.type==='hero');
+  const quickBlk=blocks.find(b=>b.id==='home-quick')||blocks.find(b=>b.type==='cards'&&/quick/i.test(b.title||''));
+  const aboutImgBlk=blocks.find(b=>b.id==='home-about-img')||blocks.find(b=>b.type==='image');
+  const aboutBlk=blocks.find(b=>b.id==='home-about')||blocks.find(b=>b.type==='text');
+  const statsBlk=blocks.find(b=>b.id==='home-stats')||blocks.find(b=>b.type==='stats');
+  const deptHeadBlk=blocks.find(b=>b.id==='home-dept-head');
+  const deptSubBlk=blocks.find(b=>b.id==='home-dept-sub');
+  const contactBlk=blocks.find(b=>b.id==='home-contact')||blocks.find(b=>b.type==='quote');
+  const contactBtnBlk=blocks.find(b=>b.id==='home-contact-btn')||blocks.find(b=>b.type==='button');
+  const galleryBlk=blocks.find(b=>b.id==='home-gallery')||blocks.find(b=>b.type==='cards'&&/life|gallery/i.test(b.title||''));
+  const usedIds=new Set([heroBlk?.id,quickBlk?.id,aboutImgBlk?.id,aboutBlk?.id,statsBlk?.id,deptHeadBlk?.id,deptSubBlk?.id,contactBlk?.id,contactBtnBlk?.id,galleryBlk?.id].filter(Boolean));
+  const aboutText=aboutBlk?.text||(!designed&&homePage?.content?homePage.content:null)||'Our College is committed to providing quality higher education, fostering research and innovation, and nurturing the talent of our students. With a rich academic heritage and a dynamic learning environment, we strive for excellence in education.';
+  const quickItems=quickBlk?.cards?.length?quickBlk.cards.map((c,i)=>({name:c.title,to:c.text||quick[i]?.to||'/',icon:quick[i]?.icon||GraduationCap})):quick;
+  const galleryImgs=galleryBlk?.cards?.length?galleryBlk.cards:[{title:'Students studying together',image:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80'},{title:'Students on campus',image:'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80'},{title:'College students',image:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80'}];
+  const extraBlocks=blocks.filter(b=>!usedIds.has(b.id));
+  return <div className="hx">
+    <section className="hx-hero">
+      <div className="hx-wrap hx-hero-grid">
+        <div className="hx-hero-copy">
+          <span className="hx-eyebrow">WELCOME TO OUR COLLEGE</span>
+          <h1>{heroBlk?.title||<>Learning Today.<br/>Leading Tomorrow.</>}</h1>
+          <p>{heroBlk?.subtitle||'Explore opportunities, discover knowledge, shape your future.'}</p>
+          <div className="hx-hero-actions">
+            <Link className="hx-btn hx-btn-gold" to={heroBlk?.link||'/academics/departments'}>{heroBlk?.buttonText||'Explore Academics'} <ArrowRight size={17}/></Link>
+            <Link className="hx-btn hx-btn-ghost" to="/contact">Contact Us</Link>
+          </div>
+        </div>
+        <img className="hx-hero-img" src={heroBlk?.image||campus} alt="Students and campus at a university"/>
+      </div>
+    </section>
+
+    <section className="hx-wrap hx-section">
+      <h2 className="hx-title"><span/>{quickBlk?.title||'Quick Access'}</h2>
+      <div className="hx-quick">
+        {quickItems.map(({name,to,icon:Icon})=><Link className="hx-qcard" to={to} key={name}><div className="hx-qicon"><Icon size={22}/></div><b>{name}</b></Link>)}
+      </div>
+    </section>
+
+    <section className="hx-wrap hx-section hx-cols">
+      <div className="hx-panel hx-notices">
+        <div className="hx-panel-head">
+          <h2>Important Updates</h2>
+          <Link to="/notices">View all notices →</Link>
+        </div>
+        {latest.map(n=><Link className="hx-notice" to={`/notices/${n.id}`} key={n.id}>
+          <time><b>{new Date(n.date).toLocaleDateString('en-IN',{day:'2-digit'})}</b><span>{new Date(n.date).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span></time>
+          <div className="hx-notice-body">
+            <div className="hx-chips"><span className="hx-chip">{n.category}</span>{n.isNew&&<span className="hx-chip hx-chip-new">NEW</span>}</div>
+            <span className="hx-notice-title">{n.title}</span>
+          </div>
+          <ArrowRight className="hx-notice-arrow" size={17}/>
+        </Link>)}
+      </div>
+      <div className="hx-about">
+        <img src={aboutImgBlk?.image||campus} alt={aboutImgBlk?.caption||'College campus building'}/>
+        <h2>{aboutImgBlk?.caption||homePage?.title||'About Our College'}</h2>
+        <p>{aboutText}</p>
+        <Link className="hx-btn hx-btn-navy" to="/about/overview">Read more <ArrowRight size={15}/></Link>
+      </div>
+    </section>
+
+    <section className="hx-stats">
+      <div className="hx-wrap hx-stats-grid">
+        {(statsBlk?.stats?.length?statsBlk.stats.map(s=>[s.value,s.label]):[['5,000+','Students'],['120+','Faculty'],['18','Departments'],['50 Years','of Excellence']]).map(([num,label]:any)=><div className="hx-stat" key={label}><strong>{num}</strong><span>{label}</span></div>)}
+      </div>
+    </section>
+
+    <section className="hx-wrap hx-depts">
+      <div className="hx-heading">
+        <span className="hx-eyebrow hx-eyebrow-dark">LEARN AND GROW</span>
+        <h2>{deptHeadBlk?.title||'Explore Our Departments'}</h2>
+        <p>{deptSubBlk?.text||'Discover academic programmes designed to help you build your future.'}</p>
+      </div>
+      <div className="hx-dept-grid">
+        {liveDepts.slice(0,3).map((d,i)=><Link className="hx-dept" to={`/academics/departments/${d.slug||d.id}`} key={d.id}><div className="hx-dept-icon">{i===0?<FlaskConical size={22}/>:i===1?<BookOpen size={22}/>:<Globe2 size={22}/>}</div><small>{d.faculty}</small><h3>{d.name}</h3><span className="hx-dept-link">Explore department →</span></Link>)}
+        <div className="hx-contact">
+          <span className="hx-eyebrow">GET IN TOUCH</span>
+          <h3>{contactBlk?.title||'Start your journey with us.'}</h3>
+          <p>{contactBlk?.subtitle||'Have a question about admissions, academics or campus life? Our team is here to help.'}</p>
+          <Link className="hx-btn hx-btn-gold" to={contactBtnBlk?.link||'/contact'}>{contactBtnBlk?.buttonText||'Contact Us'} <ArrowRight size={16}/></Link>
+        </div>
+      </div>
+    </section>
+
+    <section className="hx-wrap hx-section">
+      <div className="hx-heading hx-heading-row">
+        <div>
+          <span className="hx-eyebrow hx-eyebrow-dark">CAMPUS LIFE</span>
+          <h2>{galleryBlk?.title||'Life at Our College'}</h2>
+        </div>
+        <Link className="hx-more" to="/gallery">View gallery →</Link>
+      </div>
+      <div className="hx-gallery">
+        {galleryImgs.map((g:any,i:number)=>g.image?<img key={i} src={g.image} alt={g.title||'Campus life'}/>:null)}
+      </div>
+    </section>
+
+    {extraBlocks.length>0&&<section className="hx-wrap hx-section" style={{paddingBottom:64}}><div className="content-card designed-article">{extraBlocks.map(blk=>{
+    if(blk.type==='heading')return <h2 key={blk.id}>{blk.title}</h2>;
+    if(blk.type==='text')return <p key={blk.id}>{blk.text}</p>;
+    if(blk.type==='image'&&blk.image)return <figure className={`designed-figure align-${blk.align||'center'}`} key={blk.id}><img src={blk.image} alt={blk.caption||''}/>{blk.caption&&<figcaption>{blk.caption}</figcaption>}</figure>;
+    if(blk.type==='list')return <div className="designed-list" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=><li key={i}>{it}</li>)}</ul></div>;
+    if(blk.type==='cards')return <div className="designed-cards-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-cards-grid">{(blk.cards||[]).map((c,i)=><div className="designed-card" key={i}>{c.image&&<img src={c.image} alt={c.title}/>}<h4>{c.title}</h4><p>{c.text}</p></div>)}</div></div>;
+    if(blk.type==='quote')return <blockquote className="designed-quote" key={blk.id}><strong>{blk.title}</strong>{blk.subtitle&&<small>{blk.subtitle}</small>}</blockquote>;
+    if(blk.type==='timeline')return <div className="designed-timeline-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-timeline">{(blk.timeline||[]).map((t,i)=><div className="designed-tl-item" key={i}><span className="tl-year">{t.year}</span><div className="tl-body"><h4>{t.title}</h4><p>{t.text}</p></div></div>)}</div></div>;
+    if(blk.type==='button'&&blk.buttonText)return <div className="designed-btn-row" key={blk.id}><Link className="btn btn-primary" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={16}/></Link></div>;
+    return null;
+  })}</div></section>}
+  </div>}
 export function Notices(){const loc=useLocation(),params=new URLSearchParams(loc.search);const [q,setQ]=useState(params.get('q')||''),[cat,setCat]=useState(params.get('category')||'all'),[page,setPage]=useState(Number(params.get('page')||1));const filtered=useMemo(()=>notices.filter(n=>(n.title.toLowerCase().includes(q.toLowerCase()))&&(cat==='all'||n.category===cat)),[q,cat]);const pages=Math.max(1,Math.ceil(filtered.length/10));const shown=filtered.slice((page-1)*10,page*10);return <div className="container inner-page"><Breadcrumb/><div className="page-heading"><span>STAY INFORMED</span><h1>Notices & Announcements</h1><p>Latest announcements, circulars and updates from the college.</p></div><div className="filter-bar"><label className="filter-search"><Search/><input value={q} onChange={e=>{setQ(e.target.value);setPage(1)}} placeholder="Search notices by title..."/></label><select value={cat} onChange={e=>{setCat(e.target.value);setPage(1)}} aria-label="Filter by category"><option value="all">All categories</option>{['admission','examination','result','tender','recruitment','event','general'].map(c=><option key={c}>{c}</option>)}</select></div><div className="notice-list">{shown.map(n=><article className="notice-list-row" key={n.id}><time>{new Date(n.date).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</time><span className={`category ${n.category}`}>{n.category}</span><div><h3>{n.title}{n.isNew&&<em>NEW</em>}</h3><small>Official college announcement · Ref: {n.id.toUpperCase()}</small></div><button className="download-link" onClick={()=>window.print()}><Download size={16}/> Print</button></article>)}{!shown.length&&<div className="empty-state">No notices match your search. Try another keyword or category.</div>}</div><div className="pagination"><span>Showing {filtered.length?((page-1)*10+1):0}–{Math.min(page*10,filtered.length)} of {filtered.length} notices</span><div><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button><b>{page} / {pages}</b><button disabled={page===pages} onClick={()=>setPage(p=>p+1)}>Next</button></div></div></div>}
 function Breadcrumb(){return <div className="breadcrumb"><Link to="/">Home</Link><span>/</span><span>Our College</span></div>}
 export function GenericPage(){
@@ -60,7 +198,7 @@ export function GenericPage(){
       </div>;
     }
     return null;
-  }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter/>}</div>
+  }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
 }
 export function SearchPage(){const loc=useLocation();const q=new URLSearchParams(loc.search).get('q')||'';const results=[...navigationLinks(),...notices.map(n=>({label:n.title,href:`/notices/${n.id}`}))].filter(x=>x.label.toLowerCase().includes(q.toLowerCase()));return <div className="container inner-page"><div className="page-heading"><span>FIND INFORMATION</span><h1>Search results</h1><p>Results for “{q}”</p></div><div className="content-card search-results">{results.map(x=><Link to={x.href} key={x.href+x.label}>{x.label}<ArrowRight/></Link>)}{!results.length&&<p>No results found.</p>}</div></div>}
 function navigationLinks(){return [{label:'About Our College',href:'/about/overview'},{label:'Admissions',href:'/admission/ug'},{label:'Departments',href:'/academics/departments'},{label:'Library',href:'/library'},{label:'Contact Us',href:'/contact'}]}
@@ -177,8 +315,14 @@ function AnimatedDigit({ target, suffix = '' }: { target: number; suffix?: strin
   return <div className="count-digit counter-loaded" style={{ fontSize: '2.25rem', fontWeight: 800, color: 'var(--color-gold, #f59e0b)', lineHeight: 1.1 }}>{val}{suffix}</div>;
 }
 
-function AboutFactsCounter() {
-  const facts = [
+function AboutFactsCounter({ customStats }: { customStats?: { value: string; label: string }[] }) {
+  const parsedCustom = customStats?.length
+    ? customStats.map((s) => {
+        const m = String(s.value || '').match(/^(\d+)(.*)$/);
+        return { target: m ? Number(m[1]) : 0, suffix: m ? m[2] : '', title: s.label };
+      })
+    : null;
+  const facts = parsedCustom || [
     { target: 94, suffix: '%', title: 'Succeeded Students' },
     { target: 126, suffix: '', title: 'Current Teachers' },
     { target: 2345, suffix: '+', title: 'New Students' },

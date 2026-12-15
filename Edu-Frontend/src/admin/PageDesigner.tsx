@@ -217,6 +217,90 @@ const TEMPLATES: { id: string; name: string; desc: string; build: (title: string
   },
 ];
 
+function formatBytes(bytes: number) {
+  if (!bytes) return '';
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function ImageDropZone({
+  value,
+  recommendedSize,
+  uploading,
+  onUpload,
+  onClear,
+}: {
+  value?: string;
+  recommendedSize: string;
+  uploading: boolean;
+  onUpload: (file: File) => void;
+  onClear: () => void;
+}) {
+  const [dragging, setDragging] = useState(false);
+  const [meta, setMeta] = useState<{ w?: number; h?: number; bytes?: number }>({});
+
+  function handleFile(file?: File | null) {
+    if (!file || !file.type.startsWith('image/')) return;
+    setMeta((prev) => ({ ...prev, bytes: file.size }));
+    onUpload(file);
+  }
+
+  return (
+    <div className="img-drop-wrap">
+      <label
+        className={`img-dropzone${dragging ? ' is-dragging' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          handleFile(e.dataTransfer.files?.[0]);
+        }}
+      >
+        <input
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            handleFile(e.target.files?.[0]);
+            e.target.value = '';
+          }}
+        />
+        <Upload size={18} />
+        <div className="img-drop-text">
+          <b>{uploading ? 'Uploading image…' : value ? 'Drop a new image here or click to replace' : 'Drop image here or click to upload'}</b>
+          <small>Recommended size: {recommendedSize} (PNG, JPG, WebP)</small>
+        </div>
+      </label>
+      {value && (
+        <div className="img-preview-box">
+          <img
+            src={value}
+            alt="Uploaded preview"
+            className="block-img-preview"
+            onLoad={(e) => {
+              const img = e.currentTarget;
+              if (img.naturalWidth && img.naturalHeight) {
+                setMeta((prev) => ({ ...prev, w: img.naturalWidth, h: img.naturalHeight }));
+              }
+            }}
+          />
+          <div className="img-preview-meta">
+            <span>
+              {meta.w && meta.h ? `Uploaded size: ${meta.w} × ${meta.h} px` : 'Image loaded'}
+              {meta.bytes ? ` · ${formatBytes(meta.bytes)}` : ''}
+            </span>
+            <button type="button" className="img-clear-btn" onClick={() => { setMeta({}); onClear(); }}>
+              <Trash2 size={12} /> Remove
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function PageDesigner({ value, pageTitle, apiBase, token, tenantSlug, onChange }: PageDesignerProps) {
   const [template, setTemplate] = useState<string>('custom');
   const [blocks, setBlocks] = useState<PageBlock[]>([]);
@@ -381,14 +465,13 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   <div className="block-fields">
                     <input placeholder="Banner Heading" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <input placeholder="Banner Subtitle" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} />
-                    <div className="img-upload-row">
-                      <input placeholder="Banner Image URL (Recommended: 1800 × 600 px)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
-                      <label className="upload-btn">
-                        <Upload size={13} /> {uploadingId === blk.id ? 'Uploading…' : 'Upload'}
-                        <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url })); }} />
-                      </label>
-                    </div>
-                    {blk.image && <img src={blk.image} alt="Hero preview" className="block-img-preview" />}
+                    <ImageDropZone
+                      value={blk.image}
+                      recommendedSize="1800 × 600 px (16:9 / 4:3)"
+                      uploading={uploadingId === blk.id}
+                      onUpload={(f) => handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url }))}
+                      onClear={() => updateBlock(blk.id, { image: '' })}
+                    />
                     <div className="two-inputs">
                       <input placeholder="Button Label (optional)" value={blk.buttonText || ''} onChange={(e) => updateBlock(blk.id, { buttonText: e.target.value })} />
                       <input placeholder="Button Link (e.g. /notices)" value={blk.link || ''} onChange={(e) => updateBlock(blk.id, { link: e.target.value })} />
@@ -410,14 +493,13 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
 
                 {blk.type === 'image' && (
                   <div className="block-fields">
-                    <div className="img-upload-row">
-                      <input placeholder="Banner Image URL (Recommended: 1800 × 600 px)" value={blk.image || ''} onChange={(e) => updateBlock(blk.id, { image: e.target.value })} />
-                      <label className="upload-btn">
-                        <Upload size={13} /> {uploadingId === blk.id ? 'Uploading…' : 'Upload'}
-                        <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url })); }} />
-                      </label>
-                    </div>
-                    {blk.image && <img src={blk.image} alt="Preview" className="block-img-preview" />}
+                    <ImageDropZone
+                      value={blk.image}
+                      recommendedSize="1200 × 800 px (3:2)"
+                      uploading={uploadingId === blk.id}
+                      onUpload={(f) => handleUpload(f, blk.id, (url) => updateBlock(blk.id, { image: url }))}
+                      onClear={() => updateBlock(blk.id, { image: '' })}
+                    />
                     <div className="two-inputs">
                       <input placeholder="Caption (optional)" value={blk.caption || ''} onChange={(e) => updateBlock(blk.id, { caption: e.target.value })} />
                       <select value={blk.align || 'center'} onChange={(e) => updateBlock(blk.id, { align: e.target.value as any })}>
@@ -462,24 +544,21 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                             next[cIdx] = { ...card, text: e.target.value };
                             updateBlock(blk.id, { cards: next });
                           }} />
-                          <div className="img-upload-row">
-                            <input placeholder="Card image URL" value={card.image || ''} onChange={(e) => {
+                          <ImageDropZone
+                            value={card.image}
+                            recommendedSize="700 × 525 px (4:3)"
+                            uploading={uploadingId === `${blk.id}-${cIdx}`}
+                            onUpload={(f) => handleUpload(f, `${blk.id}-${cIdx}`, (url) => {
                               const next = [...(blk.cards || [])];
-                              next[cIdx] = { ...card, image: e.target.value };
+                              next[cIdx] = { ...card, image: url };
                               updateBlock(blk.id, { cards: next });
-                            }} />
-                            <label className="upload-btn">
-                              <Upload size={12} /> {uploadingId === `${blk.id}-${cIdx}` ? '…' : 'Upload'}
-                              <input type="file" accept="image/*" hidden onChange={(e) => {
-                                const f = e.target.files?.[0];
-                                if (f) handleUpload(f, `${blk.id}-${cIdx}`, (url) => {
-                                  const next = [...(blk.cards || [])];
-                                  next[cIdx] = { ...card, image: url };
-                                  updateBlock(blk.id, { cards: next });
-                                });
-                              }} />
-                            </label>
-                          </div>
+                            })}
+                            onClear={() => {
+                              const next = [...(blk.cards || [])];
+                              next[cIdx] = { ...card, image: '' };
+                              updateBlock(blk.id, { cards: next });
+                            }}
+                          />
                         </div>
                       ))}
                       <button type="button" className="add-card-btn" onClick={() => updateBlock(blk.id, { cards: [...(blk.cards || []), { title: 'New Card', text: 'Description', image: SAMPLE_CAMPUS }] })}>

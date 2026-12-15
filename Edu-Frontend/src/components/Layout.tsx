@@ -45,10 +45,11 @@ export function SiteHeader(){
   const [branding,setBranding]=useState<{logoUrl?:string;naacImageUrl?:string;rightImage1Url?:string;rightImage2Url?:string}>({});
   const [allowedResources,setAllowedResources]=useState<string[]|null>(null);
   const allBarItems=useMemo(()=>{
+    if(hasApiMenu) return navItems;
     const seen=new Set(navItems.map(i=>i.label.trim().toLowerCase()));
     const extra=moreLinks.filter(m=>!seen.has(m.label.trim().toLowerCase()));
     return [...navItems,...extra];
-  },[navItems]);
+  },[navItems,hasApiMenu]);
   const [visibleCount,setVisibleCount]=useState<number>(staticNavigation.length);
   const [updates,setUpdates]=useState<{id:string|number;title:string}[]>([]);
   useEffect(()=>{setDrawer(false);setExpanded('');setClosedSection('');setMoreOpen(false)},[location.pathname]);
@@ -92,13 +93,14 @@ export function SiteHeader(){
     return()=>{ro.disconnect();window.removeEventListener('resize',calcVisible)};
   },[allBarItems]);
   useEffect(()=>{
+    const loadNav = () => {
     const tenantSlug = getActiveTenantSlug();
     const headers = {'X-Tenant-Slug': tenantSlug};
     Promise.all([
-      fetch(`${API}/menu-sections/`, {headers}).then(r=>r.ok?r.json():null),
-      fetch(`${API}/pages/`, {headers}).then(r=>r.ok?r.json():null),
-      fetch(`${API}/tenant-config/`, {headers}).then(r=>r.ok?r.json():null),
-      fetch(`${API}/pages/site-branding/`, {headers}).then(r=>r.ok?r.json():null)
+      fetch(`${API}/menu-sections/`, {headers, cache: 'no-store'}).then(r=>r.ok?r.json():null),
+      fetch(`${API}/pages/`, {headers, cache: 'no-store'}).then(r=>r.ok?r.json():null),
+      fetch(`${API}/tenant-config/`, {headers, cache: 'no-store'}).then(r=>r.ok?r.json():null),
+      fetch(`${API}/pages/site-branding/`, {headers, cache: 'no-store'}).then(r=>r.ok?r.json():null)
     ]).then(([secData, pagesData, cfgData, brandData])=>{
       if(cfgData?.name) setCollegeName(cfgData.name);
       if(Array.isArray(cfgData?.permissions?.resources)) setAllowedResources(cfgData.permissions.resources);
@@ -134,7 +136,7 @@ export function SiteHeader(){
           };
           const allowedDirect = new Set(['students-welfare', 'organogram']);
           const realPages = dropdownPages.filter((p: any) => p.slug !== 'administration-overview');
-          if (realPages.length <= 1) {
+          if (realPages.length === 0 && !directPage) {
             children = adminStatic;
           } else {
             const grouped = new Map<string, NavItem[]>();
@@ -144,7 +146,7 @@ export function SiteHeader(){
               const grp = Object.keys(groupMap).find(g => groupMap[g].includes(p.slug));
               if (grp) {
                 grouped.set(grp, [...(grouped.get(grp) || []), item]);
-              } else if (allowedDirect.has(p.slug)) {
+              } else {
                 topLevel.push(item);
               }
             });
@@ -178,6 +180,10 @@ export function SiteHeader(){
         setHasApiMenu(true);
       }
     }).catch(()=>{});
+    };
+    loadNav();
+    window.addEventListener('focus', loadNav);
+    return () => window.removeEventListener('focus', loadNav);
   },[]);
   useEffect(()=>{
     const tenantSlug = getActiveTenantSlug();
