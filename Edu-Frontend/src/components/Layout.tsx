@@ -196,6 +196,7 @@ export function SiteHeader(){
   },[]);
   return <>
     <a className="skip-link" href="#main">Skip to main content</a>
+    <div className="site-sticky-header">
     <div className="utility"><div className="container utility-inner">
       <button className="theme-toggle" role="switch" aria-checked={isDark} aria-label="Toggle dark mode" onClick={toggleTheme}>
         <span className="theme-toggle-track">{isDark?<Moon size={12}/>:<Sun size={12}/>}</span>
@@ -316,6 +317,7 @@ export function SiteHeader(){
         </div>
       )}
     </div></nav>
+    </div>
     {updates.length>0 && <div className="updates-bar"><div className="container updates-inner">
       <span className="updates-label"><Megaphone size={16}/> Important Updates</span>
       <div className="marquee"><div className="marquee-track">
