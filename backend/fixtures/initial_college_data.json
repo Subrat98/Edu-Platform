@@ -1,6 +1,177 @@
 {
   "page": [
     {
+      "title": "Home",
+      "slug": "home",
+      "section": "home",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"home-hero\",\"type\":\"hero\",\"title\":\"Learning Today. Leading Tomorrow.\",\"subtitle\":\"Explore opportunities, discover knowledge, shape your future.\",\"image\":\"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\",\"buttonText\":\"Explore Academics\",\"link\":\"/academics/departments\"},{\"id\":\"home-quick\",\"type\":\"cards\",\"title\":\"Quick Access\",\"cards\":[{\"title\":\"Admissions\",\"text\":\"/admission/ug\"},{\"title\":\"Academic Calendar\",\"text\":\"/academics/calendar\"},{\"title\":\"Examination\",\"text\":\"/examination\"},{\"title\":\"Library\",\"text\":\"/library\"},{\"title\":\"Student Login\",\"text\":\"/examination/student-login\"},{\"title\":\"Notices\",\"text\":\"/notices\"}]},{\"id\":\"home-about-img\",\"type\":\"image\",\"image\":\"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\",\"caption\":\"About Our College\",\"align\":\"center\"},{\"id\":\"home-about\",\"type\":\"text\",\"text\":\"Our College is committed to providing quality higher education, fostering research and innovation, and nurturing the talent of our students. With a rich academic heritage and a dynamic learning environment, we strive for excellence in education.\"},{\"id\":\"home-stats\",\"type\":\"stats\",\"stats\":[{\"value\":\"5,000+\",\"label\":\"Students\"},{\"value\":\"120+\",\"label\":\"Faculty\"},{\"value\":\"18\",\"label\":\"Departments\"},{\"value\":\"50 Years\",\"label\":\"of Excellence\"}]},{\"id\":\"home-dept-head\",\"type\":\"heading\",\"title\":\"Explore Our Departments\"},{\"id\":\"home-dept-sub\",\"type\":\"text\",\"text\":\"Discover academic programmes designed to help you build your future.\"},{\"id\":\"home-contact\",\"type\":\"quote\",\"title\":\"Start your journey with us.\",\"subtitle\":\"Have a question about admissions, academics or campus life? Our team is here to help.\"},{\"id\":\"home-contact-btn\",\"type\":\"button\",\"buttonText\":\"Contact Us\",\"link\":\"/contact\"},{\"id\":\"home-gallery\",\"type\":\"cards\",\"title\":\"Life at Our College\",\"cards\":[{\"title\":\"Students studying together\",\"text\":\"\",\"image\":\"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80\"},{\"title\":\"Students on campus\",\"text\":\"\",\"image\":\"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80\"},{\"title\":\"College students\",\"text\":\"\",\"image\":\"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80\"}]}]}",
+      "meta_description": "Official Home Page",
+      "is_published": true
+    },
+    {
+      "title": "About Us",
+      "slug": "about",
+      "section": "about",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"About Us\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to about us.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Academics",
+      "slug": "academics",
+      "section": "academics",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Academics\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to academics.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Admission",
+      "slug": "admission",
+      "section": "admission",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Admission\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to admission.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Examination",
+      "slug": "examination",
+      "section": "examination",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Examination\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to examination.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "NAAC",
+      "slug": "naac",
+      "section": "naac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"NAAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to naac.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "IQAC",
+      "slug": "iqac",
+      "section": "iqac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"IQAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to iqac.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "R&D",
+      "slug": "research",
+      "section": "research",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"R&D\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to r&d.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Library",
+      "slug": "library",
+      "section": "library",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Library\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to library.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Alumni Cell",
+      "slug": "alumni",
+      "section": "alumni",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Alumni Cell\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to alumni cell.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "NIRF",
+      "slug": "nirf",
+      "section": "nirf",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"NIRF\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to nirf.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "OPAC",
+      "slug": "opac",
+      "section": "opac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"OPAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to opac.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Hostel",
+      "slug": "hostel",
+      "section": "hostel",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Hostel\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to hostel.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "RTI",
+      "slug": "rti",
+      "section": "rti",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"RTI\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to rti.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Facilities",
+      "slug": "facilities",
+      "section": "facilities",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Facilities\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to facilities.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Centralized Facilities",
+      "slug": "centralized-facilities",
+      "section": "centralized-facilities",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Centralized Facilities\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to centralized facilities.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Sports Council",
+      "slug": "sports",
+      "section": "sports",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Sports Council\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to sports council.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Samarth Portal",
+      "slug": "samarth-portal",
+      "section": "samarth-portal",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Samarth Portal\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to samarth portal.\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Administration",
+      "slug": "administration",
+      "section": "administration",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"b1\",\"type\":\"hero\",\"title\":\"Administration\",\"subtitle\":\"Guiding the college with vision, integrity and academic leadership.\",\"image\":\"\",\"buttonText\":\"Contact the Administration\",\"link\":\"/contact\"},{\"id\":\"b2\",\"type\":\"quote\",\"title\":\"Guided by integrity, committed to excellence.\",\"subtitle\":\"Our administrative commitment\"},{\"id\":\"b3\",\"type\":\"heading\",\"title\":\"About the College\"},{\"id\":\"b4\",\"type\":\"text\",\"text\":\"The Chancellor is the head of the institution and the guardian of its academic values. The office presides over convocation, upholds the statutes of the college, and works with the Governing Body to ensure that teaching, research and student welfare remain at the centre of every decision.abc\"},{\"id\":\"b5\",\"type\":\"cards\",\"title\":\"Leadership & Key Officers\",\"cards\":[{\"title\":\"Chancellor\",\"text\":\"Head of the institution. Presides over convocation and confers degrees and honours on behalf of the college.\"},{\"title\":\"Principal / Vice-Chancellor\",\"text\":\"Chief academic and executive officer. Leads academic planning, quality assurance and institutional development.\"},{\"title\":\"Registrar\",\"text\":\"Custodian of records and the seal. Oversees admissions records, statutory compliance and official correspondence.\"},{\"title\":\"Controller of Examinations\",\"text\":\"Responsible for the conduct of examinations, evaluation, and the publication of results.\"},{\"title\":\"Finance Officer\",\"text\":\"Manages the budget, accounts and audits, and advises the Governing Body on financial matters.\"},{\"title\":\"Dean of Student Welfare\",\"text\":\"Supports students through counselling, scholarships, discipline and extracurricular life.\"}]},{\"id\":\"b6\",\"type\":\"list\",\"title\":\"Statutory Bodies\",\"items\":[\"Governing Body\",\"Academic Council\",\"Finance Committee\",\"Planning and Evaluation Board\",\"Internal Quality Assurance Cell (IQAC)\",\"Grievance Redressal Cell\",\"Internal Complaints Committee\",\"Anti-Ragging Committee\"]},{\"id\":\"b7\",\"type\":\"list\",\"title\":\"Key Offices\",\"items\":[\"Office of the Registrar\",\"Examination Section\",\"Accounts Section\",\"Admission Cell\",\"Student Welfare Office\",\"Central Library\",\"Estate and Maintenance\"]},{\"id\":\"b8\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
       "title": "Site Branding",
       "slug": "site-branding",
       "section": "general",

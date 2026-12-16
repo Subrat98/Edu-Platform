@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';import '../styles/home-redesign.css';
+import '../styles/administration.css';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
@@ -7,27 +8,32 @@ export function Home(){
   const [liveDepts,setLiveDepts]=useState<any[]>(departments);
   const [homePage,setHomePage]=useState<any>(null);
   useEffect(()=>{
-    const tenant=getActiveTenantSlug();
-    const headers={'X-Tenant-Slug':tenant};
-    fetch(`${API}/pages/home/`,{headers,cache:'no-store'})
-      .then(r=>r.ok?r.json():null)
-      .then(d=>{
-        if(d&&d.is_published!==false){setHomePage(d);return;}
-        return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
-          const arr=Array.isArray(list)?list:(list?.results||[]);
-          const found=arr.find((p:any)=>p.section==='home'&&p.is_published!==false);
-          if(found)setHomePage(found);
-        });
-      })
-      .catch(()=>{});
-    fetch(`${API}/notices/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-      const arr=Array.isArray(d)?d:(d?.results||[]);
-      if(arr.length)setLiveNotices(arr);
-    }).catch(()=>{});
-    fetch(`${API}/departments/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
-      const arr=Array.isArray(d)?d:(d?.results||[]);
-      if(arr.length)setLiveDepts(arr);
-    }).catch(()=>{});
+    const loadHome=()=>{
+      const tenant=getActiveTenantSlug();
+      const headers={'X-Tenant-Slug':tenant};
+      fetch(`${API}/pages/home/`,{headers,cache:'no-store'})
+        .then(r=>r.ok?r.json():null)
+        .then(d=>{
+          if(d&&d.is_published!==false){setHomePage(d);return;}
+          return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
+            const arr=Array.isArray(list)?list:(list?.results||[]);
+            const found=arr.find((p:any)=>p.section==='home'&&p.is_published!==false);
+            if(found)setHomePage(found);
+          });
+        })
+        .catch(()=>{});
+      fetch(`${API}/notices/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+        const arr=Array.isArray(d)?d:(d?.results||[]);
+        if(arr.length)setLiveNotices(arr);
+      }).catch(()=>{});
+      fetch(`${API}/departments/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+        const arr=Array.isArray(d)?d:(d?.results||[]);
+        if(arr.length)setLiveDepts(arr);
+      }).catch(()=>{});
+    };
+    loadHome();
+    window.addEventListener('focus',loadHome);
+    return ()=>window.removeEventListener('focus',loadHome);
   },[]);
   const latest=liveNotices.slice(0,8);
   const designed=useMemo(()=>homePage?.content?parsePageContent(homePage.content):null,[homePage?.content]);
@@ -147,16 +153,29 @@ export function GenericPage(){
   const loc=useLocation(),params=useParams();
   const path=loc.pathname.split('/').filter(Boolean);
   const rawSlug=decodeURIComponent(path[path.length-1]||'overview');
-  const slug=(rawSlug==='overview'&&path[0]&&path[0]!=='about')?`${path[0]}-overview`:(['admission','examination'].includes(path[0])&&path.length===1)?`${path[0]}-overview`:rawSlug;
+  const slug=(rawSlug==='overview'&&path[0]&&path[0]!=='about')?`${path[0]}-overview`:(['administration','academics','admission','examination'].includes(path[0])&&path.length===1)?`${path[0]}-overview`:rawSlug;
   const [apiPage,setApiPage]=useState<{title:string;content:string;meta_description?:string}|null>(null);
   useEffect(()=>{
     setApiPage(null);
-    const tenantSlug=getActiveTenantSlug();
-    fetch(`${API}/pages/${encodeURIComponent(slug)}/`,{headers:{'X-Tenant-Slug':tenantSlug}})
-      .then(r=>r.ok?r.json():null)
-      .then(data=>{if(data&&data.title)setApiPage(data)})
-      .catch(()=>{});
-  },[slug]);
+    const loadPage=()=>{
+      const tenantSlug=getActiveTenantSlug();
+      const headers={'X-Tenant-Slug':tenantSlug};
+      fetch(`${API}/pages/${encodeURIComponent(slug)}/`,{headers,cache:'no-store'})
+        .then(r=>r.ok?r.json():null)
+        .then(data=>{
+          if(data&&data.title){setApiPage(data);return;}
+          return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
+            const arr=Array.isArray(list)?list:(list?.results||[]);
+            const match=arr.find((p:any)=>p.slug===slug||p.slug===rawSlug||((rawSlug==='overview'||path.length===1)&&p.section===path[0]&&p.show_in_dropdown===false)||((rawSlug==='overview'||path.length===1)&&p.section===path[0]));
+            if(match&&match.title)setApiPage(match);
+          });
+        })
+        .catch(()=>{});
+    };
+    loadPage();
+    window.addEventListener('focus',loadPage);
+    return ()=>window.removeEventListener('focus',loadPage);
+  },[slug,rawSlug,path[0],path.length]);
   const fallbackTitle=(slug==='overview'?path[0]||'About':slug).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const title=apiPage?.title||fallbackTitle;
   const designed=parsePageContent(apiPage?.content);
@@ -179,7 +198,7 @@ export function GenericPage(){
     if(blk.type==='text'){return <div className="vm-card" key={blk.id}><div className="vm-icon"><Eye/></div>{blk.title&&<h3>{blk.title}</h3>}<p>{blk.text}</p></div>;}
     if(blk.type==='cards'){return (blk.cards||[]).map((c,i)=>{const isMission=/mission/i.test(c.title||'');return <div className="vm-card" key={`${blk.id}-${i}`}><div className="vm-icon">{isMission?<Target/>:<Eye/>}</div>{c.title&&<h3>{c.title}</h3>}<p>{c.text}</p></div>;});}
     return null;
-  }):apiPage?.content?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${slug==='vision-mission'||path[0]==='administration'?' is-rdwu-grid':''}`}>{designed?designed.blocks.map(blk=>{
+  }):apiPage?.content?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${path[0]==='administration'||(apiPage as any)?.section==='administration'?' is-rdwu-grid':''}`}>{designed?designed.blocks.map(blk=>{
     if(blk.type==='hero')return <div className="designed-hero" key={blk.id} style={{backgroundImage:blk.image?`linear-gradient(90deg,rgba(15,28,50,.88) 0%,rgba(15,28,50,.55) 100%),url("${blk.image}")`:undefined}}><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{blk.buttonText&&<Link className="btn btn-gold" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>}</div>;
     if(blk.type==='heading')return <h2 key={blk.id}>{blk.title}</h2>;
     if(blk.type==='text')return <p key={blk.id}>{blk.text}</p>;
@@ -198,7 +217,23 @@ export function GenericPage(){
       </div>;
     }
     return null;
-  }):<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
+  }):(path[0]==='administration'||(apiPage as any)?.section==='administration')?<>
+    <div className="designed-hero"><h2>{title}</h2><p>{apiPage?.meta_description||'Guiding the college with vision, integrity and academic leadership.'}</p><Link className="btn" to="/contact">Contact the Administration <ArrowRight size={15}/></Link></div>
+    <blockquote className="designed-quote"><strong>Guided by integrity, committed to excellence.</strong><small>Our administrative commitment</small></blockquote>
+    <h2>About Administration</h2>
+    <p>{apiPage?.content||'The Administration oversees the academic, financial, and operational governance of the college, working with the Governing Body and statutory committees to ensure that teaching, research, and student welfare remain at the centre of every decision.'}</p>
+    <div className="designed-cards-wrap"><h3>Leadership &amp; Key Officers</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Chancellor</h4><p>Head of the institution. Presides over convocation and confers degrees and honours on behalf of the college.</p></div>
+      <div className="designed-card"><h4>Principal / Vice-Chancellor</h4><p>Chief academic and executive officer. Leads academic planning, quality assurance and institutional development.</p></div>
+      <div className="designed-card"><h4>Registrar</h4><p>Custodian of records and the seal. Oversees admissions records, statutory compliance and official correspondence.</p></div>
+      <div className="designed-card"><h4>Controller of Examinations</h4><p>Responsible for the conduct of examinations, evaluation, and the publication of results.</p></div>
+      <div className="designed-card"><h4>Finance Officer</h4><p>Manages the budget, accounts and audits, and advises the Governing Body on financial matters.</p></div>
+      <div className="designed-card"><h4>Dean of Student Welfare</h4><p>Supports students through counselling, scholarships, discipline and extracurricular life.</p></div>
+    </div></div>
+    <div className="designed-list"><h3>Statutory Bodies</h3><ul><li>Governing Body</li><li>Academic Council</li><li>Finance Committee</li><li>Planning and Evaluation Board</li><li>Internal Quality Assurance Cell (IQAC)</li><li>Grievance Redressal Cell</li><li>Internal Complaints Committee</li><li>Anti-Ragging Committee</li></ul></div>
+    <div className="designed-list"><h3>Key Offices</h3><ul><li>Office of the Registrar</li><li>Examination Section</li><li>Accounts Section</li><li>Admission Cell</li><li>Student Welfare Office</li><li>Central Library</li><li>Estate and Maintenance</li></ul></div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></div>
+  </>:<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
 }
 export function SearchPage(){const loc=useLocation();const q=new URLSearchParams(loc.search).get('q')||'';const results=[...navigationLinks(),...notices.map(n=>({label:n.title,href:`/notices/${n.id}`}))].filter(x=>x.label.toLowerCase().includes(q.toLowerCase()));return <div className="container inner-page"><div className="page-heading"><span>FIND INFORMATION</span><h1>Search results</h1><p>Results for “{q}”</p></div><div className="content-card search-results">{results.map(x=><Link to={x.href} key={x.href+x.label}>{x.label}<ArrowRight/></Link>)}{!results.length&&<p>No results found.</p>}</div></div>}
 function navigationLinks(){return [{label:'About Our College',href:'/about/overview'},{label:'Admissions',href:'/admission/ug'},{label:'Departments',href:'/academics/departments'},{label:'Library',href:'/library'},{label:'Contact Us',href:'/contact'}]}

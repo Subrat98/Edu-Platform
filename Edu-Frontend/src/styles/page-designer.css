@@ -104,3 +104,9 @@
 .edit-modal .img-preview-box{display:flex;flex-direction:column;gap:6px}
 .edit-modal .img-preview-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
 .edit-modal .img-clear-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border:1px solid #F3C6C3;border-radius:8px;background:#FDECEA;color:var(--danger);font-size:12px;font-weight:600;cursor:pointer}
+
+/* inline editing in live preview */
+.edit-modal .pv-edit-hint{padding:10px 14px;margin-bottom:14px;border-radius:10px;background:var(--tint);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.edit-modal .designer-preview-box [contenteditable="true"]{border-radius:6px;transition:outline .15s,background .15s;cursor:text}
+.edit-modal .designer-preview-box [contenteditable="true"]:hover{outline:1.5px dashed var(--gold)}
+.edit-modal .designer-preview-box [contenteditable="true"]:focus{outline:2px solid var(--gold);background:rgba(214,162,58,.08)}

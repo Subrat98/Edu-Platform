@@ -162,8 +162,8 @@ export function SiteHeader(){
         }
         const firstChildHref = children?.[0]?.children?.[0]?.href || (children?.[0]?.href && children[0].href !== '#' ? children[0].href : undefined);
         const defaultHref = directPage ? `/${sec.slug}/${directPage.slug}` : (firstChildHref || (sec.slug === 'home' ? '/' : `/${sec.slug}`));
-        const staleLinks = new Set(['/administration/overview', '/academics/overview', '/admission/ug', '/examination']);
-        const resolvedHref = (directPage && (!sec.link || staleLinks.has(sec.link))) ? `/${sec.slug}/${directPage.slug}` : (secSlugNorm === 'administration' && (!sec.link || sec.link === '/administration/overview') ? defaultHref : (sec.link || defaultHref));
+        const staleLinks = new Set(['/administration/overview', '/administration/chancellor', '/academics/overview', '/admission/ug', '/examination']);
+        const resolvedHref = (directPage && (!sec.link || staleLinks.has(sec.link))) ? `/${sec.slug}/${directPage.slug}` : (secSlugNorm === 'administration' && (!sec.link || sec.link === '/administration/overview' || sec.link === '/administration/chancellor') ? defaultHref : (sec.link || defaultHref));
         return {
           label: sec.title,
           slug: sec.slug,
