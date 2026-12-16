@@ -129,16 +129,12 @@ export function SiteHeader(){
         const directPage = matchingPages.find((p: any) => p.show_in_dropdown === false);
         let children: NavItem[] | undefined = undefined;
         if (secSlugNorm === 'administration') {
-          const adminStatic = staticNavigation.find(n => n.label === 'Administration')?.children || [];
           const groupMap: Record<string, string[]> = {
             Administrator: ['chancellor', 'vice-chancellor', 'chairperson-pg-council', 'registrar', 'deans', 'comptroller-of-finance', 'controller-of-examinations'],
             'Statutory Bodies': ['the-syndicate', 'academic-council', 'college-development-council'],
           };
-          const allowedDirect = new Set(['students-welfare', 'organogram']);
           const realPages = dropdownPages.filter((p: any) => p.slug !== 'administration-overview');
-          if (realPages.length === 0 && !directPage) {
-            children = adminStatic;
-          } else {
+          if (realPages.length > 0) {
             const grouped = new Map<string, NavItem[]>();
             const topLevel: NavItem[] = [];
             realPages.forEach((p: any) => {
