@@ -105,6 +105,8 @@ class Command(BaseCommand):
 
                 created_cnt = 0
                 updated_cnt = 0
+                deleted_cnt = 0
+                kept_pks = []
                 for record in items:
                     kwargs = {}
                     for k, v in record.items():
@@ -132,15 +134,20 @@ class Command(BaseCommand):
 
                     existing = matched_model.objects.using(alias).filter(**lookup).first() if lookup else None
                     if existing:
+                        kept_pks.append(existing.pk)
                         if overwrite:
                             for k, v in kwargs.items():
                                 setattr(existing, k, v)
                             existing.save(using=alias)
                             updated_cnt += 1
                     else:
-                        matched_model.objects.using(alias).create(**kwargs)
+                        created_obj = matched_model.objects.using(alias).create(**kwargs)
+                        kept_pks.append(created_obj.pk)
                         created_cnt += 1
 
+                if overwrite:
+                    deleted_cnt, _ = matched_model.objects.using(alias).exclude(pk__in=kept_pks).delete()
+
                 self.stdout.write(self.style.SUCCESS(
-                    f'Imported {matched_model._meta.verbose_name_plural.title()}: {created_cnt} created, {updated_cnt} updated in "{slug}".'
+                    f'Imported {matched_model._meta.verbose_name_plural.title()}: {created_cnt} created, {updated_cnt} updated, {deleted_cnt} deleted in "{slug}".'
                 ))

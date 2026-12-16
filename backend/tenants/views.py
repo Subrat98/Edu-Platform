@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 import psycopg
 from psycopg import sql
 from django.conf import settings
@@ -313,6 +314,23 @@ class PlatformTenantViewSet(viewsets.ModelViewSet):
         _clone_cms_data(master_alias, target_alias)
         _clone_hostel_data(master_alias, target_alias)
         return Response({'detail': f'Synced new items from {master.name} to {tenant.name}.'})
+
+    @action(detail=False, methods=['post'], url_path='export-backup')
+    def export_backup(self, request):
+        slug = str(request.data.get('slug', 'our-college')).strip().lower() or 'our-college'
+        out_path = Path(settings.BASE_DIR) / 'fixtures' / 'initial_college_data.json'
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        call_command('tenant_data_backup', 'export', slug=slug, resource='all', output=str(out_path))
+        return Response({'detail': f'Saved full backup for "{slug}" to fixtures/initial_college_data.json.'})
+
+    @action(detail=False, methods=['post'], url_path='import-backup')
+    def import_backup(self, request):
+        slug = str(request.data.get('slug', 'our-college')).strip().lower() or 'our-college'
+        in_path = Path(settings.BASE_DIR) / 'fixtures' / 'initial_college_data.json'
+        if not in_path.exists():
+            return Response({'detail': 'Backup file fixtures/initial_college_data.json not found.'}, status=status.HTTP_404_NOT_FOUND)
+        call_command('tenant_data_backup', 'import', slug=slug, file=str(in_path), overwrite=True)
+        return Response({'detail': f'Restored full backup into "{slug}" (with overwrite & cleanup).'})
 
     def destroy(self, request, *args, **kwargs):
         tenant = self.get_object()

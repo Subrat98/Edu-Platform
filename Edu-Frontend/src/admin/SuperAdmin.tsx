@@ -112,6 +112,36 @@ export default function SuperAdmin() {
     }
   }
 
+  async function exportBackup() {
+    setError(''); setNotice('');
+    try {
+      const r = await fetch(`${API}/platform/tenants/export-backup/`, {
+        method: 'POST', headers, body: JSON.stringify({ slug: masterSlug || 'our-college' }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Backup export failed');
+      setNotice(d.detail || 'Full backup saved to fixtures/initial_college_data.json');
+    } catch (e: any) {
+      setError(e.message || 'Backup export failed');
+    }
+  }
+
+  async function importBackup() {
+    if (!confirm(`Load full backup from fixtures/initial_college_data.json into "${masterSlug || 'our-college'}"? This will overwrite and remove items not in the backup.`)) return;
+    setError(''); setNotice('');
+    try {
+      const r = await fetch(`${API}/platform/tenants/import-backup/`, {
+        method: 'POST', headers, body: JSON.stringify({ slug: masterSlug || 'our-college' }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.detail || 'Backup restore failed');
+      setNotice(d.detail || 'Full backup restored successfully.');
+      await loadAll();
+    } catch (e: any) {
+      setError(e.message || 'Backup restore failed');
+    }
+  }
+
   function logout() {
     localStorage.removeItem('platform_super_token');
     setToken('');
@@ -534,6 +564,8 @@ export default function SuperAdmin() {
                 {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
               </button>
               <button className="admin-icon" onClick={loadAll} title="Refresh"><RefreshCw size={17} /></button>
+              <button type="button" className="admin-secondary" onClick={exportBackup} title="Save all master college data (Menu Bar, Content Pages, Notices, Departments, Hostels, etc.) to backend/fixtures/initial_college_data.json"><Save size={15} /> Save Backup</button>
+              <button type="button" className="admin-secondary" onClick={importBackup} title="Restore all master college data from backend/fixtures/initial_college_data.json"><RefreshCw size={15} /> Load Backup</button>
               <button className="admin-primary" onClick={openCreate}><Plus size={17} /> Create College</button>
             </div>
           </header>
