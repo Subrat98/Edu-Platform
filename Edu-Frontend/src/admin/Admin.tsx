@@ -288,6 +288,27 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
     ]
    });
   }
+  if (slug === 'examination' || slug === 'examination-overview') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'e1', type: 'hero', title: 'Examination at Our College', subtitle: 'Schedules, admit cards, internal assessment and results, all in one place.', image: '', buttonText: 'Student Login', link: '/examination/student-login' },
+     { id: 'e2', type: 'heading', title: 'Examination Overview' },
+     { id: 'e3', type: 'text', text: 'The Examination Section conducts examinations and evaluation in a fair, transparent and timely manner. Routines, circulars, forms and results are published through the college notice board and the examination portal, so students are encouraged to check both regularly.' },
+     { id: 'e4', type: 'cards', title: 'Examination Process', cards: [
+      { title: 'Check the schedule', text: 'Read the examination notice and routine for dates, papers and centres.' },
+      { title: 'Submit forms and download admit card', text: 'Complete the examination form and download your admit card from the portal.' },
+      { title: 'Appear for the examination', text: 'Carry your admit card and a valid ID, and follow the examination rules.' },
+      { title: 'View your results', text: 'Check internal assessment and semester results on the student portal once published.' }
+     ] },
+     { id: 'e5', type: 'quote', title: 'Fair, transparent and timely.', subtitle: 'Our examination commitment' },
+     { id: 'e6', type: 'list', title: 'Student Services', items: ['Download admit cards and examination forms', 'View internal assessment marks', 'View semester results', 'Access library and academic portal services', 'Read examination notifications'] },
+     { id: 'e7', type: 'list', title: 'Quick Links', items: ['Student Login', 'Online Exams and Results', 'Examination Rules', 'Examination Notifications', 'Download Forms'] },
+     { id: 'e8', type: 'button', buttonText: 'View exam notifications', link: '/examination/notifications' }
+    ]
+   });
+  }
   if (slug === 'overview') {
    return JSON.stringify({
     version: 1,
@@ -308,7 +329,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
    ]
   });
  }
- async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');if(!rawC){copy.content=defaultPageContentFor(s,String(copy.title||''))}else if(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview')){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
+ async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');if(!rawC){copy.content=defaultPageContentFor(s,String(copy.title||''))}else if(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||sec==='examination'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='examination'||s==='examination-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview')){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':sec==='examination'?'examination':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
  async function save(e:React.FormEvent){e.preventDefault();setBusy(true);try{const activeRes=editingResource||resource;const payload={...form};if(activeRes==='departments')payload.programmes=String(payload.programmes||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='hostels')payload.facilities=String(payload.facilities||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='menu-sections'){payload.sort_order=payload.sort_order!==undefined&&payload.sort_order!==''?Number(payload.sort_order):0;if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='pages'){if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='hostel-fees'&&(payload.room_type===''||payload.room_type===undefined))payload.room_type=null;if(activeRes==='hostel-notices'&&(payload.hostel===''||payload.hostel===undefined))payload.hostel=null;const slugLookupResources=new Set<Resource>(['pages','menu-sections','departments','hostels','hostel-room-types','hostel-fee-heads']);
 const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.has(activeRes)?(editing?.slug??editing?.id):(editing?.id??editing?.slug);const url=isEdit?`${API}/${activeRes}/${key}/`:`${API}/${activeRes}/`;const hasFile=configs[activeRes].fields.some(f=>f.type==='file');let body:BodyInit;let reqHeaders:Record<string,string>;if(hasFile){const fd=new FormData();Object.entries(payload).forEach(([k,v])=>{const fieldCfg=configs[activeRes].fields.find(f=>f.name===k);if(fieldCfg?.type==='file'){if(v instanceof File)fd.append(k,v)}else if(v!==null&&v!==undefined){fd.append(k,String(v))}});body=fd;reqHeaders={Authorization:headers.Authorization,'X-Tenant-Slug':headers['X-Tenant-Slug']}}else{body=JSON.stringify(payload);reqHeaders=headers}const r=await fetch(url,{method:isEdit?'PATCH':'POST',headers:reqHeaders,body});if(!r.ok){const d=await r.json();throw new Error(typeof d==='object'?JSON.stringify(d):String(d))}setEditing(null);setEditingResource(null);await load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}
  async function syncContentPages(){
@@ -345,7 +366,7 @@ const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.h
     }
     const rawC = String(p.content || '').trim();
     if(!rawC || !rawC.startsWith('{')){
-     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : s, String(p.title || s));
+     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : sec === 'examination' ? 'examination' : s, String(p.title || s));
      const r = await fetch(`${API}/pages/${encodeURIComponent(s)}/`, {
       method:'PATCH', headers, body: JSON.stringify({ content: nextContent })
      });
