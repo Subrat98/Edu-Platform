@@ -245,6 +245,49 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
     ]
    });
   }
+  if (slug === 'academics' || slug === 'academics-overview') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'a1', type: 'hero', title: 'Academics at Our College', subtitle: 'Programmes, departments and learning support designed to help every student succeed.', image: '', buttonText: 'Explore Departments', link: '/academics/departments' },
+     { id: 'a3', type: 'stats', stats: [{ value: '5,000+', label: 'Students' }, { value: '120+', label: 'Faculty' }, { value: '18', label: 'Departments' }, { value: '50 Years', label: 'of Excellence' }] },
+     { id: 'a4', type: 'heading', title: 'Academic Overview' },
+     { id: 'a5', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. Our departments offer a supportive environment with a strong focus on teaching, learning and research, backed by a central library, an examination portal and dedicated student support.' },
+     { id: 'a6', type: 'cards', title: 'Programmes & Levels', cards: [
+      { title: 'Undergraduate (UG)', text: 'Foundation programmes that build subject knowledge, critical thinking and practical skills across the faculties.' },
+      { title: 'Postgraduate (PG)', text: 'Advanced study with deeper specialisation, seminars and project work in your chosen discipline.' },
+      { title: 'Doctoral (PhD)', text: 'Supervised research programmes for scholars who want to contribute original work to their field.' },
+      { title: 'Research & Innovation', text: 'Departments and faculty encourage inquiry, publications and collaboration beyond the classroom.' }
+     ] },
+     { id: 'a2', type: 'quote', title: 'Knowledge, character and curiosity.', subtitle: 'Our academic approach' },
+     { id: 'a7', type: 'list', title: 'Academic Highlights', items: ['Semester-based curriculum with internal assessment', 'Experienced faculty across 18 departments', 'Central library with books, journals and N-LIST e-resources', 'Online examination portal for admit cards and results', 'Academic calendar published every session'] },
+     { id: 'a8', type: 'list', title: 'Quick Links', items: ['Academic Calendar', 'Faculties and Departments', 'Examination and Results', 'Central Library', 'Latest Notices'] },
+     { id: 'a9', type: 'button', buttonText: 'Browse latest notices', link: '/notices' }
+    ]
+   });
+  }
+  if (slug === 'admission' || slug === 'admission-overview') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'd1', type: 'hero', title: 'Admissions at Our College', subtitle: 'Begin your journey with us. Find out how to apply, what you need, and where to get help.', image: '', buttonText: 'Apply for UG Admission', link: '/admission/ug' },
+     { id: 'd2', type: 'heading', title: 'Admission Overview' },
+     { id: 'd3', type: 'text', text: 'Our College welcomes students from every background who are ready to learn, grow and contribute. Admission notices, eligibility details, important dates and downloadable forms are published through the college notice board, so please check it regularly during the admission period.' },
+     { id: 'd4', type: 'cards', title: 'How to Apply', cards: [
+      { title: 'Check the notice', text: 'Read the latest admission notice for eligibility, programmes, seats and important dates.' },
+      { title: 'Fill in the application', text: 'Complete the application form with accurate personal and academic details.' },
+      { title: 'Submit your documents', text: 'Upload or submit the required documents and verify them against the checklist.' },
+      { title: 'Confirm your admission', text: 'Complete the fee payment and verification steps to confirm your seat.' }
+     ] },
+     { id: 'd5', type: 'quote', title: 'Your journey begins here.', subtitle: 'Admissions open to all eligible candidates' },
+     { id: 'd6', type: 'list', title: 'Documents Checklist', items: ['Previous qualification mark sheet and certificate', 'Proof of identity', 'Recent passport-size photographs', 'Transfer or migration certificate, if applicable', 'Any other document mentioned in the admission notice'] },
+     { id: 'd7', type: 'list', title: 'Quick Links', items: ['UG Admission', 'PG Admission', 'PhD Admission', 'Admission Notices', 'Contact Admission Cell'] },
+     { id: 'd8', type: 'button', buttonText: 'View admission notices', link: '/notices' }
+    ]
+   });
+  }
   if (slug === 'overview') {
    return JSON.stringify({
     version: 1,
@@ -265,7 +308,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
    ]
   });
  }
- async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');if(!rawC){copy.content=defaultPageContentFor(s,String(copy.title||''))}else if(!rawC.startsWith('{')&&(sec==='administration'||s==='administration'||s==='administration-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview')){copy.content=defaultPageContentFor(sec==='administration'?'administration':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
+ async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');if(!rawC){copy.content=defaultPageContentFor(s,String(copy.title||''))}else if(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview')){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
  async function save(e:React.FormEvent){e.preventDefault();setBusy(true);try{const activeRes=editingResource||resource;const payload={...form};if(activeRes==='departments')payload.programmes=String(payload.programmes||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='hostels')payload.facilities=String(payload.facilities||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='menu-sections'){payload.sort_order=payload.sort_order!==undefined&&payload.sort_order!==''?Number(payload.sort_order):0;if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='pages'){if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='hostel-fees'&&(payload.room_type===''||payload.room_type===undefined))payload.room_type=null;if(activeRes==='hostel-notices'&&(payload.hostel===''||payload.hostel===undefined))payload.hostel=null;const slugLookupResources=new Set<Resource>(['pages','menu-sections','departments','hostels','hostel-room-types','hostel-fee-heads']);
 const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.has(activeRes)?(editing?.slug??editing?.id):(editing?.id??editing?.slug);const url=isEdit?`${API}/${activeRes}/${key}/`:`${API}/${activeRes}/`;const hasFile=configs[activeRes].fields.some(f=>f.type==='file');let body:BodyInit;let reqHeaders:Record<string,string>;if(hasFile){const fd=new FormData();Object.entries(payload).forEach(([k,v])=>{const fieldCfg=configs[activeRes].fields.find(f=>f.name===k);if(fieldCfg?.type==='file'){if(v instanceof File)fd.append(k,v)}else if(v!==null&&v!==undefined){fd.append(k,String(v))}});body=fd;reqHeaders={Authorization:headers.Authorization,'X-Tenant-Slug':headers['X-Tenant-Slug']}}else{body=JSON.stringify(payload);reqHeaders=headers}const r=await fetch(url,{method:isEdit?'PATCH':'POST',headers:reqHeaders,body});if(!r.ok){const d=await r.json();throw new Error(typeof d==='object'?JSON.stringify(d):String(d))}setEditing(null);setEditingResource(null);await load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}
  async function syncContentPages(){
@@ -302,7 +345,7 @@ const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.h
     }
     const rawC = String(p.content || '').trim();
     if(!rawC || !rawC.startsWith('{')){
-     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : s, String(p.title || s));
+     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : s, String(p.title || s));
      const r = await fetch(`${API}/pages/${encodeURIComponent(s)}/`, {
       method:'PATCH', headers, body: JSON.stringify({ content: nextContent })
      });

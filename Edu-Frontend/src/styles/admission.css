@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
+/* Admission Overview, design D: bento tiles. Maroon #6F0D11 + white.
+   Scoped to .is-adm-d (add this class in GenericPage for admission pages). */
+.full-bleed-page:has(.is-adm-d){font-family:'Inter',system-ui,sans-serif;color:#3F2C2D;background:#fff}
+.full-bleed-page:has(.is-adm-d) .breadcrumb{display:flex;gap:8px;font-size:14px;color:#6B5557;margin-bottom:24px}
+.full-bleed-page:has(.is-adm-d) .page-heading{display:none}
+.content-card.designed-article.is-adm-d{--m:#6F0D11;--m-soft:#F2C9CB;--line:#E9D3D4;--tint:#FBF3F3;--body:#4A3A3B;--muted:#6B5557;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto 1fr;gap:16px;background:transparent;border:0;box-shadow:none;padding:0;color:var(--body)}
+.is-adm-d>*{margin:0;grid-column:1/-1}
+.is-adm-d .designed-cards-wrap,.is-adm-d .designed-cards-grid{display:contents}
+.is-adm-d{counter-reset:step}
+
+/* row 1: hero (4 cols, 2 rows) + intro tile (2 cols) */
+.is-adm-d .designed-hero{grid-column:span 4;grid-row:span 2;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:320px;padding:48px 44px 96px;border-radius:28px;background-color:var(--m);background-size:cover;background-position:center;color:#fff}
+.is-adm-d .designed-hero::after{content:"ADMISSIONS";position:absolute;left:28px;bottom:-26px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(40px,7.4vw,92px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);white-space:nowrap;pointer-events:none}
+.is-adm-d .designed-hero>*{position:relative;z-index:1}
+.is-adm-d .designed-hero h2{margin:0;max-width:560px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(32px,4.4vw,52px);line-height:1.08;color:#fff}
+.is-adm-d .designed-hero p{margin:0;max-width:460px;font-size:17px;line-height:1.65;color:var(--m-soft)}
+.is-adm-d .designed-hero .btn,.is-adm-d .designed-hero .btn-gold{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;background:#fff;border:0;color:var(--m);font-weight:600;font-size:15px;text-decoration:none}
+.is-adm-d>h2{grid-column:span 2;align-self:stretch;padding:32px 30px 4px;background:var(--tint);border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;line-height:1.15;color:var(--m)}
+.is-adm-d>p{grid-column:span 2;padding:0 30px 32px;background:var(--tint);border:1px solid var(--line);border-top:0;border-radius:0 0 28px 28px;font-size:16px;line-height:1.75;color:var(--body);margin-top:-16px}
+
+/* steps: 2x2 tiles with watermark numerals */
+.is-adm-d .designed-cards-wrap>h3{grid-column:1/-1;margin:24px 0 0;display:flex;align-items:center;gap:14px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;color:var(--m)}
+.is-adm-d .designed-cards-wrap>h3::after{content:"";flex:1;height:2px;background:var(--m)}
+.is-adm-d .designed-card{grid-column:span 3;counter-increment:step;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:210px;padding:32px 32px 28px;box-sizing:border-box;border-radius:24px;background:var(--tint);border:1px solid var(--line)}
+.is-adm-d .designed-card::before{content:"STEP " counter(step,decimal-leading-zero);font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--m)}
+.is-adm-d .designed-card::after{content:counter(step,decimal-leading-zero);position:absolute;right:16px;bottom:-22px;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:130px;line-height:1;color:rgba(111,13,17,.09);pointer-events:none}
+.is-adm-d .designed-card:first-of-type{background:var(--m);border-color:var(--m);color:#fff}
+.is-adm-d .designed-card:first-of-type::before{color:var(--m-soft)}
+.is-adm-d .designed-card:first-of-type::after{color:rgba(255,255,255,.12)}
+.is-adm-d .designed-card img{display:none}
+.is-adm-d .designed-card h4{margin:0;max-width:80%;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;line-height:1.2;color:var(--m)}
+.is-adm-d .designed-card p{margin:0;max-width:78%;font-size:16px;line-height:1.65;color:var(--body);position:relative;z-index:1}
+.is-adm-d .designed-card:first-of-type h4,.is-adm-d .designed-card:first-of-type p{color:#fff}
+
+/* quote: soft rose tile */
+.is-adm-d .designed-quote{display:flex;flex-direction:column;gap:10px;padding:56px clamp(28px,6vw,72px);border-radius:28px;background:var(--m-soft);color:var(--m);margin-top:8px}
+.is-adm-d .designed-quote strong{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,58px);line-height:1.1;color:var(--m)}
+.is-adm-d .designed-quote small{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5A0A0E}
+
+/* lists: numbered tiles */
+.is-adm-d>.designed-list{grid-column:span 3;counter-reset:li;padding:32px;border-radius:24px;background:#fff;border:2px solid var(--m)}
+.is-adm-d .designed-list h3{margin:0 0 14px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;color:var(--m)}
+.is-adm-d .designed-list ul{list-style:none;margin:0;padding:0}
+.is-adm-d .designed-list li{counter-increment:li;display:flex;gap:16px;align-items:baseline;padding:13px 0;border-top:1px dashed #D9B8BA;font-size:16px;line-height:1.5}
+.is-adm-d .designed-list li::before{content:counter(li,decimal-leading-zero);flex:none;font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:15px;color:var(--m)}
+.is-adm-d .designed-list li:first-child{border-top:0}
+
+.is-adm-d .designed-btn-row{display:flex;justify-content:center;margin-top:8px}
+.is-adm-d .btn-primary{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 12px 0 32px;border-radius:999px;background:var(--m);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.is-adm-d .btn-primary svg{box-sizing:content-box;padding:10px;border-radius:50%;background:#fff;color:var(--m)}
+.is-adm-d .btn-primary:hover{background:#560A0D}
+
+@media (max-width:900px){
+  .is-adm-d .designed-hero{grid-column:1/-1;grid-row:auto;padding-bottom:110px}
+  .is-adm-d>h2{grid-column:1/-1}.is-adm-d>p{grid-column:1/-1}
+  .is-adm-d .designed-card,.is-adm-d>.designed-list{grid-column:1/-1}
+}
