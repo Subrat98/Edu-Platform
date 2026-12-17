@@ -1,5 +1,5 @@
 import {Suspense,lazy} from 'react';import {BrowserRouter,Routes,Route,Link,useLocation} from 'react-router-dom';import {Helmet,HelmetProvider} from 'react-helmet-async';import {useRegisterSW} from 'virtual:pwa-register/react';import {SiteHeader,SiteFooter} from './components/Layout';import {UpdatePrompt} from './components/UpdatePrompt';import {InstallPrompt} from './components/InstallPrompt';import {getPathTenantSlug} from './utils/tenant';
-const Home=lazy(()=>import('./pages/Pages').then(m=>({default:m.Home})));const Notices=lazy(()=>import('./pages/Pages').then(m=>({default:m.Notices})));const GenericPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.GenericPage})));const SearchPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.SearchPage})));const Gallery=lazy(()=>import('./pages/Pages').then(m=>({default:m.Gallery})));const Contact=lazy(()=>import('./pages/Pages').then(m=>({default:m.Contact})));const PortalLoginPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.PortalLoginPage})));
+const Home=lazy(()=>import('./pages/Pages').then(m=>({default:m.Home})));const AboutPage=lazy(()=>import('./pages/About').then(m=>({default:m.AboutPage})));const Notices=lazy(()=>import('./pages/Pages').then(m=>({default:m.Notices})));const GenericPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.GenericPage})));const SearchPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.SearchPage})));const Gallery=lazy(()=>import('./pages/Pages').then(m=>({default:m.Gallery})));const Contact=lazy(()=>import('./pages/Pages').then(m=>({default:m.Contact})));const PortalLoginPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.PortalLoginPage})));
 const LibraryPortalPage=lazy(()=>import('./pages/Pages').then(m=>({default:m.LibraryPortalPage})));const Admin=lazy(()=>import('./admin/Admin'));const SuperAdmin=lazy(()=>import('./admin/SuperAdmin'));
 const HostelOverview=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelOverview})));const HostelDetail=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelDetail})));const HostelFees=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelFees})));const HostelNotices=lazy(()=>import('./pages/Hostel').then(m=>({default:m.HostelNotices})));
 const LmsApp=lazy(()=>import('./lms/App'));
@@ -44,6 +44,9 @@ function AppShell(){
           <Route path="/hostel/fees" element={<HostelFees/>}/>
           <Route path="/hostel/notices" element={<HostelNotices/>}/>
           <Route path="/hostel/:slug" element={<HostelDetail/>}/>
+          <Route path="/about" element={<AboutPage/>}/>
+          <Route path="/about/overview" element={<AboutPage/>}/>
+          <Route path="/about/about" element={<AboutPage/>}/>
           <Route path="/about/*" element={<GenericPage/>}/>
           <Route path="/administration/*" element={<GenericPage/>}/>
           <Route path="/academics/*" element={<GenericPage/>}/>
