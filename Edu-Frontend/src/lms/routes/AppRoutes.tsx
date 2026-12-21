@@ -10,7 +10,6 @@ import { AuthLayout } from '@/components/layout/AuthLayout';
 import { AdminLibrarianLayout } from '@/components/layout/AdminLibrarianLayout';
 import { StudentLayout } from '@/components/layout/StudentLayout';
 
-import { LandingPage } from '@/pages/public/LandingPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { DashboardPage } from '@/pages/dashboard/DashboardPage';
 import { BooksCataloguePage } from '@/pages/books/BooksCataloguePage';
@@ -54,7 +53,7 @@ function guard(module: Module, action: Action, element: ReactElement) {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route index element={<LandingPage />} />
+      <Route index element={<Navigate to={ROUTES.login} replace />} />
 
       <Route element={<AuthLayout />}>
         <Route path={lmsRelative(ROUTES.login)} element={<LoginPage />} />

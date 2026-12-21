@@ -309,6 +309,99 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
     ]
    });
   }
+  if (slug === 'naac') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'n1', type: 'hero', title: 'NAAC Accreditation', subtitle: 'Our commitment to quality, accountability and continuous improvement in higher education.', image: '', buttonText: 'Visit IQAC', link: '/iqac' },
+     { id: 'n2', type: 'heading', title: 'About NAAC' },
+     { id: 'n3', type: 'text', text: 'The National Assessment and Accreditation Council (NAAC) assesses and accredits higher education institutions in India. Our College takes part in this process to review its strengths, identify areas for growth and keep improving the learning experience for every student. Reports, certificates and data related to accreditation are published on this page.' },
+     { id: 'n4', type: 'cards', title: 'The Seven NAAC Criteria', cards: [
+      { title: 'Curricular Aspects', text: 'Curriculum design, development and enrichment, with feedback from stakeholders.' },
+      { title: 'Teaching-Learning and Evaluation', text: 'Student enrolment, teaching methods, faculty quality and evaluation processes.' },
+      { title: 'Research, Innovations and Extension', text: 'Research promotion, publications, consultancy and community outreach.' },
+      { title: 'Infrastructure and Learning Resources', text: 'Physical facilities, library, IT infrastructure and their upkeep.' },
+      { title: 'Student Support and Progression', text: 'Scholarships, mentoring, placement support and student progression.' },
+      { title: 'Governance, Leadership and Management', text: 'Vision, strategic planning, institutional leadership and financial management.' },
+      { title: 'Institutional Values and Best Practices', text: 'Inclusivity, environmental awareness, ethics and distinctive practices.' }
+     ] },
+     { id: 'n5', type: 'quote', title: 'Quality is a continuous journey.', subtitle: 'Our approach to accreditation' },
+     { id: 'n6', type: 'list', title: 'Why Accreditation Matters', items: ['Benchmarks the quality of teaching and learning', 'Encourages regular self-review and improvement', 'Builds trust with students, parents and employers', 'Supports institutional recognition and development'] },
+     { id: 'n7', type: 'list', title: 'Quick Links', items: ['IQAC', 'Annual Quality Assurance Report (AQAR)', 'Self Study Report (SSR)', 'Latest Notices', 'Contact IQAC'] },
+     { id: 'n8', type: 'documents', title: 'NAAC Documents', documentsCategory: 'naac' },
+     { id: 'n9', type: 'button', buttonText: 'Browse latest notices', link: '/notices' }
+    ]
+   });
+  }
+  if (slug === 'iqac') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'q1', type: 'hero', title: 'Internal Quality Assurance Cell', subtitle: 'Building a culture of quality, accountability and continuous improvement across the college.', image: '', buttonText: 'About NAAC', link: '/naac' },
+     { id: 'q2', type: 'heading', title: 'About IQAC' },
+     { id: 'q3', type: 'text', text: "The Internal Quality Assurance Cell (IQAC) is the college's body for planning, monitoring and improving the quality of academic and administrative work. It works with faculty, staff, students and management to set quality benchmarks, review progress and prepare the reports required for accreditation." },
+     { id: 'q4', type: 'cards', title: 'Core Functions', cards: [
+      { title: 'Quality Benchmarks', text: 'Develops and applies benchmarks for academic and administrative performance.' },
+      { title: 'Monitoring and Review', text: 'Reviews teaching, learning and evaluation processes and recommends improvements.' },
+      { title: 'Learning Resources', text: 'Promotes the best use of facilities, technology and learning resources for students.' },
+      { title: 'Reporting and Documentation', text: 'Prepares the Annual Quality Assurance Report (AQAR) and maintains quality records.' }
+     ] },
+     { id: 'q5', type: 'quote', title: 'Improving quality, every year.', subtitle: 'The IQAC commitment' },
+     { id: 'q6', type: 'list', title: 'IQAC Composition', items: ['Chairperson: the head of the institution', 'Senior teachers and faculty representatives', 'Representative of the management', 'Administrative officers', 'Representatives of students, alumni and employers', 'IQAC Coordinator'] },
+     { id: 'q7', type: 'list', title: 'Quick Links', items: ['NAAC Accreditation', 'Annual Quality Assurance Report (AQAR)', 'Minutes of IQAC Meetings', 'Best Practices', 'Latest Notices'] },
+     { id: 'q8', type: 'documents', title: 'IQAC Documents', documentsCategory: 'iqac' },
+     { id: 'q9', type: 'button', buttonText: 'Browse latest notices', link: '/notices' }
+    ]
+   });
+  }
+  if (slug === 'research') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'r1', type: 'hero', title: 'Research & Development', subtitle: 'Encouraging curiosity, innovation and original work among our faculty and students.', image: '', buttonText: 'Explore Departments', link: '/academics/departments' },
+     { id: 'r2', type: 'heading', title: 'About R&D' },
+     { id: 'r3', type: 'text', text: 'Research and development is a core part of academic life at Our College. Faculty members and students are encouraged to ask questions, test ideas and share their findings through projects, publications and collaboration. This section brings together our research policies, publications and support services.' },
+     { id: 'r4', type: 'cards', title: 'Focus Areas', cards: [
+      { title: 'Faculty Research', text: 'Ongoing research by faculty across departments, supported by guidance and academic resources.' },
+      { title: 'Student Projects', text: 'Project work, dissertations and innovation activities that build research skills early.' },
+      { title: 'Publications and Patents', text: 'Papers, books, conference presentations and intellectual property from our community.' },
+      { title: 'Collaboration and Funding', text: 'Partnerships with institutions and agencies, and support for research grants.' }
+     ] },
+     { id: 'r5', type: 'quote', title: 'Curiosity drives discovery.', subtitle: 'Our research spirit' },
+     { id: 'r6', type: 'list', title: 'Research Support', items: ['Central library with journals and N-LIST e-resources', 'Laboratories and departmental facilities', 'Guidance from faculty supervisors', 'Research ethics and academic integrity guidelines'] },
+     { id: 'r7', type: 'list', title: 'Quick Links', items: ['Research Publications', 'PhD Admission', 'Central Library', 'Faculties and Departments', 'Latest Notices'] },
+     { id: 'r8', type: 'documents', title: 'Research Documents', documentsCategory: 'research' },
+     { id: 'r9', type: 'button', buttonText: 'Browse latest notices', link: '/notices' }
+    ]
+   });
+  }
+  if (slug === 'alumni' || slug === 'alumni-cell') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'al1', type: 'hero', title: 'Alumni Cell', subtitle: 'Keeping our graduates connected to the college and to each other.', image: '', buttonText: 'Get in touch', link: '/contact' },
+     { id: 'al2', type: 'heading', title: 'About the Alumni Cell' },
+     { id: 'al3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Alumni Cell keeps former students in touch with the college and with one another, and gives current students a way to learn from those who came before them.' },
+     { id: 'al4', type: 'cards', title: 'What We Do', cards: [
+      { title: 'Stay Connected', text: 'A single place for alumni to update their details and hear from the college.' },
+      { title: 'Mentoring', text: 'Alumni guiding current students on studies, careers and further education.' },
+      { title: 'Events and Meets', text: 'Reunions, talks and interaction sessions announced through the notice board.' },
+      { title: 'Giving Back', text: 'Ways for alumni to support the college and its students.' }
+     ] },
+     { id: 'al5', type: 'timeline', title: 'How to Get Involved', timeline: [
+      { year: '01', title: 'Register', text: 'Share your details with the Alumni Cell.' },
+      { year: '02', title: 'Connect', text: 'Receive updates and invitations to events.' },
+      { year: '03', title: 'Contribute', text: 'Mentor, speak or support in a way that suits you.' }
+     ] },
+     { id: 'al6', type: 'list', title: 'Alumni Services', items: ['Alumni registration and records', 'Certificates and document requests through the college office', 'Invitations to college events', 'Access to the Central Library as permitted'] },
+     { id: 'al7', type: 'button', buttonText: 'Contact the Alumni Cell', link: '/contact' }
+    ]
+   });
+  }
   if (slug === 'overview') {
    return JSON.stringify({
     version: 1,
@@ -329,7 +422,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
    ]
   });
  }
- async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');if(!rawC){copy.content=defaultPageContentFor(s,String(copy.title||''))}else if(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||sec==='examination'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='examination'||s==='examination-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview')){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':sec==='examination'?'examination':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
+ async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');const isGenericPlaceholder=rawC.includes('"id":"sec-head"')&&rawC.includes('"id":"sec-text"')&&!rawC.includes('"type":"hero"');if(!rawC||isGenericPlaceholder||(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||sec==='examination'||sec==='naac'||sec==='iqac'||sec==='research'||sec==='alumni'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='examination'||s==='examination-overview'||s==='naac'||s==='iqac'||s==='research'||s==='alumni'||s==='alumni-cell'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview'))){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':sec==='examination'?'examination':sec==='naac'?'naac':sec==='iqac'?'iqac':sec==='research'?'research':sec==='alumni'?'alumni':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
  async function save(e:React.FormEvent){e.preventDefault();setBusy(true);try{const activeRes=editingResource||resource;const payload={...form};if(activeRes==='departments')payload.programmes=String(payload.programmes||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='hostels')payload.facilities=String(payload.facilities||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='menu-sections'){payload.sort_order=payload.sort_order!==undefined&&payload.sort_order!==''?Number(payload.sort_order):0;if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='pages'){if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='hostel-fees'&&(payload.room_type===''||payload.room_type===undefined))payload.room_type=null;if(activeRes==='hostel-notices'&&(payload.hostel===''||payload.hostel===undefined))payload.hostel=null;const slugLookupResources=new Set<Resource>(['pages','menu-sections','departments','hostels','hostel-room-types','hostel-fee-heads']);
 const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.has(activeRes)?(editing?.slug??editing?.id):(editing?.id??editing?.slug);const url=isEdit?`${API}/${activeRes}/${key}/`:`${API}/${activeRes}/`;const hasFile=configs[activeRes].fields.some(f=>f.type==='file');let body:BodyInit;let reqHeaders:Record<string,string>;if(hasFile){const fd=new FormData();Object.entries(payload).forEach(([k,v])=>{const fieldCfg=configs[activeRes].fields.find(f=>f.name===k);if(fieldCfg?.type==='file'){if(v instanceof File)fd.append(k,v)}else if(v!==null&&v!==undefined){fd.append(k,String(v))}});body=fd;reqHeaders={Authorization:headers.Authorization,'X-Tenant-Slug':headers['X-Tenant-Slug']}}else{body=JSON.stringify(payload);reqHeaders=headers}const r=await fetch(url,{method:isEdit?'PATCH':'POST',headers:reqHeaders,body});if(!r.ok){const d=await r.json();throw new Error(typeof d==='object'?JSON.stringify(d):String(d))}setEditing(null);setEditingResource(null);await load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}
  async function syncContentPages(){
@@ -365,8 +458,9 @@ const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.h
      continue;
     }
     const rawC = String(p.content || '').trim();
-    if(!rawC || !rawC.startsWith('{')){
-     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : sec === 'examination' ? 'examination' : s, String(p.title || s));
+    const isGenericPlaceholder = rawC.includes('"id":"sec-head"') && rawC.includes('"id":"sec-text"') && !rawC.includes('"type":"hero"');
+    if(!rawC || !rawC.startsWith('{') || isGenericPlaceholder){
+     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : sec === 'examination' ? 'examination' : sec === 'naac' ? 'naac' : sec === 'iqac' ? 'iqac' : sec === 'research' ? 'research' : sec === 'alumni' ? 'alumni' : s, String(p.title || s));
      const r = await fetch(`${API}/pages/${encodeURIComponent(s)}/`, {
       method:'PATCH', headers, body: JSON.stringify({ content: nextContent })
      });

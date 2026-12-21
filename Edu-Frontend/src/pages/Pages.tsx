@@ -3,6 +3,10 @@ import '../styles/administration.css';
 import '../styles/academics.css';
 import '../styles/admission.css';
 import '../styles/examination.css';
+import '../styles/naac.css';
+import '../styles/research.css';
+import '../styles/library.css';
+import '../styles/alumni.css';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
@@ -181,10 +185,18 @@ export function GenericPage(){
   },[slug,rawSlug,path[0],path.length]);
   const fallbackTitle=(slug==='overview'?path[0]||'About':slug).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
   const title=apiPage?.title||fallbackTitle;
-  const designed=parsePageContent(apiPage?.content);
+  const rawDesigned=parsePageContent(apiPage?.content);
+  const isGenericPlaceholder=Boolean(rawDesigned&&rawDesigned.blocks.length>0&&rawDesigned.blocks.every(b=>b.id==='sec-head'||b.id==='sec-text'));
+  const isResearch=path[0]==='research'||(apiPage as any)?.section==='research'||slug==='research';
+  const isAlumni=path[0]==='alumni'||(apiPage as any)?.section==='alumni'||slug==='alumni'||slug==='alumni-cell';
+  const designed=isGenericPlaceholder&&(path[0]==='academics'||path[0]==='admission'||path[0]==='examination'||path[0]==='naac'||path[0]==='iqac'||isResearch||isAlumni||path[0]==='administration'||slug==='naac'||slug==='iqac'||(apiPage as any)?.section==='academics'||(apiPage as any)?.section==='admission'||(apiPage as any)?.section==='examination'||(apiPage as any)?.section==='naac'||(apiPage as any)?.section==='iqac'||(apiPage as any)?.section==='administration')?null:rawDesigned;
+  const plainApiContent=apiPage?.content&&!String(apiPage.content).trim().startsWith('{')?apiPage.content:null;
   const [docsByCategory,setDocsByCategory]=useState<Record<string,CmsDocument[]>>({});
   useEffect(()=>{
     const cats=Array.from(new Set((designed?.blocks||[]).filter(b=>b.type==='documents'&&b.documentsCategory).map(b=>b.documentsCategory as string)));
+    if(!cats.length&&(path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac')) cats.push('naac');
+    if(!cats.length&&(path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')) cats.push('iqac');
+    if(!cats.length&&isResearch) cats.push('research');
     if(!cats.length) return;
     const tenantSlug=getActiveTenantSlug();
     Promise.all(cats.map(cat=>fetch(`${API}/documents/?category=${encodeURIComponent(cat)}`,{headers:{'X-Tenant-Slug':tenantSlug}})
@@ -192,17 +204,17 @@ export function GenericPage(){
       .then(data=>{const raw=data?(Array.isArray(data)?data:(data.results||[])):[];return [cat,raw] as [string,CmsDocument[]]})
       .catch(()=>[cat,[]] as [string,CmsDocument[]])
     )).then(pairs=>setDocsByCategory(Object.fromEntries(pairs)));
-  },[apiPage?.content]);
+  },[apiPage?.content,slug,path[0]]);
   const isDept=loc.pathname.includes('/departments');
   const isVisionMission=slug==='vision-mission'||slug==='vision';
   const dept=departments.find(d=>d.id===params.id||d.id===slug);
-  return <div className="container inner-page full-bleed-page"><Breadcrumb/><div className="page-heading"><span>OUR COLLEGE</span><h1>{dept?.name||title}</h1><p>{apiPage?.meta_description||'Explore information, resources and opportunities at Our College.'}</p></div>{isDept?<div className="content-card"><h2>{dept?.name||'Faculties and Departments'}</h2><p>{dept?`${dept.name} is part of ${dept.faculty}. The department offers a supportive academic environment with a focus on teaching, learning and research.`:'Explore our academic departments and discover programmes across the faculties.'}</p>{dept?<><h3>Programmes offered</h3><ul>{dept.programmes.map(p=><li key={p}>{p}</li>)}</ul></>:<div className="department-grid">{departments.map(d=><Link className="department-card" to={`/academics/departments/${d.id}`} key={d.id}><small>{d.faculty}</small><h3>{d.name}</h3><span>View details <ArrowRight size={15}/></span></Link>)}</div>}</div>:isVisionMission?<section className="vm"><div className="vm-head"><h2>{title}</h2><p>{apiPage?.meta_description||'Our guiding principles, purpose, and commitment to academic excellence.'}</p></div><div className="vm-grid">{designed?designed.blocks.map(blk=>{
+  return <div className="container inner-page full-bleed-page"><Breadcrumb/><div className="page-heading"><span>OUR COLLEGE</span><h1>{dept?.name||title}</h1><p>{apiPage?.meta_description||'Explore information, resources and opportunities at Our College.'}</p></div>{isDept?<div className="content-card"><h2>{dept?.name||'Faculties and Departments'}</h2><p>{dept?`${dept.name} is part of ${dept.faculty}. The department offers a supportive academic environment with a focus on teaching, learning and research.`:'Explore our academic departments and discover programmes across the faculties.'}</p>{dept?<><h3>Programmes offered</h3><ul>{dept.programmes.map(p=><li key={p}>{p}</li>)}</ul></>:<div className="department-grid">{departments.map(d=><Link className="department-card" to={`/academics/departments/${d.id}`} key={d.id}><small>{d.faculty}</small><h3>{d.name}</h3><span>View details <ArrowRight size={15}/></span></Link>)}</div>}</div>:isVisionMission?<section className="vm"><div className="vm-head"><h2>{title}</h2><p>{apiPage?.meta_description||'Our guiding principles, purpose, and commitment to academic excellence.'}</p></div><div className="vm-grid">{designed&&designed.blocks.length>0?designed.blocks.map(blk=>{
     if(blk.type==='list'){const isMission=/mission/i.test(blk.title||'');return <div className="vm-card" key={blk.id}><div className="vm-icon">{isMission?<Target/>:<Eye/>}</div>{blk.title&&<h3>{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=><li key={i}>{it}</li>)}</ul></div>;}
     if(blk.type==='text'){return <div className="vm-card" key={blk.id}><div className="vm-icon"><Eye/></div>{blk.title&&<h3>{blk.title}</h3>}<p>{blk.text}</p></div>;}
     if(blk.type==='cards'){return (blk.cards||[]).map((c,i)=>{const isMission=/mission/i.test(c.title||'');return <div className="vm-card" key={`${blk.id}-${i}`}><div className="vm-icon">{isMission?<Target/>:<Eye/>}</div>{c.title&&<h3>{c.title}</h3>}<p>{c.text}</p></div>;});}
     return null;
-  }):apiPage?.content?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${(path[0]==='academics'||(apiPage as any)?.section==='academics')?' is-acad-alt':(path[0]==='admission'||(apiPage as any)?.section==='admission')?' is-adm-d':(path[0]==='examination'||(apiPage as any)?.section==='examination')?' is-exam-e':(path[0]==='administration'||(apiPage as any)?.section==='administration')?' is-rdwu-grid':''}`}>{designed?designed.blocks.map(blk=>{
-    if(blk.type==='hero')return <div className="designed-hero" key={blk.id} style={{backgroundImage:blk.image?`linear-gradient(90deg,rgba(15,28,50,.88) 0%,rgba(15,28,50,.55) 100%),url("${blk.image}")`:undefined}}><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{blk.buttonText&&<Link className="btn btn-gold" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>}</div>;
+  }):plainApiContent?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{plainApiContent.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${(path[0]==='academics'||(apiPage as any)?.section==='academics')?' is-acad-alt':(path[0]==='admission'||(apiPage as any)?.section==='admission')?' is-adm-d':(path[0]==='examination'||(apiPage as any)?.section==='examination')?' is-exam-e':(path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac'||path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')?' is-naac is-quality':isResearch?' is-lab':isAlumni?' is-alumni':(path[0]==='administration'||(apiPage as any)?.section==='administration')?' is-rdwu-grid':''}`}>{designed&&designed.blocks.length>0?designed.blocks.map(blk=>{
+    if(blk.type==='hero')return <div className="designed-hero" key={blk.id} style={{backgroundImage:blk.image?(isResearch?`url("${blk.image}")`:`linear-gradient(90deg,rgba(15,28,50,.88) 0%,rgba(15,28,50,.55) 100%),url("${blk.image}")`):undefined}}><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{blk.buttonText&&<Link className="btn btn-gold" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>}</div>;
     if(blk.type==='heading')return <h2 key={blk.id}>{blk.title}</h2>;
     if(blk.type==='text')return <p key={blk.id}>{blk.text}</p>;
     if(blk.type==='image'&&blk.image)return <figure className={`designed-figure align-${blk.align||'center'}`} key={blk.id}><img src={blk.image} alt={blk.caption||title}/>{blk.caption&&<figcaption>{blk.caption}</figcaption>}</figure>;
@@ -224,7 +236,7 @@ export function GenericPage(){
     <div className="designed-hero"><h2>{title}</h2><p>{apiPage?.meta_description||'Guiding the college with vision, integrity and academic leadership.'}</p><Link className="btn" to="/contact">Contact the Administration <ArrowRight size={15}/></Link></div>
     <blockquote className="designed-quote"><strong>Guided by integrity, committed to excellence.</strong><small>Our administrative commitment</small></blockquote>
     <h2>About Administration</h2>
-    <p>{apiPage?.content||'The Administration oversees the academic, financial, and operational governance of the college, working with the Governing Body and statutory committees to ensure that teaching, research, and student welfare remain at the centre of every decision.'}</p>
+    <p>{plainApiContent||'The Administration oversees the academic, financial, and operational governance of the college, working with the Governing Body and statutory committees to ensure that teaching, research, and student welfare remain at the centre of every decision.'}</p>
     <div className="designed-cards-wrap"><h3>Leadership &amp; Key Officers</h3><div className="designed-cards-grid">
       <div className="designed-card"><h4>Chancellor</h4><p>Head of the institution. Presides over convocation and confers degrees and honours on behalf of the college.</p></div>
       <div className="designed-card"><h4>Principal / Vice-Chancellor</h4><p>Chief academic and executive officer. Leads academic planning, quality assurance and institutional development.</p></div>
@@ -240,7 +252,7 @@ export function GenericPage(){
     <div className="designed-hero"><h2>Academics at Our College</h2><p>Programmes, departments and learning support designed to help every student succeed.</p><Link className="btn" to="/academics/departments">Explore Departments <ArrowRight size={15}/></Link></div>
     <div className="designed-stats"><div className="designed-stat"><strong>5,000+</strong><span>Students</span></div><div className="designed-stat"><strong>120+</strong><span>Faculty</span></div><div className="designed-stat"><strong>18</strong><span>Departments</span></div><div className="designed-stat"><strong>50 Years</strong><span>of Excellence</span></div></div>
     <h2>Academic Overview</h2>
-    <p>{apiPage?.content||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. Our departments offer a supportive environment with a strong focus on teaching, learning and research, backed by a central library, an examination portal and dedicated student support.'}</p>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. Our departments offer a supportive environment with a strong focus on teaching, learning and research, backed by a central library, an examination portal and dedicated student support.'}</p>
     <div className="designed-cards-wrap"><h3>Programmes &amp; Levels</h3><div className="designed-cards-grid">
       <div className="designed-card"><h4>Undergraduate (UG)</h4><p>Foundation programmes that build subject knowledge, critical thinking and practical skills across the faculties.</p></div>
       <div className="designed-card"><h4>Postgraduate (PG)</h4><p>Advanced study with deeper specialisation, seminars and project work in your chosen discipline.</p></div>
@@ -254,7 +266,7 @@ export function GenericPage(){
   </>: (path[0]==='admission'||(apiPage as any)?.section==='admission')?<>
     <div className="designed-hero"><h2>Admissions at Our College</h2><p>Begin your journey with us. Find out how to apply, what you need, and where to get help.</p><Link className="btn" to="/admission/ug">Apply for UG Admission <ArrowRight size={15}/></Link></div>
     <h2>Admission Overview</h2>
-    <p>{apiPage?.content||'Our College welcomes students from every background who are ready to learn, grow and contribute. Admission notices, eligibility details, important dates and downloadable forms are published through the college notice board. Please check it regularly during the admission period.'}</p>
+    <p>{plainApiContent||'Our College welcomes students from every background who are ready to learn, grow and contribute. Admission notices, eligibility details, important dates and downloadable forms are published through the college notice board. Please check it regularly during the admission period.'}</p>
     <div className="designed-cards-wrap"><h3>How to Apply</h3><div className="designed-cards-grid">
       <div className="designed-card"><h4>Check the notice</h4><p>Read the latest admission notice for eligibility, programmes, seats and important dates.</p></div>
       <div className="designed-card"><h4>Fill in the application</h4><p>Complete the application form with accurate personal and academic details.</p></div>
@@ -268,7 +280,7 @@ export function GenericPage(){
   </>: (path[0]==='examination'||(apiPage as any)?.section==='examination')?<>
     <div className="designed-hero"><h2>Examination at Our College</h2><p>Schedules, admit cards, internal assessment and results, all in one place.</p><Link className="btn" to="/examination/student-login">Student Login <ArrowRight size={15}/></Link></div>
     <h2>Examination Overview</h2>
-    <p>{apiPage?.content||'The Examination Section conducts examinations and evaluation in a fair, transparent and timely manner. Routines, circulars, forms and results are published through the college notice board and the examination portal, so students are encouraged to check both regularly.'}</p>
+    <p>{plainApiContent||'The Examination Section conducts examinations and evaluation in a fair, transparent and timely manner. Routines, circulars, forms and results are published through the college notice board and the examination portal, so students are encouraged to check both regularly.'}</p>
     <div className="designed-cards-wrap"><h3>Examination Process</h3><div className="designed-cards-grid">
       <div className="designed-card"><h4>Check the schedule</h4><p>Read the examination notice and routine for dates, papers and centres.</p></div>
       <div className="designed-card"><h4>Submit forms and download admit card</h4><p>Complete the examination form and download your admit card from the portal.</p></div>
@@ -279,7 +291,72 @@ export function GenericPage(){
     <div className="designed-list"><h3>Student Services</h3><ul><li>Download admit cards and examination forms</li><li>View internal assessment marks</li><li>View semester results</li><li>Access library and academic portal services</li><li>Read examination notifications</li></ul></div>
     <div className="designed-list"><h3>Quick Links</h3><ul><li>Student Login</li><li>Online Exams and Results</li><li>Examination Rules</li><li>Examination Notifications</li><li>Download Forms</li></ul></div>
     <div className="designed-btn-row"><Link className="btn btn-primary" to="/examination/notifications">View exam notifications <ArrowRight size={16}/></Link></div>
-  </>:<><h2>{title}</h2>{apiPage?.content?apiPage.content.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
+  </>: (path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac')?(()=>{const naacDocs=(docsByCategory['naac']||[]).filter(d=>d.is_published!==false);return <>
+    <div className="designed-hero"><h2>NAAC Accreditation</h2><p>Our commitment to quality, accountability and continuous improvement in higher education.</p><Link className="btn" to="/iqac">Visit IQAC <ArrowRight size={15}/></Link></div>
+    <h2>About NAAC</h2>
+    <p>{plainApiContent||'The National Assessment and Accreditation Council (NAAC) assesses and accredits higher education institutions in India. Our College takes part in this process to review its strengths, identify areas for growth and keep improving the learning experience for every student. Reports, certificates and data related to accreditation are published on this page.'}</p>
+    <div className="designed-cards-wrap"><h3>The Seven NAAC Criteria</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Curricular Aspects</h4><p>Curriculum design, development and enrichment, with feedback from stakeholders.</p></div>
+      <div className="designed-card"><h4>Teaching-Learning and Evaluation</h4><p>Student enrolment, teaching methods, faculty quality and evaluation processes.</p></div>
+      <div className="designed-card"><h4>Research, Innovations and Extension</h4><p>Research promotion, publications, consultancy and community outreach.</p></div>
+      <div className="designed-card"><h4>Infrastructure and Learning Resources</h4><p>Physical facilities, library, IT infrastructure and their upkeep.</p></div>
+      <div className="designed-card"><h4>Student Support and Progression</h4><p>Scholarships, mentoring, placement support and student progression.</p></div>
+      <div className="designed-card"><h4>Governance, Leadership and Management</h4><p>Vision, strategic planning, institutional leadership and financial management.</p></div>
+      <div className="designed-card"><h4>Institutional Values and Best Practices</h4><p>Inclusivity, environmental awareness, ethics and distinctive practices.</p></div>
+    </div></div>
+    <blockquote className="designed-quote"><strong>Quality is a continuous journey.</strong><small>Our approach to accreditation</small></blockquote>
+    <div className="designed-list"><h3>Why Accreditation Matters</h3><ul><li>Benchmarks the quality of teaching and learning</li><li>Encourages regular self-review and improvement</li><li>Builds trust with students, parents and employers</li><li>Supports institutional recognition and development</li></ul></div>
+    <div className="designed-list"><h3>Quick Links</h3><ul><li>IQAC</li><li>Annual Quality Assurance Report (AQAR)</li><li>Self Study Report (SSR)</li><li>Latest Notices</li><li>Contact IQAC</li></ul></div>
+    <div className="designed-documents"><h3>NAAC Documents</h3>{naacDocs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{naacDocs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}</div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></div>
+  </>})(): (path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')?(()=>{const iqacDocs=(docsByCategory['iqac']||[]).filter(d=>d.is_published!==false);return <>
+    <div className="designed-hero"><h2>Internal Quality Assurance Cell</h2><p>Building a culture of quality, accountability and continuous improvement across the college.</p><Link className="btn" to="/naac">About NAAC <ArrowRight size={15}/></Link></div>
+    <h2>About IQAC</h2>
+    <p>{plainApiContent||'The Internal Quality Assurance Cell (IQAC) is the college\'s body for planning, monitoring and improving the quality of academic and administrative work. It works with faculty, staff, students and management to set quality benchmarks, review progress and prepare the reports required for accreditation.'}</p>
+    <div className="designed-cards-wrap"><h3>Core Functions</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Quality Benchmarks</h4><p>Develops and applies benchmarks for academic and administrative performance.</p></div>
+      <div className="designed-card"><h4>Monitoring and Review</h4><p>Reviews teaching, learning and evaluation processes and recommends improvements.</p></div>
+      <div className="designed-card"><h4>Learning Resources</h4><p>Promotes the best use of facilities, technology and learning resources for students.</p></div>
+      <div className="designed-card"><h4>Reporting and Documentation</h4><p>Prepares the Annual Quality Assurance Report (AQAR) and maintains quality records.</p></div>
+    </div></div>
+    <blockquote className="designed-quote"><strong>Improving quality, every year.</strong><small>The IQAC commitment</small></blockquote>
+    <div className="designed-list"><h3>IQAC Composition</h3><ul><li>Chairperson: the head of the institution</li><li>Senior teachers and faculty representatives</li><li>Representative of the management</li><li>Administrative officers</li><li>Representatives of students, alumni and employers</li><li>IQAC Coordinator</li></ul></div>
+    <div className="designed-list"><h3>Quick Links</h3><ul><li>NAAC Accreditation</li><li>Annual Quality Assurance Report (AQAR)</li><li>Minutes of IQAC Meetings</li><li>Best Practices</li><li>Latest Notices</li></ul></div>
+    <div className="designed-documents"><h3>IQAC Documents</h3>{iqacDocs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{iqacDocs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}</div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></div>
+  </>})(): isResearch?(()=>{const researchDocs=(docsByCategory['research']||[]).filter(d=>d.is_published!==false);return <>
+    <div className="designed-hero"><h2>Research &amp; Development</h2><p>Encouraging curiosity, innovation and original work among our faculty and students.</p><Link className="btn" to="/academics/departments">Explore Departments <ArrowRight size={15}/></Link></div>
+    <h2>About R&amp;D</h2>
+    <p>{plainApiContent||'Research and development is a core part of academic life at Our College. Faculty members and students are encouraged to ask questions, test ideas and share their findings through projects, publications and collaboration. This section brings together our research policies, publications and support services.'}</p>
+    <div className="designed-cards-wrap"><h3>Focus Areas</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Faculty Research</h4><p>Ongoing research by faculty across departments, supported by guidance and academic resources.</p></div>
+      <div className="designed-card"><h4>Student Projects</h4><p>Project work, dissertations and innovation activities that build research skills early.</p></div>
+      <div className="designed-card"><h4>Publications and Patents</h4><p>Papers, books, conference presentations and intellectual property from our community.</p></div>
+      <div className="designed-card"><h4>Collaboration and Funding</h4><p>Partnerships with institutions and agencies, and support for research grants.</p></div>
+    </div></div>
+    <blockquote className="designed-quote"><strong>Curiosity drives discovery.</strong><small>Our research spirit</small></blockquote>
+    <div className="designed-list"><h3>Research Support</h3><ul><li>Central library with journals and N-LIST e-resources</li><li>Laboratories and departmental facilities</li><li>Guidance from faculty supervisors</li><li>Research ethics and academic integrity guidelines</li></ul></div>
+    <div className="designed-list"><h3>Quick Links</h3><ul><li>Research Publications</li><li>PhD Admission</li><li>Central Library</li><li>Faculties and Departments</li><li>Latest Notices</li></ul></div>
+    <div className="designed-documents"><h3>Research Documents</h3>{researchDocs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{researchDocs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}</div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></div>
+  </>})(): isAlumni?<>
+    <div className="designed-hero"><h2>Alumni Cell</h2><p>Keeping our graduates connected to the college and to each other.</p><Link className="btn" to="/contact">Get in touch <ArrowRight size={15}/></Link></div>
+    <h2>About the Alumni Cell</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Alumni Cell keeps former students in touch with the college and with one another, and gives current students a way to learn from those who came before them.'}</p>
+    <div className="designed-cards-wrap"><h3>What We Do</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Stay Connected</h4><p>A single place for alumni to update their details and hear from the college.</p></div>
+      <div className="designed-card"><h4>Mentoring</h4><p>Alumni guiding current students on studies, careers and further education.</p></div>
+      <div className="designed-card"><h4>Events and Meets</h4><p>Reunions, talks and interaction sessions announced through the notice board.</p></div>
+      <div className="designed-card"><h4>Giving Back</h4><p>Ways for alumni to support the college and its students.</p></div>
+    </div></div>
+    <div className="designed-timeline-wrap"><h3>How to Get Involved</h3><div className="designed-timeline">
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Register</h4><p>Share your details with the Alumni Cell.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Connect</h4><p>Receive updates and invitations to events.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Contribute</h4><p>Mentor, speak or support in a way that suits you.</p></div></div>
+    </div></div>
+    <div className="designed-list"><h3>Alumni Services</h3><ul><li>Alumni registration and records</li><li>Certificates and document requests through the college office</li><li>Invitations to college events</li><li>Access to the Central Library as permitted</li></ul></div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the Alumni Cell <ArrowRight size={16}/></Link></div>
+  </>:<><h2>{title}</h2>{plainApiContent?plainApiContent.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
 }
 export function SearchPage(){const loc=useLocation();const q=new URLSearchParams(loc.search).get('q')||'';const results=[...navigationLinks(),...notices.map(n=>({label:n.title,href:`/notices/${n.id}`}))].filter(x=>x.label.toLowerCase().includes(q.toLowerCase()));return <div className="container inner-page"><div className="page-heading"><span>FIND INFORMATION</span><h1>Search results</h1><p>Results for “{q}”</p></div><div className="content-card search-results">{results.map(x=><Link to={x.href} key={x.href+x.label}>{x.label}<ArrowRight/></Link>)}{!results.length&&<p>No results found.</p>}</div></div>}
 function navigationLinks(){return [{label:'About Our College',href:'/about/overview'},{label:'Admissions',href:'/admission/ug'},{label:'Departments',href:'/academics/departments'},{label:'Library',href:'/library'},{label:'Contact Us',href:'/contact'}]}
@@ -343,6 +420,7 @@ export function LibraryPortalPage(){
   const loginTarget = '/lms/login';
 
   return (
+    <div className="library-portal-shell">
     <div className="portal-login-page">
       <div className="portal-banner">
         <span className="portal-badge">CENTRAL LIBRARY MANAGEMENT SYSTEM</span>
@@ -373,6 +451,7 @@ export function LibraryPortalPage(){
         <Link to="/notices"><Bell size={16}/> Library Notices</Link>
         <Link to="/contact"><ClipboardList size={16}/> Contact Library</Link>
       </div>
+    </div>
     </div>
   );
 }

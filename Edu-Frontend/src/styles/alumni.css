@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+.full-bleed-page:has(.is-alumni){font-family:'Inter',system-ui,sans-serif;color:#4A3A3B;background:#fff}
+.full-bleed-page:has(.is-alumni) .breadcrumb{display:flex;gap:8px;font-size:14px;color:#6B5557;margin-bottom:20px}
+.full-bleed-page:has(.is-alumni) .breadcrumb a{color:#6B5557;text-decoration:none}
+.full-bleed-page:has(.is-alumni) .page-heading{display:none}
+
+.content-card.designed-article.is-alumni{
+  --m:#6F0D11;--m-hover:#560A0D;--m-soft:#F2C9CB;--line:#E9D3D4;--tint:#FBF3F3;--body:#4A3A3B;--muted:#6B5557;
+  display:block;background:transparent;border:0;box-shadow:none;padding:0;color:var(--body);
+}
+
+/* hero: network of nodes */
+.is-alumni .designed-hero{
+  position:relative;overflow:hidden;border-radius:26px;min-height:380px;padding:56px clamp(24px,5vw,64px);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;color:#fff;background:var(--m);margin-bottom:0;
+}
+.is-alumni .designed-hero::before{
+  content:"";position:absolute;right:-60px;top:-60px;width:520px;height:520px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 5px,transparent 6px) 50% 50%/1px 1px no-repeat,
+    repeating-radial-gradient(circle at 50% 50%,transparent 0 58px,rgba(255,255,255,.18) 58px 60px);
+}
+.is-alumni .designed-hero::after{
+  content:"";position:absolute;right:60px;top:70px;width:340px;height:340px;pointer-events:none;
+  background:
+    radial-gradient(circle,#fff 0 6px,transparent 7px) 50% 0/14px 14px no-repeat,
+    radial-gradient(circle,var(--m-soft) 0 9px,transparent 10px) 100% 50%/20px 20px no-repeat,
+    radial-gradient(circle,#fff 0 5px,transparent 6px) 8% 82%/12px 12px no-repeat,
+    radial-gradient(circle,var(--m-soft) 0 7px,transparent 8px) 0 38%/16px 16px no-repeat,
+    radial-gradient(circle,#fff 0 11px,transparent 12px) 50% 50%/24px 24px no-repeat;
+}
+.is-alumni .designed-hero>*{position:relative;z-index:1}
+.content-card.designed-article.is-alumni .designed-hero h2{
+  margin:0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.02;color:#fff !important;
+}
+.is-alumni .designed-hero h2::after{content:"";display:block;width:84px;height:5px;margin-top:18px;background:var(--m-soft)}
+.content-card.designed-article.is-alumni .designed-hero p{
+  margin:0;max-width:480px;font-size:19px;line-height:1.65;color:#f6dfe0 !important;
+}
+.is-alumni .designed-hero .btn,.is-alumni .designed-hero .btn-gold{
+  display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border:0;border-radius:999px;
+  background:#fff;color:var(--m);font-weight:600;text-decoration:none;transition:.15s;
+}
+.is-alumni .designed-hero .btn:hover,.is-alumni .designed-hero .btn-gold:hover{background:var(--m-soft);color:var(--m);transform:none}
+
+/* headings + text */
+.is-alumni>h2,.is-alumni>h3,.is-alumni .designed-cards-wrap>h3,.is-alumni .designed-timeline-wrap>h3,.is-alumni .designed-list>h3{
+  margin:56px 0 18px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;color:var(--m);
+  display:flex;align-items:center;gap:14px;
+}
+.is-alumni>h2::after,.is-alumni>h3::after,.is-alumni .designed-cards-wrap>h3::after,.is-alumni .designed-timeline-wrap>h3::after,.is-alumni .designed-list>h3::after{
+  content:"";flex:1;height:0;border-top:2px dotted var(--m-soft);
+}
+.is-alumni>p{max-width:78ch;font-size:17px;line-height:1.8;margin:0;color:var(--body)}
+
+/* cards: round badge */
+.is-alumni .designed-cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:c;margin:0}
+.is-alumni .designed-card{
+  position:relative;margin-top:30px;padding:44px 22px 24px;background:var(--tint);border:1px solid var(--line);
+  border-radius:18px;text-align:center;counter-increment:c;transition:.2s;box-shadow:none;
+}
+.is-alumni .designed-card::before{
+  content:counter(c);position:absolute;left:50%;top:-30px;margin-left:-30px;width:60px;height:60px;
+  display:grid;place-items:center;border-radius:50%;background:var(--m);color:#fff;
+  font:500 24px 'Fraunces',Georgia,serif;border:5px solid #fff;box-shadow:0 0 0 2px var(--m-soft);
+}
+.is-alumni .designed-card:hover{transform:translateY(-4px);background:#fff;box-shadow:0 12px 24px rgba(111,13,17,.12)}
+.is-alumni .designed-card h4{margin:0 0 8px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:21px;color:var(--m)}
+.is-alumni .designed-card p{margin:0;font-size:15px;line-height:1.6;color:var(--body)}
+
+/* timeline: connected nodes */
+.is-alumni .designed-timeline-wrap{margin:0}
+.is-alumni .designed-timeline{
+  list-style:none;margin:30px 0 0;padding:0;border-left:0;display:grid;grid-template-columns:repeat(3,1fr);
+  position:relative;counter-reset:t;gap:0;
+}
+.is-alumni .designed-timeline::before{content:"";position:absolute;left:16.6%;right:16.6%;top:22px;border-top:3px dashed var(--m-soft)}
+.is-alumni .designed-timeline li,.is-alumni .designed-tl-item{
+  position:relative;text-align:center;padding:0 18px;counter-increment:t;
+  background:transparent;border:0;border-radius:0;
+}
+.is-alumni .designed-timeline li::before,.is-alumni .designed-tl-item::before{
+  content:counter(t);position:relative;left:auto;top:auto;display:grid;place-items:center;width:46px;height:46px;
+  margin:0 auto 14px;border-radius:50%;border:0;background:var(--m);color:#fff;font-weight:600;box-shadow:0 0 0 6px #fff;
+}
+.is-alumni .tl-year{display:none}
+.is-alumni .designed-timeline strong,.is-alumni .tl-body h4{
+  display:block;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:20px;color:var(--m);margin:0 0 4px;
+}
+.is-alumni .designed-timeline span,.is-alumni .tl-body p{font-size:15px;line-height:1.6;color:var(--body);margin:0}
+
+/* list */
+.is-alumni .designed-list{background:transparent;border:0;border-radius:0;padding:0;margin:0}
+.is-alumni .designed-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+.is-alumni .designed-list li{position:relative;padding:14px 0 14px 34px;border-bottom:1px dashed var(--line);line-height:1.5;color:var(--body)}
+.is-alumni .designed-list li::before{content:"";position:absolute;left:2px;top:17px;width:16px;height:16px;border-radius:50%;border:2px solid var(--m)}
+.is-alumni .designed-list li::after{content:"";position:absolute;left:7px;top:22px;width:6px;height:6px;border-radius:50%;background:var(--m)}
+
+/* CTA band */
+.is-alumni .designed-btn-row{margin-top:48px;padding:36px;border-radius:22px;background:var(--m);text-align:center;position:relative;overflow:hidden}
+.is-alumni .designed-btn-row::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 100% 0,transparent 0 34px,rgba(255,255,255,.1) 34px 36px)}
+.is-alumni .designed-btn-row .btn,.is-alumni .designed-btn-row .btn-primary{
+  position:relative;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border:0;border-radius:999px;
+  background:#fff;color:var(--m);font-weight:600;text-decoration:none;transition:.15s;
+}
+.is-alumni .designed-btn-row .btn:hover,.is-alumni .designed-btn-row .btn-primary:hover{background:var(--m-soft);color:var(--m)}
+
+@media(max-width:900px){
+  .is-alumni .designed-cards-grid{grid-template-columns:repeat(2,1fr)}
+  .is-alumni .designed-hero::before,.is-alumni .designed-hero::after{opacity:.35}
+}
+@media(max-width:640px){
+  .is-alumni .designed-cards-grid,.is-alumni .designed-list ul{grid-template-columns:1fr}
+  .is-alumni .designed-timeline{grid-template-columns:1fr;gap:22px}
+  .is-alumni .designed-timeline::before{display:none}
+}
