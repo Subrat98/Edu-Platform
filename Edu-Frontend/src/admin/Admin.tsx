@@ -402,6 +402,188 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
     ]
    });
   }
+  if (slug === 'nirf') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'nf1', type: 'hero', title: 'NIRF', subtitle: 'National Institutional Ranking Framework: our data, reports and submissions in one place.', image: '', buttonText: 'View documents', link: '#documents' },
+     { id: 'nf2', type: 'heading', title: 'About NIRF' },
+     { id: 'nf3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to NIRF, the framework used in India to rank higher education institutions.' },
+     { id: 'nf4', type: 'list', title: 'The Five Parameters', items: [
+      'TLR - Teaching, Learning and Resources: Faculty, student strength, resources and teaching quality.',
+      'RPP - Research and Professional Practice: Publications, patents, projects and professional practice.',
+      'GO - Graduation Outcomes: Examination results, progression to higher studies and placement.',
+      'OI - Outreach and Inclusivity: Diversity, access and support for all sections of students.',
+      'PR - Perception: How the institution is seen by peers, employers and the public.'
+     ] },
+     { id: 'nf5', type: 'documents', title: 'NIRF Documents', documentsCategory: 'nirf' },
+     { id: 'nf6', type: 'button', buttonText: 'Browse latest notices', link: '/notices' }
+    ]
+   });
+  }
+  if (slug === 'opac') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'op1', type: 'hero', title: 'OPAC', subtitle: 'Online Public Access Catalogue: search the Central Library collection from anywhere.', image: '', buttonText: 'Open Library LMS', link: '/lms' },
+     { id: 'op2', type: 'heading', title: 'About OPAC' },
+     { id: 'op3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to OPAC, the online catalogue of the Central Library.' },
+     { id: 'op4', type: 'cards', title: 'Search By', cards: [
+      { title: 'Title', text: 'Find a book when you know its name.' },
+      { title: 'Author', text: 'Browse everything written by an author.' },
+      { title: 'Subject', text: 'Explore books on a topic or course.' },
+      { title: 'Keyword', text: 'Search across the catalogue record.' }
+     ] },
+     { id: 'op5', type: 'timeline', title: 'How to Use OPAC', timeline: [
+      { year: '01', title: 'Search', text: 'Enter a title, author, subject or keyword.' },
+      { year: '02', title: 'Check', text: 'See details and availability of the book.' },
+      { year: '03', title: 'Borrow', text: 'Visit the library or log in to manage your account.' }
+     ] },
+     { id: 'op6', type: 'list', title: 'Library Services', items: ['Search library books, journals and N-LIST e-resources', 'View issued books, due dates, reservations and fine status', 'Library notices and updates'] },
+     { id: 'op7', type: 'button', buttonText: 'Library Login', link: '/lms/login' }
+    ]
+   });
+  }
+  if (slug === 'rti') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'rt1', type: 'hero', title: 'Right to Information', subtitle: 'Information about how to request records from Our College under the RTI Act, 2005.', image: '', buttonText: 'View RTI documents', link: '#documents' },
+     { id: 'rt2', type: 'heading', title: 'About RTI' },
+     { id: 'rt3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to RTI, the Right to Information Act, 2005, which allows citizens to request information from public authorities.' },
+     { id: 'rt4', type: 'cards', title: 'Key Roles', cards: [
+      { title: 'Public Information Officer', text: 'Receives RTI applications and provides the information requested.' },
+      { title: 'First Appellate Authority', text: 'Hears appeals when an applicant is not satisfied with the reply.' },
+      { title: 'Applicant', text: 'Any citizen who submits a request for information.' }
+     ] },
+     { id: 'rt5', type: 'timeline', title: 'How to File an RTI Request', timeline: [
+      { year: 'Step 1', title: 'Write', text: 'State clearly the information you need.' },
+      { year: 'Step 2', title: 'Submit', text: 'Send the application with the prescribed fee to the Public Information Officer.' },
+      { year: 'Step 3', title: 'Receive', text: 'Get a reply within the time set by the Act.' },
+      { year: 'Step 4', title: 'Appeal', text: 'If unsatisfied, appeal to the First Appellate Authority.' }
+     ] },
+     { id: 'rt6', type: 'documents', title: 'RTI Documents', documentsCategory: 'rti' },
+     { id: 'rt7', type: 'button', buttonText: 'Contact the college office', link: '/contact' }
+    ]
+   });
+  }
+  if (slug === 'facilities') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'fa1', type: 'hero', title: 'Campus Facilities', subtitle: 'The spaces and services that support learning and campus life at Our College.', image: '', buttonText: 'Explore Hostel', link: '/hostel' },
+     { id: 'fa2', type: 'heading', title: 'About Our Facilities' },
+     { id: 'fa3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to facilities.' },
+     { id: 'fa4', type: 'cards', title: 'On Campus', cards: [
+      { title: 'Central Library', text: 'Books, journals and N-LIST e-resources for students and staff.' },
+      { title: 'Hostel', text: 'Accommodation for students, with details on rooms, mess and fees.' },
+      { title: 'Laboratories', text: 'Departmental labs for practical work and projects.' },
+      { title: 'Computer Centre', text: 'Computing resources for coursework and research.' },
+      { title: 'Sports and Games', text: 'Space and equipment for sports and fitness.' },
+      { title: 'Canteen', text: 'A place on campus for meals and refreshments.' }
+     ] },
+     { id: 'fa5', type: 'list', title: 'Good to Know', items: ['Library services are available through the Central Library portal', 'Hostel details, fees and notices are on the Hostel page', 'Facility timings and rules are shared through college notices'] },
+     { id: 'fa6', type: 'button', buttonText: 'Contact the college office', link: '/contact' }
+    ]
+   });
+  }
+  if (slug === 'centralized-facilities') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'cf1', type: 'hero', title: 'Centralized Facilities', subtitle: 'Shared resources that serve every department and student of Our College.', image: '', buttonText: 'Open Central Library', link: '/lms' },
+     { id: 'cf2', type: 'heading', title: 'About Centralized Facilities' },
+     { id: 'cf3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to centralized facilities, which are shared across departments rather than belonging to a single one.' },
+     { id: 'cf4', type: 'cards', title: 'Shared Across Departments', cards: [
+      { title: 'Central Library', text: 'Books, journals and N-LIST e-resources open to every department.' },
+      { title: 'Central Computer Facility', text: 'Shared computing resources for students and staff.' },
+      { title: 'Seminar Hall', text: 'A common venue for lectures, seminars and college events.' },
+      { title: 'Central Instrumentation', text: 'Shared equipment that departments use for practical and research work.' },
+      { title: 'Language Lab', text: 'A common space for communication and language skills.' },
+      { title: 'Common Room and Reading Area', text: 'Quiet shared spaces for study and discussion.' }
+     ] },
+     { id: 'cf5', type: 'timeline', title: 'Using Central Facilities', timeline: [
+      { year: '01', title: 'Check', text: 'Read the notice or rules for the facility.' },
+      { year: '02', title: 'Request', text: 'Ask the facility in-charge or your department for access.' },
+      { year: '03', title: 'Use', text: 'Follow the timings and guidelines shared by the college.' }
+     ] },
+     { id: 'cf6', type: 'button', buttonText: 'Contact the college office', link: '/contact' }
+    ]
+   });
+  }
+  if (slug === 'sports' || slug === 'sports-council') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'sp1', type: 'hero', title: 'Sports Council', subtitle: 'Building teamwork, fitness and sportsmanship across Our College.', image: '', buttonText: 'See notices', link: '/notices' },
+     { id: 'sp2', type: 'heading', title: 'About the Sports Council' },
+     { id: 'sp3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Sports Council brings together students and staff to organise sports activities and support those who want to play.' },
+     { id: 'sp4', type: 'cards', title: 'What We Do', cards: [
+      { title: 'Events and Tournaments', text: 'Inter-department and inter-college competitions through the year.', image: '' },
+      { title: 'Training and Coaching', text: 'Practice sessions and guidance for students who want to compete.', image: '' },
+      { title: 'Sports Facilities', text: 'Grounds, courts and equipment for students to use.', image: '' },
+      { title: 'Fitness and Wellbeing', text: 'Encouraging an active, healthy campus life.', image: '' }
+     ] },
+     { id: 'sp5', type: 'heading', title: 'Photo Gallery' },
+     { id: 'sp6', type: 'image', image: '', caption: 'Annual sports day' },
+     { id: 'sp7', type: 'image', image: '', caption: 'Team practice' },
+     { id: 'sp8', type: 'image', image: '', caption: 'Inter-college match' },
+     { id: 'sp9', type: 'image', image: '', caption: 'Prize distribution' },
+     { id: 'sp10', type: 'image', image: '', caption: 'Campus ground' },
+     { id: 'sp11', type: 'button', buttonText: 'Contact the Sports Council', link: '/contact' }
+    ]
+   });
+  }
+  if (slug === 'samarth' || slug === 'samarth-portal') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'sm1', type: 'hero', title: 'Samarth Portal', subtitle: 'One online portal for student services at Our College.', image: '', buttonText: 'Go to Samarth Portal', link: '#' },
+     { id: 'sm2', type: 'heading', title: 'About Samarth Portal' },
+     { id: 'sm3', type: 'text', text: 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to the Samarth Portal, the online platform used for student and college services.' },
+     { id: 'sm4', type: 'cards', title: 'Services', cards: [
+      { title: 'Admission', text: 'Apply and track your admission online, where the college has enabled it.' },
+      { title: 'Fee Payment', text: 'Pay college fees online and view payment status.' },
+      { title: 'Examination', text: 'Access examination-related services and information.' },
+      { title: 'Student Records', text: 'View and update your student profile and records.' }
+     ] },
+     { id: 'sm5', type: 'heading', title: 'Portal Preview' },
+     { id: 'sm6', type: 'image', image: '', caption: 'Samarth Portal screen' },
+     { id: 'sm7', type: 'timeline', title: 'How to Get Started', timeline: [
+      { year: '01', title: 'Open the portal', text: 'Use the Samarth Portal link provided by the college.' },
+      { year: '02', title: 'Sign in', text: 'Log in with the credentials given to you by the college.' },
+      { year: '03', title: 'Use the services', text: 'Choose the service you need and follow the on-screen steps.' }
+     ] },
+     { id: 'sm8', type: 'button', buttonText: 'Need help? Contact the college office', link: '/contact' }
+    ]
+   });
+  }
+  if (slug === 'library') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'lib1', type: 'hero', title: 'Central Library Portal', subtitle: 'Access the book catalogue, issue & return circulation, member accounts, and digital e-resources for Our College.', image: '', buttonText: 'Login', link: '/lms/login' },
+     { id: 'lib2', type: 'list', title: 'Library Login', items: ['Search library books, journals & N-LIST e-resources', 'View issued books, due dates, reservations & fine status', 'Manage book catalogue, circulation & members (as permitted)'] }
+    ]
+   });
+  }
+  if (slug === 'hostel' || slug === 'hostel-overview') {
+   return JSON.stringify({
+    version: 1,
+    template: 'custom',
+    blocks: [
+     { id: 'hos1', type: 'hero', title: 'Hostel', subtitle: 'Browse hostel accommodation, amenities, room types, weekly mess menus, fee structures and admission-related notices.', image: '', buttonText: 'Fee Structure', link: '/hostel/fees' }
+    ]
+   });
+  }
   if (slug === 'overview') {
    return JSON.stringify({
     version: 1,
@@ -422,7 +604,7 @@ export default function Admin({ embeddedToken, embeddedTenantSlug, embeddedResou
    ]
   });
  }
- async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');const isGenericPlaceholder=rawC.includes('"id":"sec-head"')&&rawC.includes('"id":"sec-text"')&&!rawC.includes('"type":"hero"');if(!rawC||isGenericPlaceholder||(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||sec==='examination'||sec==='naac'||sec==='iqac'||sec==='research'||sec==='alumni'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='examination'||s==='examination-overview'||s==='naac'||s==='iqac'||s==='research'||s==='alumni'||s==='alumni-cell'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview'))){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':sec==='examination'?'examination':sec==='naac'?'naac':sec==='iqac'?'iqac':sec==='research'?'research':sec==='alumni'?'alumni':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
+ async function openEdit(row:Row,targetRes?:Resource){const activeRes=targetRes||resource;setEditingResource(targetRes||null);let sourceRow=row;if(targetRes==='menu-sections'){const key=row.slug??row.id;if(key){try{const r=await fetch(`${API}/menu-sections/${key}/`,{headers});if(r.ok)sourceRow=await r.json()}catch{}}}setEditing(sourceRow);setSlugTouched(Boolean(sourceRow.slug));const copy={...sourceRow};if(activeRes==='menu-sections'&&!copy.title&&copy.label)copy.title=copy.label;if(activeRes==='pages'){const rawC=String(copy.content||'').trim();const s=String(copy.slug||'');const sec=String(copy.section||'');const isGenericPlaceholder=rawC.includes('"id":"sec-head"')&&rawC.includes('"id":"sec-text"')&&!rawC.includes('"type":"hero"');if(!rawC||isGenericPlaceholder||(!rawC.startsWith('{')&&(sec==='administration'||sec==='academics'||sec==='admission'||sec==='examination'||sec==='naac'||sec==='iqac'||sec==='research'||sec==='alumni'||sec==='nirf'||sec==='opac'||sec==='rti'||sec==='facilities'||sec==='centralized-facilities'||sec==='sports'||sec==='sports-council'||sec==='samarth'||sec==='samarth-portal'||sec==='library'||sec==='hostel'||s==='administration'||s==='administration-overview'||s==='academics'||s==='academics-overview'||s==='admission'||s==='admission-overview'||s==='examination'||s==='examination-overview'||s==='naac'||s==='iqac'||s==='research'||s==='alumni'||s==='alumni-cell'||s==='nirf'||s==='opac'||s==='rti'||s==='facilities'||s==='centralized-facilities'||s==='sports'||s==='sports-council'||s==='samarth'||s==='samarth-portal'||s==='library'||s==='hostel'||s==='hostel-overview'||s==='home'||s==='vision-mission'||s==='vision'||s==='overview'))){copy.content=defaultPageContentFor(sec==='administration'?'administration':sec==='academics'?'academics':sec==='admission'?'admission':sec==='examination'?'examination':sec==='naac'?'naac':sec==='iqac'?'iqac':sec==='research'?'research':sec==='alumni'?'alumni':sec==='nirf'?'nirf':sec==='opac'?'opac':sec==='rti'?'rti':sec==='facilities'?'facilities':sec==='centralized-facilities'?'centralized-facilities':(sec==='sports'||sec==='sports-council')?'sports':(sec==='samarth'||sec==='samarth-portal')?'samarth':sec==='library'?'library':sec==='hostel'?'hostel':s,String(copy.title||''))}}if(activeRes==='departments'&&Array.isArray(copy.programmes))copy.programmes=copy.programmes.join(', ');if(activeRes==='hostels'&&Array.isArray(copy.facilities))copy.facilities=copy.facilities.join(', ');setForm(copy)}
  async function save(e:React.FormEvent){e.preventDefault();setBusy(true);try{const activeRes=editingResource||resource;const payload={...form};if(activeRes==='departments')payload.programmes=String(payload.programmes||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='hostels')payload.facilities=String(payload.facilities||'').split(',').map((x:string)=>x.trim()).filter(Boolean);if(activeRes==='menu-sections'){payload.sort_order=payload.sort_order!==undefined&&payload.sort_order!==''?Number(payload.sort_order):0;if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='pages'){if(!payload.slug&&payload.title){payload.slug=String(payload.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}}if(activeRes==='hostel-fees'&&(payload.room_type===''||payload.room_type===undefined))payload.room_type=null;if(activeRes==='hostel-notices'&&(payload.hostel===''||payload.hostel===undefined))payload.hostel=null;const slugLookupResources=new Set<Resource>(['pages','menu-sections','departments','hostels','hostel-room-types','hostel-fee-heads']);
 const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.has(activeRes)?(editing?.slug??editing?.id):(editing?.id??editing?.slug);const url=isEdit?`${API}/${activeRes}/${key}/`:`${API}/${activeRes}/`;const hasFile=configs[activeRes].fields.some(f=>f.type==='file');let body:BodyInit;let reqHeaders:Record<string,string>;if(hasFile){const fd=new FormData();Object.entries(payload).forEach(([k,v])=>{const fieldCfg=configs[activeRes].fields.find(f=>f.name===k);if(fieldCfg?.type==='file'){if(v instanceof File)fd.append(k,v)}else if(v!==null&&v!==undefined){fd.append(k,String(v))}});body=fd;reqHeaders={Authorization:headers.Authorization,'X-Tenant-Slug':headers['X-Tenant-Slug']}}else{body=JSON.stringify(payload);reqHeaders=headers}const r=await fetch(url,{method:isEdit?'PATCH':'POST',headers:reqHeaders,body});if(!r.ok){const d=await r.json();throw new Error(typeof d==='object'?JSON.stringify(d):String(d))}setEditing(null);setEditingResource(null);await load()}catch(e:any){setError(e.message)}finally{setBusy(false)}}
  async function syncContentPages(){
@@ -439,20 +621,36 @@ const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.h
    const curSecs: Row[] = Array.isArray(sJson) ? sJson : (sJson.results || []);
    let updatedCount = 0; let createdCount = 0;
 
-   const hasHome = curPages.some(p => p.slug === 'home' || p.section === 'home');
-   if(!hasHome){
-    const r = await fetch(`${API}/pages/`, {
-     method:'POST', headers,
-     body: JSON.stringify({ title:'Home', slug:'home', section:'home', show_in_dropdown:false, content:defaultPageContentFor('home','Home'), meta_description:'Official Home Page', is_published:true })
-    });
-    if(r.ok) createdCount++;
+   const standalonePages = [
+    { slug: 'home', title: 'Home', section: 'home', meta_description: 'Official Home Page' },
+    { slug: 'library', title: 'Central Library Portal', section: 'library', meta_description: 'Central Library Management System' },
+    { slug: 'hostel', title: 'Hostel', section: 'hostel', meta_description: 'Hostel Accommodation & Overview' },
+    { slug: 'nirf', title: 'NIRF', section: 'more', meta_description: 'National Institutional Ranking Framework' },
+    { slug: 'opac', title: 'OPAC', section: 'more', meta_description: 'Online Public Access Catalogue' },
+    { slug: 'rti', title: 'RTI', section: 'more', meta_description: 'Right to Information Act, 2005' },
+    { slug: 'facilities', title: 'Facilities', section: 'more', meta_description: 'Campus Facilities' },
+    { slug: 'centralized-facilities', title: 'Centralized Facilities', section: 'more', meta_description: 'Shared Campus Facilities' },
+    { slug: 'sports', title: 'Sports Council', section: 'more', meta_description: 'Sports Council' },
+    { slug: 'samarth-portal', title: 'Samarth Portal', section: 'more', meta_description: 'Samarth Portal' },
+   ];
+   const standaloneSlugs = new Set(standalonePages.map(sp => sp.slug));
+
+   for(const sp of standalonePages){
+    const exists = curPages.some(p => p.slug === sp.slug || (sp.slug === 'home' && p.section === 'home'));
+    if(!exists){
+     const r = await fetch(`${API}/pages/`, {
+      method:'POST', headers,
+      body: JSON.stringify({ title:sp.title, slug:sp.slug, section:sp.section, show_in_dropdown:false, content:defaultPageContentFor(sp.slug,sp.title), meta_description:sp.meta_description, is_published:true })
+     });
+     if(r.ok) createdCount++;
+    }
    }
 
    const activeSecSlugs = new Set(curSecs.map(s => String(s.slug || '')));
    for(const p of curPages){
     const s = String(p.slug || '');
     const sec = String(p.section || '');
-    if(sec && !activeSecSlugs.has(sec)){
+    if(sec && !activeSecSlugs.has(sec) && sec !== 'more' && sec !== 'home' && !standaloneSlugs.has(s) && !standaloneSlugs.has(sec)){
      const dr = await fetch(`${API}/pages/${encodeURIComponent(s)}/`, { method:'DELETE', headers });
      if(dr.ok) updatedCount++;
      continue;
@@ -460,7 +658,7 @@ const isEdit=Boolean(editing?.id||editing?.slug);const key=slugLookupResources.h
     const rawC = String(p.content || '').trim();
     const isGenericPlaceholder = rawC.includes('"id":"sec-head"') && rawC.includes('"id":"sec-text"') && !rawC.includes('"type":"hero"');
     if(!rawC || !rawC.startsWith('{') || isGenericPlaceholder){
-     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : sec === 'examination' ? 'examination' : sec === 'naac' ? 'naac' : sec === 'iqac' ? 'iqac' : sec === 'research' ? 'research' : sec === 'alumni' ? 'alumni' : s, String(p.title || s));
+     const nextContent = defaultPageContentFor(sec === 'administration' ? 'administration' : sec === 'academics' ? 'academics' : sec === 'admission' ? 'admission' : sec === 'examination' ? 'examination' : sec === 'naac' ? 'naac' : sec === 'iqac' ? 'iqac' : sec === 'research' ? 'research' : sec === 'alumni' ? 'alumni' : sec === 'nirf' ? 'nirf' : sec === 'opac' ? 'opac' : sec === 'rti' ? 'rti' : sec === 'facilities' ? 'facilities' : sec === 'centralized-facilities' ? 'centralized-facilities' : (sec === 'sports' || sec === 'sports-council') ? 'sports' : (sec === 'samarth' || sec === 'samarth-portal') ? 'samarth' : sec === 'library' ? 'library' : sec === 'hostel' ? 'hostel' : s, String(p.title || s));
      const r = await fetch(`${API}/pages/${encodeURIComponent(s)}/`, {
       method:'PATCH', headers, body: JSON.stringify({ content: nextContent })
      });

@@ -19,6 +19,8 @@
 .content-card.designed-article.is-acad-alt .designed-hero p{margin:0;max-width:560px;font-size:19px;line-height:1.65;color:#6F0D11 !important}
 .content-card.designed-article.is-acad-alt .designed-hero .btn,.content-card.designed-article.is-acad-alt .designed-hero .btn-gold{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;background:#6F0D11;border:0;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .content-card.designed-article.is-acad-alt .designed-hero .btn:hover,.content-card.designed-article.is-acad-alt .designed-hero .btn-gold:hover{background:#560A0D;color:#fff}
+.content-card.designed-article.is-acad-alt .designed-hero[style*="url("]::before{display:none}
+.content-card.designed-article.is-acad-alt .designed-hero[style*="url("] h2,.content-card.designed-article.is-acad-alt .designed-hero[style*="url("] p{color:#fff !important}
 /* stats: four white tiles */
 .is-acad-alt .designed-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:-24px}
 .is-acad-alt .designed-stat{display:flex;flex-direction:column;gap:6px;padding:26px 24px;background:#fff;border:1px solid var(--line);border-bottom:5px solid var(--m);border-radius:16px;box-shadow:0 10px 28px rgba(111,13,17,.08)}

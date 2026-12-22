@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+.full-bleed-page:has(.is-facilities){font-family:'Inter',system-ui,sans-serif;color:#4A3A3B;background:#fff}
+.full-bleed-page:has(.is-facilities) .breadcrumb{display:flex;gap:8px;font-size:14px;color:#6B5557;margin-bottom:20px}
+.full-bleed-page:has(.is-facilities) .breadcrumb a{color:#6B5557;text-decoration:none}
+.full-bleed-page:has(.is-facilities) .page-heading{display:none}
+
+.content-card.designed-article.is-facilities{
+  --m:#6F0D11;--m-hover:#560A0D;--m-soft:#F2C9CB;--line:#E9D3D4;--tint:#FBF3F3;--body:#4A3A3B;--muted:#6B5557;
+  display:block;background:transparent;border:0;box-shadow:none;padding:0;color:var(--body);
+}
+
+.is-facilities .btn,.is-facilities .btn-gold,.is-facilities .btn-primary{
+  display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 40px 0 28px;border:0;border-radius:0;
+  background:var(--m);color:#fff;font-weight:600;text-decoration:none;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);transition:.15s;
+}
+.is-facilities .btn:hover,.is-facilities .btn-gold:hover,.is-facilities .btn-primary:hover{background:var(--m-hover);color:#fff;transform:none}
+
+/* hero: split, oversized word */
+.is-facilities .designed-hero{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;min-height:400px;
+  border-radius:26px;background:var(--tint);border:1px solid var(--line);
+  padding:0 0 0 clamp(24px,5vw,60px);margin-bottom:0;align-items:stretch;justify-content:stretch;
+}
+.is-facilities .designed-hero::before{
+  content:"";grid-column:2;grid-row:1/4;background:var(--m);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 2px,transparent 2px 26px),
+    radial-gradient(circle at 30% 70%,rgba(242,201,203,.35) 0 90px,transparent 91px),
+    radial-gradient(circle at 75% 25%,rgba(242,201,203,.2) 0 140px,transparent 141px);
+  clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);pointer-events:none;
+}
+.is-facilities .designed-hero>*{grid-column:1;position:relative;z-index:1;align-self:start;justify-self:start}
+.content-card.designed-article.is-facilities .designed-hero h2{
+  margin:auto 0 0;padding-top:56px;font-family:'Fraunces',Georgia,serif;font-weight:500;
+  font-size:clamp(40px,6vw,72px);line-height:1.03;color:var(--m) !important;
+}
+.is-facilities .designed-hero h2::after{content:"";display:block;width:84px;height:5px;margin-top:18px;background:var(--m)}
+.content-card.designed-article.is-facilities .designed-hero p{
+  margin:16px 0 0;max-width:420px;font-size:18px;line-height:1.7;color:var(--body) !important;
+}
+.is-facilities .designed-hero .btn,.is-facilities .designed-hero .btn-gold{margin-top:22px;margin-bottom:52px}
+.is-facilities .designed-hero[style*="url("]{border-color:transparent;background-size:cover;background-position:center}
+.is-facilities .designed-hero[style*="url("]::before{display:none}
+.content-card.designed-article.is-facilities .designed-hero[style*="url("] h2,.content-card.designed-article.is-facilities .designed-hero[style*="url("] p{color:#fff !important}
+.is-facilities .designed-hero[style*="url("] h2::after{background:var(--m-soft)}
+
+.is-facilities>h2,.is-facilities>h3,.is-facilities .designed-cards-wrap>h3,.is-facilities .designed-list>h3{
+  margin:60px 0 20px;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:30px;color:var(--m);display:block;
+}
+.is-facilities>h2::before,.is-facilities>h3::before,.is-facilities .designed-cards-wrap>h3::before,.is-facilities .designed-list>h3::before{
+  content:"";display:inline-block;width:34px;height:3px;margin-right:14px;vertical-align:middle;background:var(--m);
+}
+.is-facilities>p{max-width:78ch;margin:0;font-size:17px;line-height:1.8;color:var(--body)}
+
+/* rows: alternating */
+.is-facilities .designed-cards-grid{display:block;counter-reset:c;border-top:2px solid var(--m);margin:0}
+.is-facilities .designed-card{
+  position:relative;display:grid;grid-template-columns:96px 1fr 1.4fr;align-items:center;gap:20px;
+  padding:26px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;box-shadow:none;
+  counter-increment:c;transition:.2s;
+}
+.is-facilities .designed-card::before{content:counter(c,decimal-leading-zero);font:500 52px/1 'Fraunces',Georgia,serif;color:var(--m-soft);transition:.2s}
+.is-facilities .designed-card h4{margin:0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:26px;color:var(--m)}
+.is-facilities .designed-card p{margin:0;font-size:16px;line-height:1.65;padding-left:22px;border-left:2px solid var(--m-soft);color:var(--body)}
+.is-facilities .designed-card:hover{background:var(--tint);padding-left:22px}
+.is-facilities .designed-card:hover::before{color:var(--m)}
+.is-facilities .designed-card:nth-child(1){background:var(--m);margin-top:0;padding:34px 28px;color:#f6dfe0;border-bottom:0}
+.is-facilities .designed-card:nth-child(1)::before{color:rgba(255,255,255,.35)}
+.is-facilities .designed-card:nth-child(1) h4{color:#fff;font-size:32px}
+.is-facilities .designed-card:nth-child(1) p{border-color:rgba(255,255,255,.35);font-size:17px;color:#f6dfe0}
+.is-facilities .designed-card:nth-child(1):hover{background:var(--m-hover)}
+
+.is-facilities .designed-list{background:transparent;border:0;border-radius:0;padding:0;margin:0}
+.is-facilities .designed-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.is-facilities .designed-list li{padding:20px;background:var(--tint);border-top:4px solid var(--m);line-height:1.55;font-size:15px;color:var(--body)}
+
+.is-facilities .designed-btn-row{
+  margin-top:52px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;border-radius:18px;background:var(--m);
+}
+.is-facilities .designed-btn-row::before{content:"Need more details about a facility?";font:500 24px 'Fraunces',Georgia,serif;color:#fff}
+.is-facilities .designed-btn-row .btn,.is-facilities .designed-btn-row .btn-primary{background:#fff;color:var(--m)}
+.is-facilities .designed-btn-row .btn:hover,.is-facilities .designed-btn-row .btn-primary:hover{background:var(--m-soft);color:var(--m)}
+
+@media(max-width:820px){
+  .is-facilities .designed-hero{grid-template-columns:1fr;padding:0 20px}
+  .is-facilities .designed-hero::before{grid-column:1;grid-row:auto;height:90px;order:9;clip-path:none;margin:0 -20px}
+  .is-facilities .designed-hero>*{grid-column:1}
+  .is-facilities .designed-card{grid-template-columns:64px 1fr}
+  .is-facilities .designed-card::before{font-size:38px}
+  .is-facilities .designed-card p{grid-column:1/-1;padding-left:14px}
+  .is-facilities .designed-list ul{grid-template-columns:1fr}
+}

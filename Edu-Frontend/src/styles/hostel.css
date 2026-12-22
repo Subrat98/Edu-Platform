@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+.hostel-overview-page{
+  --m:#6F0D11;--m-hover:#560A0D;--m-soft:#F2C9CB;--line:#E9D3D4;--tint:#FBF3F3;--body:#4A3A3B;--muted:#6B5557;
+  width:min(100% - 1.5rem,98vw);max-width:none;margin:0 auto;padding:24px 0 64px;
+  font-family:'Inter',system-ui,sans-serif;color:var(--body);
+}
+.hostel-overview-page .breadcrumb{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:20px}
+.hostel-overview-page .breadcrumb a{color:var(--muted);text-decoration:none}
+
+/* heading = hero with dorm windows */
+.hostel-overview-page .page-heading{
+  position:relative;overflow:hidden;border-radius:26px;padding:56px clamp(24px,5vw,64px);
+  background:var(--m);color:#fff;margin-bottom:-60px;padding-bottom:104px;border:0;
+}
+.hostel-overview-page .page-heading::before{
+  content:"";position:absolute;right:0;top:0;bottom:0;width:48%;pointer-events:none;
+  background:linear-gradient(rgba(242,201,203,.28),rgba(242,201,203,.28)) 0 0/34px 44px,transparent;
+  background-image:repeating-linear-gradient(90deg,transparent 0 22px,var(--m) 22px 44px),repeating-linear-gradient(0deg,transparent 0 30px,var(--m) 30px 58px),linear-gradient(rgba(242,201,203,.3),rgba(242,201,203,.3));
+  -webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%);
+}
+.hostel-overview-page .page-heading.has-banner-img::before{display:none}
+.hostel-overview-page .page-heading>*{position:relative;z-index:1}
+.hostel-overview-page .page-heading span{
+  display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  font-size:12px;font-weight:600;letter-spacing:.14em;color:#fff;
+}
+.hostel-overview-page .page-heading h1{
+  margin:18px 0 12px;font-family:'Fraunces',Georgia,serif;font-weight:500;
+  font-size:clamp(44px,7vw,80px);line-height:1;color:#fff;
+}
+.hostel-overview-page .page-heading h1::after{content:"";display:block;width:84px;height:5px;margin-top:18px;background:var(--m-soft)}
+.hostel-overview-page .page-heading p{margin:0;max-width:540px;font-size:18px;line-height:1.65;color:#f6dfe0}
+
+/* cards: key tags */
+.hostel-overview-page .hostel-grid{
+  position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;padding:0 clamp(8px,3vw,36px);margin:0;
+}
+.hostel-overview-page .hostel-card{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:30px 28px 26px;background:#fff;border:1px solid var(--line);border-top:6px solid var(--m);
+  border-radius:18px;color:inherit;text-decoration:none;box-shadow:7px 7px 0 var(--m-soft);transition:.2s;
+}
+.hostel-overview-page .hostel-card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--m-soft);border-color:var(--line)}
+.hostel-overview-page .hostel-card::after{
+  content:"";position:absolute;right:26px;top:-6px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--m);transform:translateY(-50%);
+}
+.hostel-overview-page .hostel-card-icon{
+  display:grid;place-items:center;width:56px;height:56px;border-radius:14px;
+  background:var(--tint);border:2px solid var(--m);color:var(--m);margin-bottom:6px;
+}
+.hostel-overview-page .hostel-type-tag{
+  position:absolute;right:22px;top:30px;padding:6px 14px;border-radius:999px;
+  background:var(--m);color:#fff;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+}
+.hostel-overview-page .hostel-card:nth-child(2) .hostel-type-tag{background:var(--m-soft);color:var(--m)}
+.hostel-overview-page .hostel-card h3{margin:6px 0 0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:28px;color:var(--m)}
+.hostel-overview-page .hostel-card p{margin:0;font-size:15px;color:var(--muted)}
+.hostel-overview-page .hostel-card p:first-of-type::before{
+  content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--m);
+}
+.hostel-overview-page .hostel-card-desc{
+  margin-top:10px!important;padding-top:14px;border-top:1px dashed var(--line);width:100%;
+  color:var(--body)!important;line-height:1.65;font-size:16px!important;
+}
+.hostel-overview-page .hostel-card>span:last-child{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--m);font-weight:600;
+  font-size:15px;border-bottom:2px solid var(--m-soft);padding-bottom:2px;
+}
+.hostel-overview-page .hostel-card:hover>span:last-child{border-color:var(--m)}
+.hostel-overview-page .loading,.hostel-overview-page .empty-state{position:relative;z-index:2;margin-top:24px}
+
+/* links */
+.hostel-overview-page .hostel-overview-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:48px}
+.hostel-overview-page .hostel-overview-links .btn,.hostel-overview-page .hostel-overview-links .btn-primary{
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 30px;border:0;border-radius:12px;
+  background:var(--m);color:#fff;font-weight:600;text-decoration:none;box-shadow:5px 5px 0 var(--m-soft);transition:.15s;
+}
+.hostel-overview-page .hostel-overview-links .btn:hover,.hostel-overview-page .hostel-overview-links .btn-primary:hover{
+  background:var(--m-hover);color:#fff;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--m-soft);
+}
+.hostel-overview-page .hostel-overview-links .btn:nth-child(2){background:#fff;color:var(--m);border:2px solid var(--m)}
+.hostel-overview-page .hostel-overview-links .btn:nth-child(2):hover{background:var(--tint);color:var(--m)}
+
+@media(max-width:760px){
+  .hostel-overview-page .hostel-grid{grid-template-columns:1fr;padding:0 8px}
+  .hostel-overview-page .page-heading::before{opacity:.5;width:70%}
+}

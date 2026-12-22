@@ -30,6 +30,8 @@
     radial-gradient(circle,#fff 0 11px,transparent 12px) 50% 50%/24px 24px no-repeat;
 }
 .is-alumni .designed-hero>*{position:relative;z-index:1}
+.is-alumni .designed-hero[style*="url("]{background-size:cover;background-position:center}
+.is-alumni .designed-hero[style*="url("]::before,.is-alumni .designed-hero[style*="url("]::after{display:none}
 .content-card.designed-article.is-alumni .designed-hero h2{
   margin:0;font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.02;color:#fff !important;
 }

@@ -7,6 +7,13 @@ import '../styles/naac.css';
 import '../styles/research.css';
 import '../styles/library.css';
 import '../styles/alumni.css';
+import '../styles/nirf.css';
+import '../styles/opac.css';
+import '../styles/rti.css';
+import '../styles/facilities.css';
+import '../styles/centralized.css';
+import '../styles/sports.css';
+import '../styles/samarth.css';
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
@@ -189,7 +196,14 @@ export function GenericPage(){
   const isGenericPlaceholder=Boolean(rawDesigned&&rawDesigned.blocks.length>0&&rawDesigned.blocks.every(b=>b.id==='sec-head'||b.id==='sec-text'));
   const isResearch=path[0]==='research'||(apiPage as any)?.section==='research'||slug==='research';
   const isAlumni=path[0]==='alumni'||(apiPage as any)?.section==='alumni'||slug==='alumni'||slug==='alumni-cell';
-  const designed=isGenericPlaceholder&&(path[0]==='academics'||path[0]==='admission'||path[0]==='examination'||path[0]==='naac'||path[0]==='iqac'||isResearch||isAlumni||path[0]==='administration'||slug==='naac'||slug==='iqac'||(apiPage as any)?.section==='academics'||(apiPage as any)?.section==='admission'||(apiPage as any)?.section==='examination'||(apiPage as any)?.section==='naac'||(apiPage as any)?.section==='iqac'||(apiPage as any)?.section==='administration')?null:rawDesigned;
+  const isNirf=path[0]==='nirf'||(apiPage as any)?.section==='nirf'||slug==='nirf';
+  const isOpac=path[0]==='opac'||(apiPage as any)?.section==='opac'||slug==='opac';
+  const isRti=path[0]==='rti'||(apiPage as any)?.section==='rti'||slug==='rti';
+  const isFacilities=path[0]==='facilities'||(apiPage as any)?.section==='facilities'||slug==='facilities';
+  const isCentral=path[0]==='centralized-facilities'||(apiPage as any)?.section==='centralized-facilities'||slug==='centralized-facilities';
+  const isSports=path[0]==='sports'||path[0]==='sports-council'||(apiPage as any)?.section==='sports'||(apiPage as any)?.section==='sports-council'||slug==='sports'||slug==='sports-council';
+  const isSamarth=path[0]==='samarth'||path[0]==='samarth-portal'||(apiPage as any)?.section==='samarth'||(apiPage as any)?.section==='samarth-portal'||slug==='samarth'||slug==='samarth-portal';
+  const designed=isGenericPlaceholder&&(path[0]==='academics'||path[0]==='admission'||path[0]==='examination'||path[0]==='naac'||path[0]==='iqac'||isResearch||isAlumni||isNirf||isOpac||isRti||isFacilities||isCentral||isSports||isSamarth||path[0]==='administration'||slug==='naac'||slug==='iqac'||(apiPage as any)?.section==='academics'||(apiPage as any)?.section==='admission'||(apiPage as any)?.section==='examination'||(apiPage as any)?.section==='naac'||(apiPage as any)?.section==='iqac'||(apiPage as any)?.section==='administration')?null:rawDesigned;
   const plainApiContent=apiPage?.content&&!String(apiPage.content).trim().startsWith('{')?apiPage.content:null;
   const [docsByCategory,setDocsByCategory]=useState<Record<string,CmsDocument[]>>({});
   useEffect(()=>{
@@ -197,6 +211,8 @@ export function GenericPage(){
     if(!cats.length&&(path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac')) cats.push('naac');
     if(!cats.length&&(path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')) cats.push('iqac');
     if(!cats.length&&isResearch) cats.push('research');
+    if(!cats.length&&isNirf) cats.push('nirf');
+    if(!cats.length&&isRti) cats.push('rti');
     if(!cats.length) return;
     const tenantSlug=getActiveTenantSlug();
     Promise.all(cats.map(cat=>fetch(`${API}/documents/?category=${encodeURIComponent(cat)}`,{headers:{'X-Tenant-Slug':tenantSlug}})
@@ -213,20 +229,30 @@ export function GenericPage(){
     if(blk.type==='text'){return <div className="vm-card" key={blk.id}><div className="vm-icon"><Eye/></div>{blk.title&&<h3>{blk.title}</h3>}<p>{blk.text}</p></div>;}
     if(blk.type==='cards'){return (blk.cards||[]).map((c,i)=>{const isMission=/mission/i.test(c.title||'');return <div className="vm-card" key={`${blk.id}-${i}`}><div className="vm-icon">{isMission?<Target/>:<Eye/>}</div>{c.title&&<h3>{c.title}</h3>}<p>{c.text}</p></div>;});}
     return null;
-  }):plainApiContent?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{plainApiContent.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${(path[0]==='academics'||(apiPage as any)?.section==='academics')?' is-acad-alt':(path[0]==='admission'||(apiPage as any)?.section==='admission')?' is-adm-d':(path[0]==='examination'||(apiPage as any)?.section==='examination')?' is-exam-e':(path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac'||path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')?' is-naac is-quality':isResearch?' is-lab':isAlumni?' is-alumni':(path[0]==='administration'||(apiPage as any)?.section==='administration')?' is-rdwu-grid':''}`}>{designed&&designed.blocks.length>0?designed.blocks.map(blk=>{
-    if(blk.type==='hero')return <div className="designed-hero" key={blk.id} style={{backgroundImage:blk.image?(isResearch?`url("${blk.image}")`:`linear-gradient(90deg,rgba(15,28,50,.88) 0%,rgba(15,28,50,.55) 100%),url("${blk.image}")`):undefined}}><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{blk.buttonText&&<Link className="btn btn-gold" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>}</div>;
+  }):plainApiContent?<div className="vm-card"><div className="vm-icon"><Eye/></div><h3>{title}</h3>{plainApiContent.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>)}</div>:<><div className="vm-card"><div className="vm-icon"><Eye/></div><h3>Our Vision</h3><p>To be a premier institution of higher learning that nurtures intellectual curiosity, ethical leadership, and inclusive excellence for societal transformation.</p></div><div className="vm-card"><div className="vm-icon"><Target/></div><h3>Our Mission</h3><ul><li>Deliver accessible, high-quality education across diverse disciplines.</li><li>Foster a culture of research, innovation, and critical inquiry.</li><li>Empower students with skills, values, and social responsibility.</li><li>Build strong community, industry, and academic partnerships.</li></ul></div></>}</div></section>:<article className={`content-card designed-article${(path[0]==='academics'||(apiPage as any)?.section==='academics')?' is-acad-alt':(path[0]==='admission'||(apiPage as any)?.section==='admission')?' is-adm-d':(path[0]==='examination'||(apiPage as any)?.section==='examination')?' is-exam-e':(path[0]==='naac'||(apiPage as any)?.section==='naac'||slug==='naac'||path[0]==='iqac'||(apiPage as any)?.section==='iqac'||slug==='iqac')?' is-naac is-quality':isResearch?' is-lab':isAlumni?' is-alumni':isNirf?' is-nirf':isOpac?' is-opac':isRti?' is-rti':isFacilities?' is-facilities':isCentral?' is-central':isSports?' is-sports-b':isSamarth?' is-samarth':(path[0]==='administration'||(apiPage as any)?.section==='administration')?' is-rdwu-grid':''}`}>{designed&&designed.blocks.length>0?designed.blocks.map((blk,blkIdx,allBlks)=>{
+    if(blk.type==='hero')return (isSports||isSamarth)?<div className="designed-hero" key={blk.id}><div className="hero-text"><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{blk.buttonText&&(/^https?:\/\//i.test(blk.link||'')?<a className="btn" href={blk.link} target="_blank" rel="noreferrer">{blk.buttonText} <ArrowRight size={15}/></a>:<Link className="btn" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>)}</div><figure className="img-slot hero-img">{blk.image&&<img src={blk.image} alt={blk.title||'Banner image'} onError={e=>{e.currentTarget.style.display='none'}}/>}<span className="img-ph">Add image</span><figcaption>Banner image</figcaption></figure></div>:<div className="designed-hero" key={blk.id} style={{backgroundImage:blk.image?(isResearch?`url("${blk.image}")`:`linear-gradient(90deg,rgba(15,28,50,.88) 0%,rgba(15,28,50,.55) 100%),url("${blk.image}")`):undefined}}><h2>{blk.title}</h2>{blk.subtitle&&<p>{blk.subtitle}</p>}{isOpac?<div className="searchbar"><span>Search by title, author, subject or keyword</span><Link className="btn" to={blk.link||'/lms'}>{blk.buttonText||'Open Library LMS'}</Link></div>:blk.buttonText&&<Link className="btn btn-gold" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={15}/></Link>}</div>;
     if(blk.type==='heading')return <h2 key={blk.id}>{blk.title}</h2>;
     if(blk.type==='text')return <p key={blk.id}>{blk.text}</p>;
-    if(blk.type==='image'&&blk.image)return <figure className={`designed-figure align-${blk.align||'center'}`} key={blk.id}><img src={blk.image} alt={blk.caption||title}/>{blk.caption&&<figcaption>{blk.caption}</figcaption>}</figure>;
-    if(blk.type==='list'){const isVision=/vision/i.test(blk.title||'');const isMission=/mission/i.test(blk.title||'');return <div className={`designed-list${isVision?' is-vision':''}${isMission?' is-mission':''}`} key={blk.id}>{blk.title&&<h3>{isVision&&<Eye size={20}/>}{isMission&&<Target size={20}/>}{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=><li key={i}>{it}</li>)}</ul></div>;}
-    if(blk.type==='cards')return <div className="designed-cards-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-cards-grid">{(blk.cards||[]).map((c,i)=><div className="designed-card" key={i}>{c.image&&<img src={c.image} alt={c.title}/>}<h4>{c.title}</h4><p>{c.text}</p></div>)}</div></div>;
+    if(blk.type==='image'){
+      if(isSports){
+        if(blkIdx>0&&allBlks[blkIdx-1].type==='image')return null;
+        const group:typeof allBlks=[];
+        for(let j=blkIdx;j<allBlks.length&&allBlks[j].type==='image';j++)group.push(allBlks[j]);
+        return <div className="gallery" key={blk.id}>{group.map((g,gi)=><figure className={`img-slot g${gi+1}`} key={g.id}>{g.image&&<img src={g.image} alt={g.caption||`Gallery ${gi+1}`} onError={e=>{e.currentTarget.style.display='none'}}/>}<span className="img-ph">Add image</span>{g.caption&&<figcaption>{g.caption}</figcaption>}</figure>)}</div>;
+      }
+      if(isSamarth)return <div className="browser" key={blk.id}><div className="browser-bar"><i/><i/><i/><b>samarth portal</b></div><figure className="img-slot shot">{blk.image&&<img src={blk.image} alt={blk.caption||'Samarth Portal screen'} onError={e=>{e.currentTarget.style.display='none'}}/>}<span className="img-ph">Add image</span><figcaption>{blk.caption||'Samarth Portal screen'}</figcaption></figure></div>;
+      if(blk.image)return <figure className={`designed-figure align-${blk.align||'center'}`} key={blk.id}><img src={blk.image} alt={blk.caption||title}/>{blk.caption&&<figcaption>{blk.caption}</figcaption>}</figure>;
+      return null;
+    }
+    if(blk.type==='list'){const isVision=/vision/i.test(blk.title||'');const isMission=/mission/i.test(blk.title||'');return <div className={`designed-list${isVision?' is-vision':''}${isMission?' is-mission':''}`} key={blk.id}>{blk.title&&<h3>{isVision&&<Eye size={20}/>}{isMission&&<Target size={20}/>}{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=>{const nirfMatch=isNirf?it.match(/^([A-Z]{2,4})\s*-\s*([^:]+):\s*(.+)$/):null;return nirfMatch?<li key={i}><span className="chip">{nirfMatch[1]}</span><div><strong>{nirfMatch[2]}</strong><span>{nirfMatch[3]}</span></div></li>:<li key={i}>{it}</li>})}</ul></div>;}
+    if(blk.type==='cards')return <div className="designed-cards-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-cards-grid">{(blk.cards||[]).map((c,i)=>isSports?<div className="designed-card" key={i}><figure className="img-slot card-img">{c.image&&<img src={c.image} alt={c.title} onError={e=>{e.currentTarget.style.display='none'}}/>}<span className="img-ph">Add image</span><figcaption>{c.title}</figcaption></figure><div className="card-body"><h4>{c.title}</h4><p>{c.text}</p></div></div>:<div className="designed-card" key={i}>{c.image&&<img src={c.image} alt={c.title}/>}<h4>{c.title}</h4><p>{c.text}</p></div>)}</div></div>;
     if(blk.type==='stats')return <div className="designed-stats" key={blk.id}>{(blk.stats||[]).map((s,i)=><div className="designed-stat" key={i}><strong>{s.value}</strong><span>{s.label}</span></div>)}</div>;
     if(blk.type==='quote')return <blockquote className="designed-quote" key={blk.id}><strong>{blk.title}</strong>{blk.subtitle&&<small>{blk.subtitle}</small>}</blockquote>;
     if(blk.type==='timeline')return <div className="designed-timeline-wrap" key={blk.id}>{blk.title&&<h3>{blk.title}</h3>}<div className="designed-timeline">{(blk.timeline||[]).map((t,i)=><div className="designed-tl-item" key={i}><span className="tl-year">{t.year}</span><div className="tl-body"><h4>{t.title}</h4><p>{t.text}</p></div></div>)}</div></div>;
-    if(blk.type==='button'&&blk.buttonText)return <div className="designed-btn-row" key={blk.id}><Link className="btn btn-primary" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={16}/></Link></div>;
+    if(blk.type==='button'&&blk.buttonText)return <div className="designed-btn-row" key={blk.id}>{isOpac&&<p>Already a member? Sign in to manage your account.</p>}<Link className="btn btn-primary" to={blk.link||'#'}>{blk.buttonText} <ArrowRight size={16}/></Link></div>;
     if(blk.type==='documents'){
       const docs=(docsByCategory[blk.documentsCategory||'']||[]).filter(d=>d.is_published!==false);
-      return <div className="designed-documents" key={blk.id}>
+      return <div className="designed-documents" id={(isNirf||isRti)?'documents':undefined} key={blk.id}>
         {blk.title&&<h3>{blk.title}</h3>}
         {docs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{docs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}
       </div>;
@@ -356,6 +382,122 @@ export function GenericPage(){
     </div></div>
     <div className="designed-list"><h3>Alumni Services</h3><ul><li>Alumni registration and records</li><li>Certificates and document requests through the college office</li><li>Invitations to college events</li><li>Access to the Central Library as permitted</li></ul></div>
     <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the Alumni Cell <ArrowRight size={16}/></Link></div>
+  </>: isNirf?(()=>{const nirfDocs=(docsByCategory['nirf']||[]).filter(d=>d.is_published!==false);return <>
+    <div className="designed-hero"><h2>NIRF</h2><p>National Institutional Ranking Framework: our data, reports and submissions in one place.</p><a className="btn" href="#documents">View documents &darr;</a></div>
+    <h2>About NIRF</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to NIRF, the framework used in India to rank higher education institutions.'}</p>
+    <div className="designed-list"><h3>The Five Parameters</h3><ul className="param-list">
+      <li><span className="chip">TLR</span><div><strong>Teaching, Learning and Resources</strong><span>Faculty, student strength, resources and teaching quality.</span></div></li>
+      <li><span className="chip">RPP</span><div><strong>Research and Professional Practice</strong><span>Publications, patents, projects and professional practice.</span></div></li>
+      <li><span className="chip">GO</span><div><strong>Graduation Outcomes</strong><span>Examination results, progression to higher studies and placement.</span></div></li>
+      <li><span className="chip">OI</span><div><strong>Outreach and Inclusivity</strong><span>Diversity, access and support for all sections of students.</span></div></li>
+      <li><span className="chip">PR</span><div><strong>Perception</strong><span>How the institution is seen by peers, employers and the public.</span></div></li>
+    </ul></div>
+    <div className="designed-documents" id="documents"><h3>NIRF Documents</h3>{nirfDocs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{nirfDocs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}</div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></div>
+  </>})(): isOpac?<>
+    <div className="designed-hero"><h2>OPAC</h2><p>Online Public Access Catalogue: search the Central Library collection from anywhere.</p><div className="searchbar"><span>Search by title, author, subject or keyword</span><Link className="btn" to="/lms">Open Library LMS</Link></div></div>
+    <h2>About OPAC</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to OPAC, the online catalogue of the Central Library.'}</p>
+    <div className="designed-cards-wrap"><h3>Search By</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Title</h4><p>Find a book when you know its name.</p></div>
+      <div className="designed-card"><h4>Author</h4><p>Browse everything written by an author.</p></div>
+      <div className="designed-card"><h4>Subject</h4><p>Explore books on a topic or course.</p></div>
+      <div className="designed-card"><h4>Keyword</h4><p>Search across the catalogue record.</p></div>
+    </div></div>
+    <div className="designed-timeline-wrap"><h3>How to Use OPAC</h3><div className="designed-timeline">
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Search</h4><p>Enter a title, author, subject or keyword.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Check</h4><p>See details and availability of the book.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Borrow</h4><p>Visit the library or log in to manage your account.</p></div></div>
+    </div></div>
+    <div className="designed-list"><h3>Library Services</h3><ul><li>Search library books, journals and N-LIST e-resources</li><li>View issued books, due dates, reservations and fine status</li><li>Library notices and updates</li></ul></div>
+    <div className="designed-btn-row"><p>Already a member? Sign in to manage your account.</p><Link className="btn btn-primary" to="/lms/login">Library Login <ArrowRight size={16}/></Link></div>
+  </>: isRti?(()=>{const rtiDocs=(docsByCategory['rti']||[]).filter(d=>d.is_published!==false);return <>
+    <div className="designed-hero"><h2>Right to Information</h2><p>Information about how to request records from Our College under the RTI Act, 2005.</p><a className="btn" href="#documents">View RTI documents &darr;</a></div>
+    <h2>About RTI</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to RTI, the Right to Information Act, 2005, which allows citizens to request information from public authorities.'}</p>
+    <div className="designed-cards-wrap"><h3>Key Roles</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Public Information Officer</h4><p>Receives RTI applications and provides the information requested.</p></div>
+      <div className="designed-card"><h4>First Appellate Authority</h4><p>Hears appeals when an applicant is not satisfied with the reply.</p></div>
+      <div className="designed-card"><h4>Applicant</h4><p>Any citizen who submits a request for information.</p></div>
+    </div></div>
+    <div className="designed-timeline-wrap"><h3>How to File an RTI Request</h3><div className="designed-timeline">
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Write</h4><p>State clearly the information you need.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Submit</h4><p>Send the application with the prescribed fee to the Public Information Officer.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Receive</h4><p>Get a reply within the time set by the Act.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Appeal</h4><p>If unsatisfied, appeal to the First Appellate Authority.</p></div></div>
+    </div></div>
+    <div className="designed-documents" id="documents"><h3>RTI Documents</h3>{rtiDocs.length?<div className="documents-table-wrap"><table className="documents-table"><thead><tr><th>Year</th><th>Title</th><th>Description</th><th>Download</th></tr></thead><tbody>{rtiDocs.map(d=><tr key={d.id}><td data-label="Year">{d.year||'—'}</td><td data-label="Title">{d.title}</td><td data-label="Description">{d.description||'—'}</td><td data-label="Download">{d.file?<a className="download-link" href={d.file} target="_blank" rel="noreferrer"><Download size={14}/> Download</a>:'—'}</td></tr>)}</tbody></table></div>:<p>No documents published yet.</p>}</div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the college office <ArrowRight size={16}/></Link></div>
+  </>})(): isFacilities?<>
+    <div className="designed-hero"><h2>Campus Facilities</h2><p>The spaces and services that support learning and campus life at Our College.</p><Link className="btn" to="/hostel">Explore Hostel <ArrowRight size={15}/></Link></div>
+    <h2>About Our Facilities</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to facilities.'}</p>
+    <div className="designed-cards-wrap"><h3>On Campus</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Central Library</h4><p>Books, journals and N-LIST e-resources for students and staff.</p></div>
+      <div className="designed-card"><h4>Hostel</h4><p>Accommodation for students, with details on rooms, mess and fees.</p></div>
+      <div className="designed-card"><h4>Laboratories</h4><p>Departmental labs for practical work and projects.</p></div>
+      <div className="designed-card"><h4>Computer Centre</h4><p>Computing resources for coursework and research.</p></div>
+      <div className="designed-card"><h4>Sports and Games</h4><p>Space and equipment for sports and fitness.</p></div>
+      <div className="designed-card"><h4>Canteen</h4><p>A place on campus for meals and refreshments.</p></div>
+    </div></div>
+    <div className="designed-list"><h3>Good to Know</h3><ul><li>Library services are available through the Central Library portal</li><li>Hostel details, fees and notices are on the Hostel page</li><li>Facility timings and rules are shared through college notices</li></ul></div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the college office <ArrowRight size={16}/></Link></div>
+  </>: isCentral?<>
+    <div className="designed-hero"><h2>Centralized Facilities</h2><p>Shared resources that serve every department and student of Our College.</p><Link className="btn" to="/lms">Open Central Library <ArrowRight size={15}/></Link></div>
+    <h2>About Centralized Facilities</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to centralized facilities, which are shared across departments rather than belonging to a single one.'}</p>
+    <div className="designed-cards-wrap"><h3>Shared Across Departments</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Central Library</h4><p>Books, journals and N-LIST e-resources open to every department.</p></div>
+      <div className="designed-card"><h4>Central Computer Facility</h4><p>Shared computing resources for students and staff.</p></div>
+      <div className="designed-card"><h4>Seminar Hall</h4><p>A common venue for lectures, seminars and college events.</p></div>
+      <div className="designed-card"><h4>Central Instrumentation</h4><p>Shared equipment that departments use for practical and research work.</p></div>
+      <div className="designed-card"><h4>Language Lab</h4><p>A common space for communication and language skills.</p></div>
+      <div className="designed-card"><h4>Common Room and Reading Area</h4><p>Quiet shared spaces for study and discussion.</p></div>
+    </div></div>
+    <div className="designed-timeline-wrap"><h3>Using Central Facilities</h3><div className="designed-timeline">
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Check</h4><p>Read the notice or rules for the facility.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Request</h4><p>Ask the facility in-charge or your department for access.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Use</h4><p>Follow the timings and guidelines shared by the college.</p></div></div>
+    </div></div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the college office <ArrowRight size={16}/></Link></div>
+  </>: isSports?<>
+    <div className="designed-hero"><div className="hero-text"><h2>Sports Council</h2><p>Building teamwork, fitness and sportsmanship across Our College.</p><Link className="btn" to="/notices">See notices <ArrowRight size={15}/></Link></div><figure className="img-slot hero-img"><span className="img-ph">Add image</span><figcaption>Banner image</figcaption></figure></div>
+    <h2>About the Sports Council</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Sports Council brings together students and staff to organise sports activities and support those who want to play.'}</p>
+    <div className="designed-cards-wrap"><h3>What We Do</h3><div className="designed-cards-grid">
+      <div className="designed-card"><figure className="img-slot card-img"><span className="img-ph">Add image</span><figcaption>Events and Tournaments</figcaption></figure><div className="card-body"><h4>Events and Tournaments</h4><p>Inter-department and inter-college competitions through the year.</p></div></div>
+      <div className="designed-card"><figure className="img-slot card-img"><span className="img-ph">Add image</span><figcaption>Training and Coaching</figcaption></figure><div className="card-body"><h4>Training and Coaching</h4><p>Practice sessions and guidance for students who want to compete.</p></div></div>
+      <div className="designed-card"><figure className="img-slot card-img"><span className="img-ph">Add image</span><figcaption>Sports Facilities</figcaption></figure><div className="card-body"><h4>Sports Facilities</h4><p>Grounds, courts and equipment for students to use.</p></div></div>
+      <div className="designed-card"><figure className="img-slot card-img"><span className="img-ph">Add image</span><figcaption>Fitness and Wellbeing</figcaption></figure><div className="card-body"><h4>Fitness and Wellbeing</h4><p>Encouraging an active, healthy campus life.</p></div></div>
+    </div></div>
+    <h2>Photo Gallery</h2>
+    <div className="gallery">
+      <figure className="img-slot g1"><span className="img-ph">Add image</span><figcaption>Annual sports day</figcaption></figure>
+      <figure className="img-slot g2"><span className="img-ph">Add image</span><figcaption>Team practice</figcaption></figure>
+      <figure className="img-slot g3"><span className="img-ph">Add image</span><figcaption>Inter-college match</figcaption></figure>
+      <figure className="img-slot g4"><span className="img-ph">Add image</span><figcaption>Prize distribution</figcaption></figure>
+      <figure className="img-slot g5"><span className="img-ph">Add image</span><figcaption>Campus ground</figcaption></figure>
+    </div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the Sports Council <ArrowRight size={16}/></Link></div>
+  </>: isSamarth?<>
+    <div className="designed-hero"><figure className="img-slot hero-img"><span className="img-ph">Add image</span><figcaption>Banner image</figcaption></figure><div className="hero-text"><h2>Samarth Portal</h2><p>One online portal for student services at Our College.</p><a className="btn" href="#">Go to Samarth Portal <ArrowRight size={15}/></a></div></div>
+    <h2>About Samarth Portal</h2>
+    <p>{plainApiContent||'Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to the Samarth Portal, the online platform used for student and college services.'}</p>
+    <div className="designed-cards-wrap"><h3>Services</h3><div className="designed-cards-grid">
+      <div className="designed-card"><h4>Admission</h4><p>Apply and track your admission online, where the college has enabled it.</p></div>
+      <div className="designed-card"><h4>Fee Payment</h4><p>Pay college fees online and view payment status.</p></div>
+      <div className="designed-card"><h4>Examination</h4><p>Access examination-related services and information.</p></div>
+      <div className="designed-card"><h4>Student Records</h4><p>View and update your student profile and records.</p></div>
+    </div></div>
+    <h2>Portal Preview</h2>
+    <div className="browser"><div className="browser-bar"><i/><i/><i/><b>samarth portal</b></div><figure className="img-slot shot"><span className="img-ph">Add image</span><figcaption>Samarth Portal screen</figcaption></figure></div>
+    <div className="designed-timeline-wrap"><h3>How to Get Started</h3><div className="designed-timeline">
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Open the portal</h4><p>Use the Samarth Portal link provided by the college.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Sign in</h4><p>Log in with the credentials given to you by the college.</p></div></div>
+      <div className="designed-tl-item"><span className="tl-year"/><div className="tl-body"><h4>Use the services</h4><p>Choose the service you need and follow the on-screen steps.</p></div></div>
+    </div></div>
+    <div className="designed-btn-row"><Link className="btn btn-primary" to="/contact">Contact the college office <ArrowRight size={16}/></Link></div>
   </>:<><h2>{title}</h2>{plainApiContent?plainApiContent.split('\n').filter(Boolean).map((para,idx)=><p key={idx}>{para}</p>):<><p>Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to {title.toLowerCase()}.</p><p>We encourage students, faculty, alumni and visitors to explore the resources available here. Official details, schedules and downloadable documents will be published through the college notice board.</p><h3>Useful information</h3><ul><li>Overview and key information</li><li>Related policies, guidelines and documents</li><li>Important dates and announcements</li><li>Contact details for further assistance</li></ul></>}<Link className="btn btn-primary" to="/notices">Browse latest notices <ArrowRight size={16}/></Link></>}</article>}{loc.pathname.startsWith('/about')&&<AboutFactsCounter customStats={designed?.blocks.find(b=>b.type==='stats')?.stats}/>}</div>
 }
 export function SearchPage(){const loc=useLocation();const q=new URLSearchParams(loc.search).get('q')||'';const results=[...navigationLinks(),...notices.map(n=>({label:n.title,href:`/notices/${n.id}`}))].filter(x=>x.label.toLowerCase().includes(q.toLowerCase()));return <div className="container inner-page"><div className="page-heading"><span>FIND INFORMATION</span><h1>Search results</h1><p>Results for “{q}”</p></div><div className="content-card search-results">{results.map(x=><Link to={x.href} key={x.href+x.label}>{x.label}<ArrowRight/></Link>)}{!results.length&&<p>No results found.</p>}</div></div>}
@@ -417,15 +559,31 @@ export function PortalLoginPage(){
 }
 
 export function LibraryPortalPage(){
-  const loginTarget = '/lms/login';
+  const [libPage, setLibPage] = useState<any>(null);
+  useEffect(() => {
+    fetch(`${API}/pages/library/`, { headers: { 'X-Tenant-Slug': getActiveTenantSlug() }, cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (d && d.is_published !== false) setLibPage(d); })
+      .catch(() => {});
+  }, []);
+  const designed = parsePageContent(libPage?.content);
+  const hero = designed?.blocks.find(b => b.type === 'hero');
+  const cardList = designed?.blocks.find(b => b.type === 'list');
+  const loginTarget = hero?.link || '/lms/login';
+  const bannerImg = hero?.image || '';
+  const items = cardList?.items?.filter(Boolean) || [
+    'Search library books, journals & N-LIST e-resources',
+    'View issued books, due dates, reservations & fine status',
+    'Manage book catalogue, circulation & members (as permitted)',
+  ];
 
   return (
     <div className="library-portal-shell">
     <div className="portal-login-page">
-      <div className="portal-banner">
+      <div className={`portal-banner${bannerImg ? ' has-banner-img' : ''}`} style={bannerImg ? { backgroundImage: `linear-gradient(90deg,rgba(111,13,17,.9) 0%,rgba(111,13,17,.75) 100%),url("${bannerImg}")` } : undefined}>
         <span className="portal-badge">CENTRAL LIBRARY MANAGEMENT SYSTEM</span>
-        <h1>Central Library Portal</h1>
-        <p>Access the book catalogue, issue &amp; return circulation, member accounts, and digital e-resources for Our College.</p>
+        <h1>{hero?.title || libPage?.title || 'Central Library Portal'}</h1>
+        <p>{hero?.subtitle || libPage?.meta_description || 'Access the book catalogue, issue & return circulation, member accounts, and digital e-resources for Our College.'}</p>
       </div>
       <div className="portal-grid" style={{ maxWidth: 560, gridTemplateColumns: '1fr' }}>
         <div className="portal-card portal-staff">
@@ -433,16 +591,14 @@ export function LibraryPortalPage(){
             <div className="portal-icon"><Library size={28}/></div>
             <div>
               <small>STAFF &amp; STUDENTS</small>
-              <h2>Library Login</h2>
+              <h2>{cardList?.title || 'Library Login'}</h2>
             </div>
           </div>
           <p>Sign in with your college ERP credentials to access Library services.</p>
           <ul>
-            <li>Search library books, journals &amp; N-LIST e-resources</li>
-            <li>View issued books, due dates, reservations &amp; fine status</li>
-            <li>Manage book catalogue, circulation &amp; members (as permitted)</li>
+            {items.map((it, idx) => <li key={idx}>{it}</li>)}
           </ul>
-          <Link className="btn btn-primary portal-btn" to={loginTarget}>Login <ArrowRight size={16}/></Link>
+          <Link className="btn btn-primary portal-btn" to={loginTarget}>{hero?.buttonText || 'Login'} <ArrowRight size={16}/></Link>
         </div>
       </div>
       <div className="portal-links-bar">

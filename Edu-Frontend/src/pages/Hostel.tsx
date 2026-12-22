@@ -4,7 +4,9 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowRight, Bed, Building2, Download, Mail, MapPin, Phone, ShieldCheck, UtensilsCrossed, Wallet } from 'lucide-react';
 import { ShareButton } from '../components/ShareButton';
 import { getActiveTenantSlug } from '../utils/tenant';
+import { parsePageContent } from '../types/pageBlocks';
 import type { Hostel, HostelFee, HostelFeeHead, HostelMessMenuRow, HostelNotice, HostelRoomType } from '../types';
+import '../styles/hostel.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -58,10 +60,23 @@ function MessCarousel({ mess }: { mess: HostelMessMenuRow[] }) {
 export function HostelOverview() {
   const [hostels, setHostels] = useState<Hostel[]>([]);
   const [loading, setLoading] = useState(true);
-  useEffect(() => { fetchList<Hostel>('hostels/').then(h => { setHostels(h); setLoading(false); }); }, []);
-  return <div className="container inner-page">
+  const [heroData, setHeroData] = useState<{ title?: string; subtitle?: string; image?: string }>({});
+  useEffect(() => {
+    fetchList<Hostel>('hostels/').then(h => { setHostels(h); setLoading(false); });
+    fetch(`${API}/pages/hostel/`, { headers: tenantHeaders(), cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (!d || d.is_published === false) return;
+        const parsed = parsePageContent(d.content);
+        const hero = parsed?.blocks.find(b => b.type === 'hero');
+        setHeroData({ title: hero?.title || d.title, subtitle: hero?.subtitle || d.meta_description, image: hero?.image || '' });
+      })
+      .catch(() => {});
+  }, []);
+  const hasBannerImg = Boolean(heroData.image);
+  return <div className="container inner-page hostel-overview-page">
     <Breadcrumb trail={[{ label: 'Hostel' }]} />
-    <div className="page-heading"><span>CAMPUS LIFE</span><h1>Hostel</h1><p>Browse hostel accommodation, amenities, room types, weekly mess menus, fee structures and admission-related notices.</p></div>
+    <div className={`page-heading${hasBannerImg ? ' has-banner-img' : ''}`} style={hasBannerImg ? { backgroundImage: `linear-gradient(90deg,rgba(111,13,17,.88) 0%,rgba(111,13,17,.58) 100%),url("${heroData.image}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}><span>CAMPUS LIFE</span><h1>{heroData.title || 'Hostel'}</h1><p>{heroData.subtitle || 'Browse hostel accommodation, amenities, room types, weekly mess menus, fee structures and admission-related notices.'}</p></div>
     {loading ? <div className="loading">Loading hostels…</div> : <div className="hostel-grid">
       {hostels.map(h => <Link className="hostel-card" to={`/hostel/${h.slug}`} key={h.id}>
         {h.image ? <img className="hostel-card-photo" src={h.image} alt={h.name} /> : <div className="hostel-card-icon"><Building2 /></div>}

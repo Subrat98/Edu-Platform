@@ -24,6 +24,9 @@
 .content-card.designed-article.is-exam-e .designed-hero p{margin:0;max-width:460px;font-size:18px;line-height:1.65;color:#3F2C2D !important}
 .content-card.designed-article.is-exam-e .designed-hero .btn,.content-card.designed-article.is-exam-e .designed-hero .btn-gold{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:12px;background:var(--m);border:0;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .content-card.designed-article.is-exam-e .designed-hero .btn:hover,.content-card.designed-article.is-exam-e .designed-hero .btn-gold:hover{background:#560A0D;color:#fff}
+.content-card.designed-article.is-exam-e .designed-hero[style*="url("]{border-color:transparent}
+.content-card.designed-article.is-exam-e .designed-hero[style*="url("]::before{display:none}
+.content-card.designed-article.is-exam-e .designed-hero[style*="url("] h2,.content-card.designed-article.is-exam-e .designed-hero[style*="url("] p{color:#fff !important}
 @media (max-width:760px){.content-card.designed-article.is-exam-e .designed-hero::before{width:100%;opacity:.18}}
 
 /* intro: heading left, text right */
