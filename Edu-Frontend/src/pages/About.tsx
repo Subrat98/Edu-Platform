@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { parsePageContent } from '../types/pageBlocks';
+import { getActiveTenantSlug } from '../utils/tenant';
 import '../styles/about.css';
+
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
 const PROMISES = [
   {
@@ -113,13 +117,72 @@ function StatCounter({ to, suf, initial, label }: { to: number; suf: string; ini
 }
 
 export function AboutPage() {
+  const [aboutPage, setAboutPage] = useState<any>(null);
+  const [unpublished, setUnpublished] = useState(false);
+
+  useEffect(() => {
+    const loadAbout = () => {
+      const tenant = getActiveTenantSlug();
+      const headers = { 'X-Tenant-Slug': tenant };
+      setUnpublished(false);
+      fetch(`${API}/pages/about/`, { headers, cache: 'no-store' })
+        .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => null) }))
+        .then(({ ok, d }) => {
+          if (ok && d && d.is_published !== false) { setAboutPage(d); return; }
+          if (!ok && d?.unpublished) { setUnpublished(true); setAboutPage(null); return; }
+        })
+        .catch(() => {});
+    };
+    loadAbout();
+    window.addEventListener('focus', loadAbout);
+    return () => window.removeEventListener('focus', loadAbout);
+  }, []);
+
+  const designed = useMemo(() => (aboutPage?.content ? parsePageContent(aboutPage.content) : null), [aboutPage?.content]);
+  const blocks = designed?.blocks || [];
+  const heroBlk = blocks.find((b) => b.id === 'ab-hero') || blocks.find((b) => b.type === 'hero');
+  const promisesBlk = blocks.find((b) => b.id === 'ab-promises');
+  const statsBlk = blocks.find((b) => b.id === 'ab-stats') || blocks.find((b) => b.type === 'stats');
+  const mvBlk = blocks.find((b) => b.id === 'ab-mv');
+  const pillarsBlk = blocks.find((b) => b.id === 'ab-pillars');
+  const ctaBlk = blocks.find((b) => b.id === 'ab-cta') || blocks.find((b) => b.type === 'quote');
+
+  const promises = promisesBlk?.cards?.length ? promisesBlk.cards.map((c) => ({ title: c.title, desc: c.text })) : PROMISES;
+  const stats = statsBlk?.stats?.length
+    ? statsBlk.stats.map((s) => {
+        const num = parseInt(String(s.value).replace(/[^0-9]/g, ''), 10) || 0;
+        const suf = String(s.value).replace(/[0-9,.\s]/g, '');
+        return { to: num, suf, initial: s.value, label: s.label };
+      })
+    : STATS;
+  const mvCards = mvBlk?.cards?.length
+    ? mvBlk.cards
+    : [
+        { title: 'Our mission', text: 'To deliver excellent, inclusive education that prepares students to succeed in their careers and serve their communities.' },
+        { title: 'Our vision', text: 'To be a college where every student grows in knowledge, character and confidence, and leaves ready to lead.' },
+      ];
+  const pillars = pillarsBlk?.cards?.length
+    ? pillarsBlk.cards.map((c, idx) => ({ title: c.title, desc: c.text, icon: PILLARS[idx % PILLARS.length].icon }))
+    : PILLARS;
+
+  if (unpublished) {
+    return (
+      <div className="container inner-page">
+        <div className="content-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
+          <h2>Page Currently Unpublished</h2>
+          <p>This page has been hidden by the college administrator.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="ab-page">
       <Helmet>
-        <title>About Us | Our College</title>
+        <title>{aboutPage?.title || 'About Us'} | Our College</title>
         <meta
           name="description"
-          content="Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student."
+          content={aboutPage?.meta_description || 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.'}
         />
       </Helmet>
 
@@ -133,14 +196,13 @@ export function AboutPage() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">About us</span>
             </nav>
-            <h1>Learning that shapes the whole student</h1>
+            <h1>{heroBlk?.title || 'Learning that shapes the whole student'}</h1>
             <p className="ab-lede">
-              Our College is dedicated to academic excellence, inclusive learning and the holistic development of every
-              student.
+              {heroBlk?.subtitle || 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.'}
             </p>
             <div className="ab-btns">
-              <a className="ab-btn ab-btn-w" href="#mission">
-                Our mission
+              <a className="ab-btn ab-btn-w" href={heroBlk?.link || '#mission'}>
+                {heroBlk?.buttonText || 'Our mission'}
               </a>
               <a className="ab-btn ab-btn-o" href="#apply">
                 Contact admissions
@@ -149,9 +211,9 @@ export function AboutPage() {
           </div>
 
           <aside className="ab-promise" aria-labelledby="ab-pr">
-            <h2 id="ab-pr">Our promise to students</h2>
+            <h2 id="ab-pr">{promisesBlk?.title || 'Our promise to students'}</h2>
             <ul>
-              {PROMISES.map((item) => (
+              {promises.map((item) => (
                 <li key={item.title}>
                   <span className="ab-tick">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -171,7 +233,7 @@ export function AboutPage() {
 
       <section className="ab-stats ab-wrap" aria-label="A few facts about our university">
         <div className="ab-sgrid">
-          {STATS.map((stat) => (
+          {stats.map((stat) => (
             <StatCounter key={stat.label} {...stat} />
           ))}
         </div>
@@ -179,7 +241,7 @@ export function AboutPage() {
 
       <section className="ab-s ab-wrap" id="mission" aria-labelledby="ab-mv">
         <div className="ab-head">
-          <h2 id="ab-mv">A college built around its students</h2>
+          <h2 id="ab-mv">{mvBlk?.title || 'A college built around its students'}</h2>
           <p>Information and resources about Our College, in one place for students, parents and staff.</p>
         </div>
         <div className="ab-two">
@@ -191,10 +253,9 @@ export function AboutPage() {
                 <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
               </svg>
             </div>
-            <h3>Our mission</h3>
+            <h3>{mvCards[0]?.title || 'Our mission'}</h3>
             <p>
-              To deliver excellent, inclusive education that prepares students to succeed in their careers and serve
-              their communities.
+              {mvCards[0]?.text || 'To deliver excellent, inclusive education that prepares students to succeed in their careers and serve their communities.'}
             </p>
           </div>
 
@@ -205,9 +266,9 @@ export function AboutPage() {
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </div>
-            <h3>Our vision</h3>
+            <h3>{mvCards[1]?.title || 'Our vision'}</h3>
             <p>
-              To be a college where every student grows in knowledge, character and confidence, and leaves ready to lead.
+              {mvCards[1]?.text || 'To be a college where every student grows in knowledge, character and confidence, and leaves ready to lead.'}
             </p>
           </div>
         </div>
@@ -215,11 +276,11 @@ export function AboutPage() {
 
       <section className="ab-s ab-wrap" aria-labelledby="ab-vl">
         <div className="ab-head">
-          <h2 id="ab-vl">What we stand for</h2>
+          <h2 id="ab-vl">{pillarsBlk?.title || 'What we stand for'}</h2>
           <p>Three principles guide everything we teach and do.</p>
         </div>
         <div className="ab-three">
-          {PILLARS.map((pillar) => (
+          {pillars.map((pillar) => (
             <div className="ab-card" key={pillar.title}>
               <div className="ab-pi">{pillar.icon}</div>
               <h3>{pillar.title}</h3>
@@ -232,8 +293,8 @@ export function AboutPage() {
       <section className="ab-cta ab-wrap" id="apply" aria-labelledby="ab-ct">
         <div className="ab-cbox">
           <div>
-            <h2 id="ab-ct">Ready to join Our College?</h2>
-            <p>Admissions are open. Talk to our team about programmes, fees and the next steps.</p>
+            <h2 id="ab-ct">{ctaBlk?.title || 'Ready to join Our College?'}</h2>
+            <p>{ctaBlk?.subtitle || 'Admissions are open. Talk to our team about programmes, fees and the next steps.'}</p>
           </div>
           <div className="ab-btns">
             <Link className="ab-btn ab-btn-w" to="/admission/ug">

@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';import '../styles/home-redesign.css';
+import {useEffect,useMemo,useState} from 'react';import {Link,useLocation,useNavigate,useParams} from 'react-router-dom';import {ArrowRight,BookOpen,CalendarDays,ClipboardList,GraduationCap,Library,Users,Bell,Search,Download,Building2,FlaskConical,Globe2,Images,MapPin,Mail,Phone,Target,Eye} from 'lucide-react';import {notices,departments} from '../data/notices';import {ShareButton} from '../components/ShareButton';import {parsePageContent} from '../types/pageBlocks';import {getActiveTenantSlug} from '../utils/tenant';import type {CmsDocument} from '../types';import '../styles/home-redesign.css';
 import '../styles/administration.css';
 import '../styles/academics.css';
 import '../styles/admission.css';
@@ -18,17 +18,46 @@ const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 const campus='https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85';const heroImages=[campus,'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85','https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=1800&q=85'];
 const quick=[{name:'Admissions',to:'/admission/ug',icon:GraduationCap},{name:'Academic Calendar',to:'/academics/calendar',icon:CalendarDays},{name:'Examination',to:'/examination',icon:ClipboardList},{name:'Library',to:'/library',icon:Library},{name:'Student Login',to:'/examination/student-login',icon:Users},{name:'Notices',to:'/notices',icon:Bell}];
 export function Home(){
+  const navigate=useNavigate();
   const [liveNotices,setLiveNotices]=useState<any[]>(notices);
   const [liveDepts,setLiveDepts]=useState<any[]>(departments);
   const [homePage,setHomePage]=useState<any>(null);
+  const [homeUnpublished,setHomeUnpublished]=useState(false);
   useEffect(()=>{
     const loadHome=()=>{
       const tenant=getActiveTenantSlug();
       const headers={'X-Tenant-Slug':tenant};
+      setHomeUnpublished(false);
       fetch(`${API}/pages/home/`,{headers,cache:'no-store'})
-        .then(r=>r.ok?r.json():null)
-        .then(d=>{
-          if(d&&d.is_published!==false){setHomePage(d);return;}
+        .then(async r=>{const d=await r.json().catch(()=>null);return {ok:r.ok,d};})
+        .then(async ({ok,d})=>{
+          if(ok&&d&&d.is_published!==false){setHomePage(d);return;}
+          if(!ok&&d?.unpublished){
+            setHomePage(null);
+            try{
+              const [secRes,pgRes]=await Promise.all([
+                fetch(`${API}/menu-sections/`,{headers,cache:'no-store'}),
+                fetch(`${API}/pages/`,{headers,cache:'no-store'})
+              ]);
+              const secJson=secRes.ok?await secRes.json():[];
+              const pgJson=pgRes.ok?await pgRes.json():[];
+              const secs=(Array.isArray(secJson)?secJson:(secJson?.results||[]))
+                .filter((s:any)=>s.is_active!==false&&s.slug!=='home')
+                .sort((a:any,b:any)=>(a.sort_order||0)-(b.sort_order||0));
+              const pgs=Array.isArray(pgJson)?pgJson:(pgJson?.results||[]);
+              const firstSec=secs[0];
+              if(firstSec){
+                const secPages=pgs.filter((p:any)=>p.section===firstSec.slug&&p.is_published!==false);
+                const direct=secPages.find((p:any)=>p.show_in_dropdown===false);
+                const firstDrop=secPages.find((p:any)=>p.show_in_dropdown!==false);
+                const target=firstSec.link&&firstSec.link!=='/'?firstSec.link:(direct?`/${firstSec.slug}/${direct.slug}`:firstDrop?`/${firstSec.slug}/${firstDrop.slug}`:`/${firstSec.slug}`);
+                navigate(target,{replace:true});
+                return;
+              }
+            }catch{}
+            setHomeUnpublished(true);
+            return;
+          }
           return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
             const arr=Array.isArray(list)?list:(list?.results||[]);
             const found=arr.find((p:any)=>p.section==='home'&&p.is_published!==false);
@@ -67,6 +96,9 @@ export function Home(){
   const quickItems=quickBlk?.cards?.length?quickBlk.cards.map((c,i)=>({name:c.title,to:c.text||quick[i]?.to||'/',icon:quick[i]?.icon||GraduationCap})):quick;
   const galleryImgs=galleryBlk?.cards?.length?galleryBlk.cards:[{title:'Students studying together',image:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80'},{title:'Students on campus',image:'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=80'},{title:'College students',image:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=700&q=80'}];
   const extraBlocks=blocks.filter(b=>!usedIds.has(b.id));
+  if(homeUnpublished){
+    return <div className="container inner-page"><div className="content-card" style={{textAlign:'center',padding:'56px 24px'}}><h2>Page Currently Unpublished</h2><p>This page has been hidden by the college administrator.</p></div></div>;
+  }
   return <div className="hx">
     <section className="hx-hero">
       <div className="hx-wrap hx-hero-grid">
@@ -169,15 +201,18 @@ export function GenericPage(){
   const rawSlug=decodeURIComponent(path[path.length-1]||'overview');
   const slug=(rawSlug==='overview'&&path[0]&&path[0]!=='about')?`${path[0]}-overview`:(['administration','academics','admission','examination'].includes(path[0])&&path.length===1)?`${path[0]}-overview`:rawSlug;
   const [apiPage,setApiPage]=useState<{title:string;content:string;meta_description?:string}|null>(null);
+  const [pageUnpublished,setPageUnpublished]=useState(false);
   useEffect(()=>{
     setApiPage(null);
+    setPageUnpublished(false);
     const loadPage=()=>{
       const tenantSlug=getActiveTenantSlug();
       const headers={'X-Tenant-Slug':tenantSlug};
       fetch(`${API}/pages/${encodeURIComponent(slug)}/`,{headers,cache:'no-store'})
-        .then(r=>r.ok?r.json():null)
-        .then(data=>{
-          if(data&&data.title){setApiPage(data);return;}
+        .then(async r=>{const d=await r.json().catch(()=>null);return {ok:r.ok,d};})
+        .then(({ok,d:data})=>{
+          if(ok&&data&&data.title){setApiPage(data);return;}
+          if(!ok&&data?.unpublished){setPageUnpublished(true);return;}
           return fetch(`${API}/pages/`,{headers,cache:'no-store'}).then(r=>r.ok?r.json():null).then(list=>{
             const arr=Array.isArray(list)?list:(list?.results||[]);
             const match=arr.find((p:any)=>p.slug===slug||p.slug===rawSlug||((rawSlug==='overview'||path.length===1)&&p.section===path[0]&&p.show_in_dropdown===false)||((rawSlug==='overview'||path.length===1)&&p.section===path[0]));
@@ -224,6 +259,9 @@ export function GenericPage(){
   const isDept=loc.pathname.includes('/departments');
   const isVisionMission=slug==='vision-mission'||slug==='vision';
   const dept=departments.find(d=>d.id===params.id||d.id===slug);
+  if(pageUnpublished){
+    return <div className="container inner-page"><Breadcrumb/><div className="content-card" style={{textAlign:'center',padding:'56px 24px'}}><h2>Page Currently Unpublished</h2><p>This page has been hidden by the college administrator.</p></div></div>;
+  }
   return <div className="container inner-page full-bleed-page"><Breadcrumb/><div className="page-heading"><span>OUR COLLEGE</span><h1>{dept?.name||title}</h1><p>{apiPage?.meta_description||'Explore information, resources and opportunities at Our College.'}</p></div>{isDept?<div className="content-card"><h2>{dept?.name||'Faculties and Departments'}</h2><p>{dept?`${dept.name} is part of ${dept.faculty}. The department offers a supportive academic environment with a focus on teaching, learning and research.`:'Explore our academic departments and discover programmes across the faculties.'}</p>{dept?<><h3>Programmes offered</h3><ul>{dept.programmes.map(p=><li key={p}>{p}</li>)}</ul></>:<div className="department-grid">{departments.map(d=><Link className="department-card" to={`/academics/departments/${d.id}`} key={d.id}><small>{d.faculty}</small><h3>{d.name}</h3><span>View details <ArrowRight size={15}/></span></Link>)}</div>}</div>:isVisionMission?<section className="vm"><div className="vm-head"><h2>{title}</h2><p>{apiPage?.meta_description||'Our guiding principles, purpose, and commitment to academic excellence.'}</p></div><div className="vm-grid">{designed&&designed.blocks.length>0?designed.blocks.map(blk=>{
     if(blk.type==='list'){const isMission=/mission/i.test(blk.title||'');return <div className="vm-card" key={blk.id}><div className="vm-icon">{isMission?<Target/>:<Eye/>}</div>{blk.title&&<h3>{blk.title}</h3>}<ul>{(blk.items||[]).filter(Boolean).map((it,i)=><li key={i}>{it}</li>)}</ul></div>;}
     if(blk.type==='text'){return <div className="vm-card" key={blk.id}><div className="vm-icon"><Eye/></div>{blk.title&&<h3>{blk.title}</h3>}<p>{blk.text}</p></div>;}

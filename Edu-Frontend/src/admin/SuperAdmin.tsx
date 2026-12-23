@@ -4,6 +4,7 @@ import Admin, { configs, type ActionPerm, type Resource } from './Admin';
 import AdminCharts from './AdminCharts';
 import AdminProfileMenu from './AdminProfileMenu';
 import './admin.css';
+import './super-admin.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
 
@@ -106,6 +107,7 @@ export default function SuperAdmin() {
       const d = await r.json();
       if (!r.ok) throw new Error(d.detail || 'Invalid super admin credentials');
       localStorage.setItem('platform_super_token', d.access);
+      if (d.refresh) localStorage.setItem('platform_super_refresh_token', d.refresh);
       setToken(d.access);
     } catch (err: any) {
       setError(err.message);
@@ -447,7 +449,7 @@ export default function SuperAdmin() {
 
   if (!token) {
     return (
-      <div className={`admin-login ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
+      <div className={`admin-login super-admin-login ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`} data-theme={theme}>
         <form onSubmit={login} className="login-card">
           <div className="admin-mark">SA</div>
           <p className="eyebrow">PLATFORM CONTROL PLANE</p>
@@ -464,7 +466,7 @@ export default function SuperAdmin() {
   }
 
   return (
-    <div className={`admin-shell ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`}>
+    <div className={`admin-shell super-admin-shell ${theme === 'dark' ? 'admin-theme-dark' : 'admin-theme-light'}`} data-theme={theme}>
       <aside className="admin-sidebar">
         <div className="admin-brand">
           <div className="admin-mark">SA</div>
@@ -479,7 +481,7 @@ export default function SuperAdmin() {
         </button>
 
         <div className="side-caption" style={{ marginTop: 10 }}>MASTER COLLEGE BASE ({masterSlug})</div>
-        {(Object.keys(configs) as Resource[]).map((k) => {
+        {(Object.keys(configs) as Resource[]).filter((k) => k !== 'menu-sections').map((k) => {
           const I = configs[k].icon;
           return (
             <button key={k} className={`side-link ${viewMode === k ? 'active' : ''}`} onClick={() => setViewMode(k)}>
@@ -604,37 +606,41 @@ export default function SuperAdmin() {
                   {tenants.map((t) => {
                     const resCount = Array.isArray(t.permissions?.resources) ? t.permissions.resources.length : modules.length;
                     const secCount = Array.isArray(t.permissions?.sections) ? t.permissions.sections.length : sections.length;
+                    const pct = modules.length ? Math.round((resCount / modules.length) * 100) : 100;
+                    const isMaster = t.slug === masterSlug;
                     return (
                       <tr key={t.id}>
                         <td data-label="College">
                           <b>{t.name}</b>
+                          {isMaster && <span className="sa-master-tag">MASTER</span>}
                           <small>slug: {t.slug}{t.domain ? ` · ${t.domain}` : ''} · /{t.slug}/</small>
                         </td>
                         <td data-label="Database"><small>{t.database_name}</small></td>
                         <td data-label="Admin Login">
-                          <span className="published-tag">{t.admin_usernames?.length ? t.admin_usernames.join(', ') : 'No admin set'}</span>
+                          <span className={`published-tag${t.admin_usernames?.length ? '' : ' is-warn'}`}>{t.admin_usernames?.length ? t.admin_usernames.join(', ') : 'No admin set'}</span>
                         </td>
                         <td data-label="RBAC Permissions">
                           <small>{resCount}/{modules.length} modules · {secCount}/{sections.length} sections</small>
+                          <div className="sa-bar"><i style={{ width: `${pct}%` }} /></div>
                         </td>
                         <td className="row-actions" data-label="Actions">
-                          <button type="button" onClick={() => setPreviewTenant(t)} title="View College Website" style={{ background: '#e0f2fe', color: '#0369a1', display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', fontWeight: 700, fontSize: 11 }}>
-                            <Eye size={14} /> View
+                          <button type="button" className="sa-btn-sm" onClick={() => setPreviewTenant(t)} title="View College Website">
+                            <Eye size={13} /> View
                           </button>
-                          <button type="button" onClick={() => openPermissions(t)} title="Assign CRUD RBAC Permissions" style={{ background: '#fef3c7', color: '#92400e', display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', fontWeight: 700, fontSize: 11 }}>
-                            <Shield size={14} /> RBAC
+                          <button type="button" className="sa-btn-sm" onClick={() => openPermissions(t)} title="Assign CRUD RBAC Permissions">
+                            <Shield size={13} /> RBAC
                           </button>
-                          {t.slug !== masterSlug && (
-                            <button type="button" onClick={() => syncFromMaster(t)} title="Sync New Items from Master Format">
-                              <Copy size={14} />
+                          {!isMaster && (
+                            <button type="button" className="sa-btn-sm" onClick={() => syncFromMaster(t)} title="Sync New Items from Master Format">
+                              <Copy size={13} /> Sync
                             </button>
                           )}
-                          <button type="button" onClick={() => { setAdminTarget(t); setAdminForm({ username: t.admin_usernames?.[0] || '', email: '', password: '' }); }} title="Set Admin Username & Password">
-                            <KeyRound size={15} />
+                          <button type="button" className="sa-btn-sm" onClick={() => { setAdminTarget(t); setAdminForm({ username: t.admin_usernames?.[0] || '', email: '', password: '' }); }} title="Set Admin Username & Password">
+                            <KeyRound size={13} /> Admin
                           </button>
-                          {t.slug !== masterSlug && (
-                            <button type="button" onClick={() => deleteCollege(t)} title="Delete College & Database" style={{ color: '#b33b3b' }}>
-                              <Trash2 size={15} />
+                          {!isMaster && (
+                            <button type="button" className="sa-btn-sm danger" onClick={() => deleteCollege(t)} title="Delete College & Database">
+                              <Trash2 size={13} /> Delete
                             </button>
                           )}
                         </td>

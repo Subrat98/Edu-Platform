@@ -50,6 +50,6 @@ CORS_ALLOW_HEADERS = (
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS=os.getenv('CORS_ALLOWED_ORIGINS','http://localhost:5173,http://127.0.0.1:5173').split(',')
 REST_FRAMEWORK={'DEFAULT_AUTHENTICATION_CLASSES':('tenants.auth.TenantOrLmsJWTAuthentication',),'DEFAULT_PERMISSION_CLASSES':('tenants.permissions.TenantStaffOrPublicRead',),'DEFAULT_PAGINATION_CLASS':'rest_framework.pagination.PageNumberPagination','PAGE_SIZE':10}
-SIMPLE_JWT={'ACCESS_TOKEN_LIFETIME':timedelta(minutes=30),'REFRESH_TOKEN_LIFETIME':timedelta(days=1)}
+SIMPLE_JWT={'ACCESS_TOKEN_LIFETIME':timedelta(hours=12),'REFRESH_TOKEN_LIFETIME':timedelta(days=7)}
 JWT_REFRESH_COOKIE_NAME = 'lms_refresh_token'
 JWT_REFRESH_COOKIE_PATH = '/api/lms/auth/'

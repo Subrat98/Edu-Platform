@@ -81,6 +81,16 @@ class Command(BaseCommand):
                         else:
                             record[field.name] = getattr(item, field.name)
                     items.append(record)
+                if key == 'page':
+                    sec_order = {
+                        s.slug: (s.sort_order or 0, s.title or '', idx)
+                        for idx, s in enumerate(MenuSection.objects.using(alias).order_by('sort_order', 'title', 'id'))
+                    }
+                    items.sort(key=lambda rec: (
+                        (9999, '', 9999) if rec.get('slug') == 'site-branding' else sec_order.get(rec.get('section') or '', (9998, '', 9998)),
+                        0 if rec.get('show_in_dropdown') is False else 1,
+                        str(rec.get('title') or ''),
+                    ))
                 data[key] = items
 
             with open(output_path, 'w', encoding='utf-8') as f:

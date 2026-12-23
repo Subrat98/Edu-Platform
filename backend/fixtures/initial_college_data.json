@@ -14,151 +14,7 @@
       "slug": "about",
       "section": "about",
       "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"About Us\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to about us.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Academics",
-      "slug": "academics",
-      "section": "academics",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Academics\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to academics.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Admission",
-      "slug": "admission",
-      "section": "admission",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Admission\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to admission.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Examination",
-      "slug": "examination",
-      "section": "examination",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Examination\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to examination.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "NAAC",
-      "slug": "naac",
-      "section": "naac",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"NAAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to naac.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "IQAC",
-      "slug": "iqac",
-      "section": "iqac",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"IQAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to iqac.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "R&D",
-      "slug": "research",
-      "section": "research",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"R&D\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to r&d.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Library",
-      "slug": "library",
-      "section": "library",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Library\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to library.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Alumni Cell",
-      "slug": "alumni",
-      "section": "alumni",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Alumni Cell\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to alumni cell.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "NIRF",
-      "slug": "nirf",
-      "section": "nirf",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"NIRF\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to nirf.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "OPAC",
-      "slug": "opac",
-      "section": "opac",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"OPAC\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to opac.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Hostel",
-      "slug": "hostel",
-      "section": "hostel",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Hostel\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to hostel.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "RTI",
-      "slug": "rti",
-      "section": "rti",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"RTI\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to rti.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Facilities",
-      "slug": "facilities",
-      "section": "facilities",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Facilities\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to facilities.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Centralized Facilities",
-      "slug": "centralized-facilities",
-      "section": "centralized-facilities",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Centralized Facilities\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to centralized facilities.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Sports Council",
-      "slug": "sports",
-      "section": "sports",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Sports Council\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to sports council.\"}]}",
-      "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Samarth Portal",
-      "slug": "samarth-portal",
-      "section": "samarth-portal",
-      "show_in_dropdown": false,
-      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sec-head\",\"type\":\"heading\",\"title\":\"Samarth Portal\"},{\"id\":\"sec-text\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to samarth portal.\"}]}",
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"ab-hero\",\"type\":\"hero\",\"title\":\"Learning that shapes the whole student\",\"subtitle\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.\",\"image\":\"\",\"buttonText\":\"Our mission\",\"link\":\"#mission\"},{\"id\":\"ab-promises\",\"type\":\"cards\",\"title\":\"Our promise to students\",\"cards\":[{\"title\":\"Academic excellence\",\"text\":\"Strong teaching and results you can rely on.\"},{\"title\":\"Inclusive learning\",\"text\":\"A campus where everyone belongs.\"},{\"title\":\"Holistic development\",\"text\":\"Growth in the classroom and beyond.\"}]},{\"id\":\"ab-stats\",\"type\":\"stats\",\"stats\":[{\"value\":\"94%\",\"label\":\"Succeeded students\"},{\"value\":\"126\",\"label\":\"Current teachers\"},{\"value\":\"2,345+\",\"label\":\"New students\"},{\"value\":\"32\",\"label\":\"Awards\"}]},{\"id\":\"ab-mv\",\"type\":\"cards\",\"title\":\"A college built around its students\",\"cards\":[{\"title\":\"Our mission\",\"text\":\"To deliver excellent, inclusive education that prepares students to succeed in their careers and serve their communities.\"},{\"title\":\"Our vision\",\"text\":\"To be a college where every student grows in knowledge, character and confidence, and leaves ready to lead.\"}]},{\"id\":\"ab-pillars\",\"type\":\"cards\",\"title\":\"What we stand for\",\"cards\":[{\"title\":\"Academic excellence\",\"text\":\"Rigorous teaching and committed faculty, with a focus on results that last beyond graduation.\"},{\"title\":\"Inclusive learning\",\"text\":\"A welcoming community where students from every background are supported to learn and succeed.\"},{\"title\":\"Holistic development\",\"text\":\"Sports, arts, leadership and service sit alongside the classroom, so students grow in every way.\"}]},{\"id\":\"ab-cta\",\"type\":\"quote\",\"title\":\"Ready to join Our College?\",\"subtitle\":\"Admissions are open. Talk to our team about programmes, fees and the next steps.\"}]}",
       "meta_description": "",
       "is_published": true
     },
@@ -172,21 +28,156 @@
       "is_published": true
     },
     {
+      "title": "Academics",
+      "slug": "academics",
+      "section": "academics",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"a1\",\"type\":\"hero\",\"title\":\"Academics at Our College\",\"subtitle\":\"Programmes, departments and learning support designed to help every student succeed.\",\"image\":\"\",\"buttonText\":\"Explore Departments\",\"link\":\"/academics/departments\"},{\"id\":\"a3\",\"type\":\"stats\",\"stats\":[{\"value\":\"5,000+\",\"label\":\"Students\"},{\"value\":\"120+\",\"label\":\"Faculty\"},{\"value\":\"18\",\"label\":\"Departments\"},{\"value\":\"50 Years\",\"label\":\"of Excellence\"}]},{\"id\":\"a4\",\"type\":\"heading\",\"title\":\"Academic Overview\"},{\"id\":\"a5\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. Our departments offer a supportive environment with a strong focus on teaching, learning and research, backed by a central library, an examination portal and dedicated student support.\"},{\"id\":\"a6\",\"type\":\"cards\",\"title\":\"Programmes & Levels\",\"cards\":[{\"title\":\"Undergraduate (UG)\",\"text\":\"Foundation programmes that build subject knowledge, critical thinking and practical skills across the faculties.\"},{\"title\":\"Postgraduate (PG)\",\"text\":\"Advanced study with deeper specialisation, seminars and project work in your chosen discipline.\"},{\"title\":\"Doctoral (PhD)\",\"text\":\"Supervised research programmes for scholars who want to contribute original work to their field.\"},{\"title\":\"Research & Innovation\",\"text\":\"Departments and faculty encourage inquiry, publications and collaboration beyond the classroom.\"}]},{\"id\":\"a2\",\"type\":\"quote\",\"title\":\"Knowledge, character and curiosity.\",\"subtitle\":\"Our academic approach\"},{\"id\":\"a7\",\"type\":\"list\",\"title\":\"Academic Highlights\",\"items\":[\"Semester-based curriculum with internal assessment\",\"Experienced faculty across 18 departments\",\"Central library with books, journals and N-LIST e-resources\",\"Online examination portal for admit cards and results\",\"Academic calendar published every session\"]},{\"id\":\"a8\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"Academic Calendar\",\"Faculties and Departments\",\"Examination and Results\",\"Central Library\",\"Latest Notices\"]},{\"id\":\"a9\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Admission",
+      "slug": "admission",
+      "section": "admission",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"d1\",\"type\":\"hero\",\"title\":\"Admissions at Our College\",\"subtitle\":\"Begin your journey with us. Find out how to apply, what you need, and where to get help.\",\"image\":\"\",\"buttonText\":\"Apply for UG Admission\",\"link\":\"/admission/ug\"},{\"id\":\"d2\",\"type\":\"heading\",\"title\":\"Admission Overview\"},{\"id\":\"d3\",\"type\":\"text\",\"text\":\"Our College welcomes students from every background who are ready to learn, grow and contribute. Admission notices, eligibility details, important dates and downloadable forms are published through the college notice board, so please check it regularly during the admission period.\"},{\"id\":\"d4\",\"type\":\"cards\",\"title\":\"How to Apply\",\"cards\":[{\"title\":\"Check the notice\",\"text\":\"Read the latest admission notice for eligibility, programmes, seats and important dates.\"},{\"title\":\"Fill in the application\",\"text\":\"Complete the application form with accurate personal and academic details.\"},{\"title\":\"Submit your documents\",\"text\":\"Upload or submit the required documents and verify them against the checklist.\"},{\"title\":\"Confirm your admission\",\"text\":\"Complete the fee payment and verification steps to confirm your seat.\"}]},{\"id\":\"d5\",\"type\":\"quote\",\"title\":\"Your journey begins here.\",\"subtitle\":\"Admissions open to all eligible candidates\"},{\"id\":\"d6\",\"type\":\"list\",\"title\":\"Documents Checklist\",\"items\":[\"Previous qualification mark sheet and certificate\",\"Proof of identity\",\"Recent passport-size photographs\",\"Transfer or migration certificate, if applicable\",\"Any other document mentioned in the admission notice\"]},{\"id\":\"d7\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"UG Admission\",\"PG Admission\",\"PhD Admission\",\"Admission Notices\",\"Contact Admission Cell\"]},{\"id\":\"d8\",\"type\":\"button\",\"buttonText\":\"View admission notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Examination",
+      "slug": "examination",
+      "section": "examination",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"e1\",\"type\":\"hero\",\"title\":\"Examination at Our College\",\"subtitle\":\"Schedules, admit cards, internal assessment and results, all in one place.\",\"image\":\"\",\"buttonText\":\"Student Login\",\"link\":\"/examination/student-login\"},{\"id\":\"e2\",\"type\":\"heading\",\"title\":\"Examination Overview\"},{\"id\":\"e3\",\"type\":\"text\",\"text\":\"The Examination Section conducts examinations and evaluation in a fair, transparent and timely manner. Routines, circulars, forms and results are published through the college notice board and the examination portal, so students are encouraged to check both regularly.\"},{\"id\":\"e4\",\"type\":\"cards\",\"title\":\"Examination Process\",\"cards\":[{\"title\":\"Check the schedule\",\"text\":\"Read the examination notice and routine for dates, papers and centres.\"},{\"title\":\"Submit forms and download admit card\",\"text\":\"Complete the examination form and download your admit card from the portal.\"},{\"title\":\"Appear for the examination\",\"text\":\"Carry your admit card and a valid ID, and follow the examination rules.\"},{\"title\":\"View your results\",\"text\":\"Check internal assessment and semester results on the student portal once published.\"}]},{\"id\":\"e5\",\"type\":\"quote\",\"title\":\"Fair, transparent and timely.\",\"subtitle\":\"Our examination commitment\"},{\"id\":\"e6\",\"type\":\"list\",\"title\":\"Student Services\",\"items\":[\"Download admit cards and examination forms\",\"View internal assessment marks\",\"View semester results\",\"Access library and academic portal services\",\"Read examination notifications\"]},{\"id\":\"e7\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"Student Login\",\"Online Exams and Results\",\"Examination Rules\",\"Examination Notifications\",\"Download Forms\"]},{\"id\":\"e8\",\"type\":\"button\",\"buttonText\":\"View exam notifications\",\"link\":\"/examination/notifications\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "NAAC",
+      "slug": "naac",
+      "section": "naac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"n1\",\"type\":\"hero\",\"title\":\"NAAC Accreditation\",\"subtitle\":\"Our commitment to quality, accountability and continuous improvement in higher education.\",\"image\":\"\",\"buttonText\":\"Visit IQAC\",\"link\":\"/iqac\"},{\"id\":\"n2\",\"type\":\"heading\",\"title\":\"About NAAC\"},{\"id\":\"n3\",\"type\":\"text\",\"text\":\"The National Assessment and Accreditation Council (NAAC) assesses and accredits higher education institutions in India. Our College takes part in this process to review its strengths, identify areas for growth and keep improving the learning experience for every student. Reports, certificates and data related to accreditation are published on this page.\"},{\"id\":\"n4\",\"type\":\"cards\",\"title\":\"The Seven NAAC Criteria\",\"cards\":[{\"title\":\"Curricular Aspects\",\"text\":\"Curriculum design, development and enrichment, with feedback from stakeholders.\"},{\"title\":\"Teaching-Learning and Evaluation\",\"text\":\"Student enrolment, teaching methods, faculty quality and evaluation processes.\"},{\"title\":\"Research, Innovations and Extension\",\"text\":\"Research promotion, publications, consultancy and community outreach.\"},{\"title\":\"Infrastructure and Learning Resources\",\"text\":\"Physical facilities, library, IT infrastructure and their upkeep.\"},{\"title\":\"Student Support and Progression\",\"text\":\"Scholarships, mentoring, placement support and student progression.\"},{\"title\":\"Governance, Leadership and Management\",\"text\":\"Vision, strategic planning, institutional leadership and financial management.\"},{\"title\":\"Institutional Values and Best Practices\",\"text\":\"Inclusivity, environmental awareness, ethics and distinctive practices.\"}]},{\"id\":\"n5\",\"type\":\"quote\",\"title\":\"Quality is a continuous journey.\",\"subtitle\":\"Our approach to accreditation\"},{\"id\":\"n6\",\"type\":\"list\",\"title\":\"Why Accreditation Matters\",\"items\":[\"Benchmarks the quality of teaching and learning\",\"Encourages regular self-review and improvement\",\"Builds trust with students, parents and employers\",\"Supports institutional recognition and development\"]},{\"id\":\"n7\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"IQAC\",\"Annual Quality Assurance Report (AQAR)\",\"Self Study Report (SSR)\",\"Latest Notices\",\"Contact IQAC\"]},{\"id\":\"n8\",\"type\":\"documents\",\"title\":\"NAAC Documents\",\"documentsCategory\":\"naac\"},{\"id\":\"n9\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "IQAC",
+      "slug": "iqac",
+      "section": "iqac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"q1\",\"type\":\"hero\",\"title\":\"Internal Quality Assurance Cell\",\"subtitle\":\"Building a culture of quality, accountability and continuous improvement across the college.\",\"image\":\"\",\"buttonText\":\"About NAAC\",\"link\":\"/naac\"},{\"id\":\"q2\",\"type\":\"heading\",\"title\":\"About IQAC\"},{\"id\":\"q3\",\"type\":\"text\",\"text\":\"The Internal Quality Assurance Cell (IQAC) is the college's body for planning, monitoring and improving the quality of academic and administrative work. It works with faculty, staff, students and management to set quality benchmarks, review progress and prepare the reports required for accreditation.\"},{\"id\":\"q4\",\"type\":\"cards\",\"title\":\"Core Functions\",\"cards\":[{\"title\":\"Quality Benchmarks\",\"text\":\"Develops and applies benchmarks for academic and administrative performance.\"},{\"title\":\"Monitoring and Review\",\"text\":\"Reviews teaching, learning and evaluation processes and recommends improvements.\"},{\"title\":\"Learning Resources\",\"text\":\"Promotes the best use of facilities, technology and learning resources for students.\"},{\"title\":\"Reporting and Documentation\",\"text\":\"Prepares the Annual Quality Assurance Report (AQAR) and maintains quality records.\"}]},{\"id\":\"q5\",\"type\":\"quote\",\"title\":\"Improving quality, every year.\",\"subtitle\":\"The IQAC commitment\"},{\"id\":\"q6\",\"type\":\"list\",\"title\":\"IQAC Composition\",\"items\":[\"Chairperson: the head of the institution\",\"Senior teachers and faculty representatives\",\"Representative of the management\",\"Administrative officers\",\"Representatives of students, alumni and employers\",\"IQAC Coordinator\"]},{\"id\":\"q7\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"NAAC Accreditation\",\"Annual Quality Assurance Report (AQAR)\",\"Minutes of IQAC Meetings\",\"Best Practices\",\"Latest Notices\"]},{\"id\":\"q8\",\"type\":\"documents\",\"title\":\"IQAC Documents\",\"documentsCategory\":\"iqac\"},{\"id\":\"q9\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "R&D",
+      "slug": "research",
+      "section": "research",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"r1\",\"type\":\"hero\",\"title\":\"Research & Development\",\"subtitle\":\"Encouraging curiosity, innovation and original work among our faculty and students.\",\"image\":\"\",\"buttonText\":\"Explore Departments\",\"link\":\"/academics/departments\"},{\"id\":\"r2\",\"type\":\"heading\",\"title\":\"About R&D\"},{\"id\":\"r3\",\"type\":\"text\",\"text\":\"Research and development is a core part of academic life at Our College. Faculty members and students are encouraged to ask questions, test ideas and share their findings through projects, publications and collaboration. This section brings together our research policies, publications and support services.\"},{\"id\":\"r4\",\"type\":\"cards\",\"title\":\"Focus Areas\",\"cards\":[{\"title\":\"Faculty Research\",\"text\":\"Ongoing research by faculty across departments, supported by guidance and academic resources.\"},{\"title\":\"Student Projects\",\"text\":\"Project work, dissertations and innovation activities that build research skills early.\"},{\"title\":\"Publications and Patents\",\"text\":\"Papers, books, conference presentations and intellectual property from our community.\"},{\"title\":\"Collaboration and Funding\",\"text\":\"Partnerships with institutions and agencies, and support for research grants.\"}]},{\"id\":\"r5\",\"type\":\"quote\",\"title\":\"Curiosity drives discovery.\",\"subtitle\":\"Our research spirit\"},{\"id\":\"r6\",\"type\":\"list\",\"title\":\"Research Support\",\"items\":[\"Central library with journals and N-LIST e-resources\",\"Laboratories and departmental facilities\",\"Guidance from faculty supervisors\",\"Research ethics and academic integrity guidelines\"]},{\"id\":\"r7\",\"type\":\"list\",\"title\":\"Quick Links\",\"items\":[\"Research Publications\",\"PhD Admission\",\"Central Library\",\"Faculties and Departments\",\"Latest Notices\"]},{\"id\":\"r8\",\"type\":\"documents\",\"title\":\"Research Documents\",\"documentsCategory\":\"research\"},{\"id\":\"r9\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Library",
+      "slug": "library",
+      "section": "library",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"lib1\",\"type\":\"hero\",\"title\":\"Central Library Portal\",\"subtitle\":\"Access the book catalogue, issue & return circulation, member accounts, and digital e-resources for Our College.\",\"image\":\"\",\"buttonText\":\"Login\",\"link\":\"/lms/login\"},{\"id\":\"lib2\",\"type\":\"list\",\"title\":\"Library Login\",\"items\":[\"Search library books, journals & N-LIST e-resources\",\"View issued books, due dates, reservations & fine status\",\"Manage book catalogue, circulation & members (as permitted)\"]}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Alumni Cell",
+      "slug": "alumni",
+      "section": "alumni",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"al1\",\"type\":\"hero\",\"title\":\"Alumni Cell\",\"subtitle\":\"Keeping our graduates connected to the college and to each other.\",\"image\":\"\",\"buttonText\":\"Get in touch\",\"link\":\"/contact\"},{\"id\":\"al2\",\"type\":\"heading\",\"title\":\"About the Alumni Cell\"},{\"id\":\"al3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Alumni Cell keeps former students in touch with the college and with one another, and gives current students a way to learn from those who came before them.\"},{\"id\":\"al4\",\"type\":\"cards\",\"title\":\"What We Do\",\"cards\":[{\"title\":\"Stay Connected\",\"text\":\"A single place for alumni to update their details and hear from the college.\"},{\"title\":\"Mentoring\",\"text\":\"Alumni guiding current students on studies, careers and further education.\"},{\"title\":\"Events and Meets\",\"text\":\"Reunions, talks and interaction sessions announced through the notice board.\"},{\"title\":\"Giving Back\",\"text\":\"Ways for alumni to support the college and its students.\"}]},{\"id\":\"al5\",\"type\":\"timeline\",\"title\":\"How to Get Involved\",\"timeline\":[{\"year\":\"01\",\"title\":\"Register\",\"text\":\"Share your details with the Alumni Cell.\"},{\"year\":\"02\",\"title\":\"Connect\",\"text\":\"Receive updates and invitations to events.\"},{\"year\":\"03\",\"title\":\"Contribute\",\"text\":\"Mentor, speak or support in a way that suits you.\"}]},{\"id\":\"al6\",\"type\":\"list\",\"title\":\"Alumni Services\",\"items\":[\"Alumni registration and records\",\"Certificates and document requests through the college office\",\"Invitations to college events\",\"Access to the Central Library as permitted\"]},{\"id\":\"al7\",\"type\":\"button\",\"buttonText\":\"Contact the Alumni Cell\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "NIRF",
+      "slug": "nirf",
+      "section": "nirf",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"nf1\",\"type\":\"hero\",\"title\":\"NIRF\",\"subtitle\":\"National Institutional Ranking Framework: our data, reports and submissions in one place.\",\"image\":\"\",\"buttonText\":\"View documents\",\"link\":\"#documents\"},{\"id\":\"nf2\",\"type\":\"heading\",\"title\":\"About NIRF\"},{\"id\":\"nf3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to NIRF, the framework used in India to rank higher education institutions.\"},{\"id\":\"nf4\",\"type\":\"list\",\"title\":\"The Five Parameters\",\"items\":[\"TLR - Teaching, Learning and Resources: Faculty, student strength, resources and teaching quality.\",\"RPP - Research and Professional Practice: Publications, patents, projects and professional practice.\",\"GO - Graduation Outcomes: Examination results, progression to higher studies and placement.\",\"OI - Outreach and Inclusivity: Diversity, access and support for all sections of students.\",\"PR - Perception: How the institution is seen by peers, employers and the public.\"]},{\"id\":\"nf5\",\"type\":\"documents\",\"title\":\"NIRF Documents\",\"documentsCategory\":\"nirf\"},{\"id\":\"nf6\",\"type\":\"button\",\"buttonText\":\"Browse latest notices\",\"link\":\"/notices\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Hostel",
+      "slug": "hostel",
+      "section": "hostel",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"hos1\",\"type\":\"hero\",\"title\":\"Hostel\",\"subtitle\":\"Browse hostel accommodation, amenities, room types, weekly mess menus, fee structures and admission-related notices.\",\"image\":\"\",\"buttonText\":\"Fee Structure\",\"link\":\"/hostel/fees\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "OPAC",
+      "slug": "opac",
+      "section": "opac",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"op1\",\"type\":\"hero\",\"title\":\"OPAC\",\"subtitle\":\"Online Public Access Catalogue: search the Central Library collection from anywhere.\",\"image\":\"\",\"buttonText\":\"Open Library LMS\",\"link\":\"/lms\"},{\"id\":\"op2\",\"type\":\"heading\",\"title\":\"About OPAC\"},{\"id\":\"op3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to OPAC, the online catalogue of the Central Library.\"},{\"id\":\"op4\",\"type\":\"cards\",\"title\":\"Search By\",\"cards\":[{\"title\":\"Title\",\"text\":\"Find a book when you know its name.\"},{\"title\":\"Author\",\"text\":\"Browse everything written by an author.\"},{\"title\":\"Subject\",\"text\":\"Explore books on a topic or course.\"},{\"title\":\"Keyword\",\"text\":\"Search across the catalogue record.\"}]},{\"id\":\"op5\",\"type\":\"timeline\",\"title\":\"How to Use OPAC\",\"timeline\":[{\"year\":\"01\",\"title\":\"Search\",\"text\":\"Enter a title, author, subject or keyword.\"},{\"year\":\"02\",\"title\":\"Check\",\"text\":\"See details and availability of the book.\"},{\"year\":\"03\",\"title\":\"Borrow\",\"text\":\"Visit the library or log in to manage your account.\"}]},{\"id\":\"op6\",\"type\":\"list\",\"title\":\"Library Services\",\"items\":[\"Search library books, journals and N-LIST e-resources\",\"View issued books, due dates, reservations and fine status\",\"Library notices and updates\"]},{\"id\":\"op7\",\"type\":\"button\",\"buttonText\":\"Library Login\",\"link\":\"/lms/login\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "RTI",
+      "slug": "rti",
+      "section": "rti",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"rt1\",\"type\":\"hero\",\"title\":\"Right to Information\",\"subtitle\":\"Information about how to request records from Our College under the RTI Act, 2005.\",\"image\":\"\",\"buttonText\":\"View RTI documents\",\"link\":\"#documents\"},{\"id\":\"rt2\",\"type\":\"heading\",\"title\":\"About RTI\"},{\"id\":\"rt3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to RTI, the Right to Information Act, 2005, which allows citizens to request information from public authorities.\"},{\"id\":\"rt4\",\"type\":\"cards\",\"title\":\"Key Roles\",\"cards\":[{\"title\":\"Public Information Officer\",\"text\":\"Receives RTI applications and provides the information requested.\"},{\"title\":\"First Appellate Authority\",\"text\":\"Hears appeals when an applicant is not satisfied with the reply.\"},{\"title\":\"Applicant\",\"text\":\"Any citizen who submits a request for information.\"}]},{\"id\":\"rt5\",\"type\":\"timeline\",\"title\":\"How to File an RTI Request\",\"timeline\":[{\"year\":\"Step 1\",\"title\":\"Write\",\"text\":\"State clearly the information you need.\"},{\"year\":\"Step 2\",\"title\":\"Submit\",\"text\":\"Send the application with the prescribed fee to the Public Information Officer.\"},{\"year\":\"Step 3\",\"title\":\"Receive\",\"text\":\"Get a reply within the time set by the Act.\"},{\"year\":\"Step 4\",\"title\":\"Appeal\",\"text\":\"If unsatisfied, appeal to the First Appellate Authority.\"}]},{\"id\":\"rt6\",\"type\":\"documents\",\"title\":\"RTI Documents\",\"documentsCategory\":\"rti\"},{\"id\":\"rt7\",\"type\":\"button\",\"buttonText\":\"Contact the college office\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Facilities",
+      "slug": "facilities",
+      "section": "facilities",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"fa1\",\"type\":\"hero\",\"title\":\"Campus Facilities\",\"subtitle\":\"The spaces and services that support learning and campus life at Our College.\",\"image\":\"\",\"buttonText\":\"Explore Hostel\",\"link\":\"/hostel\"},{\"id\":\"fa2\",\"type\":\"heading\",\"title\":\"About Our Facilities\"},{\"id\":\"fa3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to facilities.\"},{\"id\":\"fa4\",\"type\":\"cards\",\"title\":\"On Campus\",\"cards\":[{\"title\":\"Central Library\",\"text\":\"Books, journals and N-LIST e-resources for students and staff.\"},{\"title\":\"Hostel\",\"text\":\"Accommodation for students, with details on rooms, mess and fees.\"},{\"title\":\"Laboratories\",\"text\":\"Departmental labs for practical work and projects.\"},{\"title\":\"Computer Centre\",\"text\":\"Computing resources for coursework and research.\"},{\"title\":\"Sports and Games\",\"text\":\"Space and equipment for sports and fitness.\"},{\"title\":\"Canteen\",\"text\":\"A place on campus for meals and refreshments.\"}]},{\"id\":\"fa5\",\"type\":\"list\",\"title\":\"Good to Know\",\"items\":[\"Library services are available through the Central Library portal\",\"Hostel details, fees and notices are on the Hostel page\",\"Facility timings and rules are shared through college notices\"]},{\"id\":\"fa6\",\"type\":\"button\",\"buttonText\":\"Contact the college office\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Centralized Facilities",
+      "slug": "centralized-facilities",
+      "section": "centralized-facilities",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"cf1\",\"type\":\"hero\",\"title\":\"Centralized Facilities\",\"subtitle\":\"Shared resources that serve every department and student of Our College.\",\"image\":\"\",\"buttonText\":\"Open Central Library\",\"link\":\"/lms\"},{\"id\":\"cf2\",\"type\":\"heading\",\"title\":\"About Centralized Facilities\"},{\"id\":\"cf3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to centralized facilities, which are shared across departments rather than belonging to a single one.\"},{\"id\":\"cf4\",\"type\":\"cards\",\"title\":\"Shared Across Departments\",\"cards\":[{\"title\":\"Central Library\",\"text\":\"Books, journals and N-LIST e-resources open to every department.\"},{\"title\":\"Central Computer Facility\",\"text\":\"Shared computing resources for students and staff.\"},{\"title\":\"Seminar Hall\",\"text\":\"A common venue for lectures, seminars and college events.\"},{\"title\":\"Central Instrumentation\",\"text\":\"Shared equipment that departments use for practical and research work.\"},{\"title\":\"Language Lab\",\"text\":\"A common space for communication and language skills.\"},{\"title\":\"Common Room and Reading Area\",\"text\":\"Quiet shared spaces for study and discussion.\"}]},{\"id\":\"cf5\",\"type\":\"timeline\",\"title\":\"Using Central Facilities\",\"timeline\":[{\"year\":\"01\",\"title\":\"Check\",\"text\":\"Read the notice or rules for the facility.\"},{\"year\":\"02\",\"title\":\"Request\",\"text\":\"Ask the facility in-charge or your department for access.\"},{\"year\":\"03\",\"title\":\"Use\",\"text\":\"Follow the timings and guidelines shared by the college.\"}]},{\"id\":\"cf6\",\"type\":\"button\",\"buttonText\":\"Contact the college office\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Sports Council",
+      "slug": "sports",
+      "section": "sports",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sp1\",\"type\":\"hero\",\"title\":\"Sports Council\",\"subtitle\":\"Building teamwork, fitness and sportsmanship across Our College.\",\"image\":\"\",\"buttonText\":\"See notices\",\"link\":\"/notices\"},{\"id\":\"sp2\",\"type\":\"heading\",\"title\":\"About the Sports Council\"},{\"id\":\"sp3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. The Sports Council brings together students and staff to organise sports activities and support those who want to play.\"},{\"id\":\"sp4\",\"type\":\"cards\",\"title\":\"What We Do\",\"cards\":[{\"title\":\"Events and Tournaments\",\"text\":\"Inter-department and inter-college competitions through the year.\",\"image\":\"\"},{\"title\":\"Training and Coaching\",\"text\":\"Practice sessions and guidance for students who want to compete.\",\"image\":\"\"},{\"title\":\"Sports Facilities\",\"text\":\"Grounds, courts and equipment for students to use.\",\"image\":\"\"},{\"title\":\"Fitness and Wellbeing\",\"text\":\"Encouraging an active, healthy campus life.\",\"image\":\"\"}]},{\"id\":\"sp5\",\"type\":\"heading\",\"title\":\"Photo Gallery\"},{\"id\":\"sp6\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Annual sports day\"},{\"id\":\"sp7\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Team practice\"},{\"id\":\"sp8\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Inter-college match\"},{\"id\":\"sp9\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Prize distribution\"},{\"id\":\"sp10\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Campus ground\"},{\"id\":\"sp11\",\"type\":\"button\",\"buttonText\":\"Contact the Sports Council\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
+      "title": "Samarth Portal",
+      "slug": "samarth-portal",
+      "section": "samarth-portal",
+      "show_in_dropdown": false,
+      "content": "{\"version\":1,\"template\":\"custom\",\"blocks\":[{\"id\":\"sm1\",\"type\":\"hero\",\"title\":\"Samarth Portal\",\"subtitle\":\"One online portal for student services at Our College.\",\"image\":\"\",\"buttonText\":\"Go to Samarth Portal\",\"link\":\"#\"},{\"id\":\"sm2\",\"type\":\"heading\",\"title\":\"About Samarth Portal\"},{\"id\":\"sm3\",\"type\":\"text\",\"text\":\"Our College is dedicated to academic excellence, inclusive learning and the holistic development of students. This section provides information and resources related to the Samarth Portal, the online platform used for student and college services.\"},{\"id\":\"sm4\",\"type\":\"cards\",\"title\":\"Services\",\"cards\":[{\"title\":\"Admission\",\"text\":\"Apply and track your admission online, where the college has enabled it.\"},{\"title\":\"Fee Payment\",\"text\":\"Pay college fees online and view payment status.\"},{\"title\":\"Examination\",\"text\":\"Access examination-related services and information.\"},{\"title\":\"Student Records\",\"text\":\"View and update your student profile and records.\"}]},{\"id\":\"sm5\",\"type\":\"heading\",\"title\":\"Portal Preview\"},{\"id\":\"sm6\",\"type\":\"image\",\"image\":\"\",\"caption\":\"Samarth Portal screen\"},{\"id\":\"sm7\",\"type\":\"timeline\",\"title\":\"How to Get Started\",\"timeline\":[{\"year\":\"01\",\"title\":\"Open the portal\",\"text\":\"Use the Samarth Portal link provided by the college.\"},{\"year\":\"02\",\"title\":\"Sign in\",\"text\":\"Log in with the credentials given to you by the college.\"},{\"year\":\"03\",\"title\":\"Use the services\",\"text\":\"Choose the service you need and follow the on-screen steps.\"}]},{\"id\":\"sm8\",\"type\":\"button\",\"buttonText\":\"Need help? Contact the college office\",\"link\":\"/contact\"}]}",
+      "meta_description": "",
+      "is_published": true
+    },
+    {
       "title": "Site Branding",
       "slug": "site-branding",
       "section": "general",
       "show_in_dropdown": false,
       "content": "{\"logoUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/3e9298e3_logo.png\",\"naacImageUrl\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/ab786a64_naac_a_plus_plus_badge_150x150.png\",\"rightImage1Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/9d411f25_WhatsApp%20Image%202026-11-26%20at%2014.27.43.jpeg\",\"rightImage2Url\":\"http://127.0.0.1:8000/media/tenants/tenant_1/pages/43d26ef8_WhatsApp%20Image%202026-11-26%20at%2014.27.43%20(1).jpeg\"}",
       "meta_description": "",
-      "is_published": true
-    },
-    {
-      "title": "Sports Council",
-      "slug": "sports-council",
-      "section": "sports-council",
-      "show_in_dropdown": true,
-      "content": "{\"version\": 1, \"blocks\": [{\"id\": \"sports-council-hero\", \"type\": \"hero\", \"title\": \"Sports Council\", \"subtitle\": \"Promoting physical fitness, sportsmanship, and Utkal University inter-collegiate excellence.\", \"image\": \"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=85\"}, {\"id\": \"sports-council-stats\", \"type\": \"stats\", \"stats\": [{\"value\": \"400m\", \"label\": \"Athletic Track\"}, {\"value\": \"Gold\", \"label\": \"All-Odisha 100m\"}, {\"value\": \"Champions\", \"label\": \"Women\u2019s Volleyball\"}, {\"value\": \"Multi-Gym\", \"label\": \"Fitness Centre\"}]}, {\"id\": \"sports-council-list-0\", \"type\": \"list\", \"title\": \"Facilities & Achievements\", \"items\": [\"400m track, football ground, volleyball, basketball, badminton, kabaddi, cricket nets\", \"2023 Utkal University Inter-College Athletics \u2013 Overall Runner-up\", \"2024 Inter-College Volleyball (Women) \u2013 Champions\", \"2025 All-Odisha Inter-University Athletics (100m) \u2013 Gold Medal\"]}, {\"id\": \"sports-council-cards\", \"type\": \"cards\", \"title\": \"Key Highlights \u2013 Sports Council\", \"cards\": [{\"title\": \"Institutional Standards\", \"text\": \"Aligned with Utkal University, UGC, and Government of Odisha guidelines for Sports Council.\", \"image\": \"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Student & Faculty Access\", \"text\": \"Digital resources, schedules, and downloadable documents available via the LMS.\", \"image\": \"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=85\"}, {\"title\": \"Helpdesk & Support\", \"text\": \"Contact the respective cell or college office (Mon\u2013Sat, 10:00 AM\u20134:30 PM) for assistance.\", \"image\": \"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85\"}]}]}",
-      "meta_description": "Sports administration, athletic track, indoor stadium, and achievements.",
       "is_published": true
     }
   ],

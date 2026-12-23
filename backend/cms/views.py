@@ -87,6 +87,13 @@ class PageViewSet(TenantContentViewSet):
     lookup_field = 'slug'
     pagination_class = None
 
+    def retrieve(self, request, *args, **kwargs):
+        slug = kwargs.get(self.lookup_field)
+        if not is_tenant_staff(request) and slug:
+            if Page.objects.filter(slug=slug, is_published=False).exists():
+                return Response({'detail': 'This page is currently unpublished.', 'unpublished': True}, status=404)
+        return super().retrieve(request, *args, **kwargs)
+
     def create(self, request, *args, **kwargs):
         if not (request.user and request.user.is_authenticated and request.user.is_superuser):
             from rest_framework.exceptions import PermissionDenied
@@ -125,6 +132,11 @@ class MenuSectionViewSet(TenantContentViewSet):
         qs = MenuSection.objects.all().order_by('sort_order', 'id')
         if not is_tenant_staff(self.request):
             qs = qs.filter(is_active=True)
+            all_page_secs = set(Page.objects.values_list('section', flat=True).distinct())
+            pub_page_secs = set(Page.objects.filter(is_published=True).values_list('section', flat=True).distinct())
+            unpublished_only_secs = all_page_secs - pub_page_secs
+            if unpublished_only_secs:
+                qs = qs.exclude(slug__in=unpublished_only_secs)
         user = getattr(self.request, 'user', None)
         tenant = getattr(self.request, 'tenant', None)
         if tenant and not (user and user.is_authenticated and user.is_superuser):

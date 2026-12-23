@@ -121,10 +121,12 @@ export function SiteHeader(){
       });
       const dynamicNav: NavItem[] = activeSections.map((sec: any) => {
         const secSlugNorm = String(sec.slug || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const matchingPages = rawPages.filter((p: any) => {
+        const allSectionPages = rawPages.filter((p: any) => {
           const pageSecNorm = String(p.section || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          return (pageSecNorm === secSlugNorm || p.section === sec.slug) && p.is_published !== false;
+          return pageSecNorm === secSlugNorm || p.section === sec.slug;
         });
+        const matchingPages = allSectionPages.filter((p: any) => p.is_published !== false);
+        if (allSectionPages.length > 0 && matchingPages.length === 0) return null;
         const dropdownPages = matchingPages.filter((p: any) => p.show_in_dropdown !== false);
         const directPage = matchingPages.find((p: any) => p.show_in_dropdown === false);
         let children: NavItem[] | undefined = undefined;
@@ -170,7 +172,7 @@ export function SiteHeader(){
           href: resolvedHref,
           children
         };
-      });
+      }).filter(Boolean) as NavItem[];
       if(dynamicNav.length) {
         setNavItems(dynamicNav);
         setHasApiMenu(true);

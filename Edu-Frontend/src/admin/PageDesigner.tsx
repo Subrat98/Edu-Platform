@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, BarChart3, Clock, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Quote, Sparkles, Trash2, Type, Upload, AlignLeft, Grid, FileText } from 'lucide-react';
+import { ArrowDown, ArrowUp, BarChart3, Clock, Copy, Eye, Image as ImageIcon, LayoutTemplate, List, MousePointerClick, Pencil, Plus, Quote, Sparkles, Trash2, Type, Upload, AlignLeft, Grid, FileText } from 'lucide-react';
 import type { BlockType, DesignedPageData, PageBlock } from '../types/pageBlocks';
 import { parsePageContent, plainTextToBlocks } from '../types/pageBlocks';
 
@@ -305,6 +305,8 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
   const [template, setTemplate] = useState<string>('custom');
   const [blocks, setBlocks] = useState<PageBlock[]>([]);
   const [previewMode, setPreviewMode] = useState(false);
+  const [previewViewport, setPreviewViewport] = useState<'desktop' | 'mobile' | 'json'>('desktop');
+  const [openBlockId, setOpenBlockId] = useState<string | null>(null);
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState('');
 
@@ -313,9 +315,12 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
     if (parsed) {
       setTemplate(parsed.template || 'custom');
       setBlocks(parsed.blocks);
+      setOpenBlockId((prev) => (prev && parsed.blocks.some((b) => b.id === prev) ? prev : parsed.blocks[0]?.id || null));
     } else {
       setTemplate('custom');
-      setBlocks(plainTextToBlocks(value));
+      const fallback = plainTextToBlocks(value);
+      setBlocks(fallback);
+      setOpenBlockId(fallback[0]?.id || null);
     }
   }, [value]);
 
@@ -347,7 +352,22 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
       button: { id: uid(), type: 'button', buttonText: 'Open Link', link: '/notices' },
       documents: { id: uid(), type: 'documents', title: 'Documents', documentsCategory: 'nirf' },
     };
-    commit([...blocks, base[type]]);
+    const nextBlk = base[type];
+    setOpenBlockId(nextBlk.id);
+    commit([...blocks, nextBlk]);
+  }
+
+  function duplicateBlock(index: number) {
+    const clone: PageBlock = JSON.parse(JSON.stringify(blocks[index]));
+    clone.id = uid();
+    const copy = [...blocks];
+    copy.splice(index + 1, 0, clone);
+    setOpenBlockId(clone.id);
+    commit(copy);
+  }
+
+  function blockSummary(blk: PageBlock): string {
+    return blk.title || blk.buttonText || (blk.text || '').slice(0, 60) || (blk.cards ? `${blk.cards.length} cards` : '') || (blk.stats ? `${blk.stats.length} stats` : '') || (blk.items ? `${blk.items.length} items` : '') || (blk.timeline ? `${blk.timeline.length} steps` : '') || blk.documentsCategory || '(empty)';
   }
 
   function updateBlock(id: string, patch: Partial<PageBlock>) {
@@ -446,22 +466,27 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
           <div className="blocks-list">
             {blocks.length === 0 && (
               <div className="blocks-empty">
-                No blocks yet. Select a <b>Default Template</b> above or click an element button to start designing!
+                No blocks yet. Select a <b>Default Template</b> above or click an element button below to start designing!
               </div>
             )}
 
-            {blocks.map((blk, idx) => (
-              <div className="block-item" key={blk.id}>
-                <div className="block-item-head">
-                  <span className="block-badge">{blk.type.toUpperCase()}</span>
+            {blocks.map((blk, idx) => {
+              const isOpen = openBlockId === blk.id;
+              return (
+              <div className={`block-item ${isOpen ? 'is-open' : 'is-collapsed'}`} key={blk.id}>
+                <div className="block-item-head" onClick={(e) => { if ((e.target as HTMLElement).closest('.block-controls')) return; setOpenBlockId(isOpen ? null : blk.id); }}>
+                  <span className="block-num">{idx + 1}</span>
+                  <span className={`block-badge t-${blk.type}`}>{blk.type.toUpperCase()}</span>
+                  <span className="block-summary">{blockSummary(blk)}</span>
                   <div className="block-controls">
                     <button type="button" onClick={() => moveBlock(idx, -1)} disabled={idx === 0} title="Move up"><ArrowUp size={13} /></button>
                     <button type="button" onClick={() => moveBlock(idx, 1)} disabled={idx === blocks.length - 1} title="Move down"><ArrowDown size={13} /></button>
+                    <button type="button" onClick={() => duplicateBlock(idx)} title="Duplicate block"><Copy size={13} /></button>
                     <button type="button" className="danger" onClick={() => removeBlock(blk.id)} title="Remove block"><Trash2 size={13} /></button>
                   </div>
                 </div>
 
-                {blk.type === 'hero' && (
+                {isOpen && blk.type === 'hero' && (
                   <div className="block-fields">
                     <input placeholder="Banner Heading" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <input placeholder="Banner Subtitle" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} />
@@ -479,19 +504,19 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'heading' && (
+                {isOpen && blk.type === 'heading' && (
                   <div className="block-fields">
                     <input placeholder="Heading text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                   </div>
                 )}
 
-                {blk.type === 'text' && (
+                {isOpen && blk.type === 'text' && (
                   <div className="block-fields">
                     <textarea rows={3} placeholder="Paragraph text..." value={blk.text || ''} onChange={(e) => updateBlock(blk.id, { text: e.target.value })} />
                   </div>
                 )}
 
-                {blk.type === 'image' && (
+                {isOpen && blk.type === 'image' && (
                   <div className="block-fields">
                     <ImageDropZone
                       value={blk.image}
@@ -512,7 +537,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'list' && (
+                {isOpen && blk.type === 'list' && (
                   <div className="block-fields">
                     <input placeholder="List Title" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <textarea
@@ -524,7 +549,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'cards' && (
+                {isOpen && blk.type === 'cards' && (
                   <div className="block-fields">
                     <input placeholder="Section Title (optional)" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <div className="cards-editor">
@@ -568,7 +593,7 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'stats' && (
+                {isOpen && blk.type === 'stats' && (
                   <div className="block-fields">
                     <div className="cards-editor">
                       {(blk.stats || []).map((st, sIdx) => (
@@ -595,14 +620,14 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'quote' && (
+                {isOpen && blk.type === 'quote' && (
                   <div className="block-fields">
                     <input placeholder="Motto / Quote Text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <input placeholder="Translation / Attribution" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} />
                   </div>
                 )}
 
-                {blk.type === 'timeline' && (
+                {isOpen && blk.type === 'timeline' && (
                   <div className="block-fields">
                     <input placeholder="Timeline Section Title" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <div className="cards-editor">
@@ -638,14 +663,14 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
 
-                {blk.type === 'button' && (
+                {isOpen && blk.type === 'button' && (
                   <div className="block-fields two-inputs">
                     <input placeholder="Button text" value={blk.buttonText || ''} onChange={(e) => updateBlock(blk.id, { buttonText: e.target.value })} />
                     <input placeholder="Link (e.g. /notices)" value={blk.link || ''} onChange={(e) => updateBlock(blk.id, { link: e.target.value })} />
                   </div>
                 )}
 
-                {blk.type === 'documents' && (
+                {isOpen && blk.type === 'documents' && (
                   <div className="block-fields two-inputs">
                     <input placeholder="Section heading (e.g. NIRF Reports & Submissions)" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} />
                     <select value={blk.documentsCategory || 'nirf'} onChange={(e) => updateBlock(blk.id, { documentsCategory: e.target.value })}>
@@ -654,74 +679,88 @@ export default function PageDesigner({ value, pageTitle, apiBase, token, tenantS
                   </div>
                 )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </>
       ) : (
         <div className="designer-preview-box">
-          <div className="pv-edit-hint">Click any text below to edit it directly, then click <b>Save changes</b>.</div>
-          {blocks.length === 0 ? <p className="muted">Nothing added yet.</p> : blocks.map((blk) => (
-            <div className="pv-block" key={blk.id}>
-              {blk.type === 'hero' && (
-                <div className="pv-hero" style={{ backgroundImage: blk.image ? `linear-gradient(rgba(15,28,50,.7),rgba(15,28,50,.7)),url("${blk.image}")` : undefined }}>
-                  <h3 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h3>
-                  {blk.subtitle !== undefined && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { subtitle: e.currentTarget.textContent || '' })}>{blk.subtitle}</p>}
-                  {blk.buttonText && <span className="pv-btn" contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { buttonText: e.currentTarget.textContent || '' })}>{blk.buttonText}</span>}
-                </div>
-              )}
-              {blk.type === 'heading' && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
-              {blk.type === 'text' && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { text: e.currentTarget.textContent || '' })}>{blk.text}</p>}
-              {blk.type === 'image' && blk.image && (
-                <figure className={`pv-fig align-${blk.align || 'center'}`}>
-                  <img src={blk.image} alt={blk.caption || 'Page image'} />
-                  {blk.caption !== undefined && <figcaption contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { caption: e.currentTarget.textContent || '' })}>{blk.caption}</figcaption>}
-                </figure>
-              )}
-              {blk.type === 'list' && (
-                <div>
-                  {blk.title && <b contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</b>}
-                  <ul>{(blk.items || []).filter(Boolean).map((it, i) => <li key={i} contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.items || [])]; next[i] = e.currentTarget.textContent || ''; updateBlock(blk.id, { items: next }); }}>{it}</li>)}</ul>
-                </div>
-              )}
-              {blk.type === 'cards' && (
-                <div>
-                  {blk.title && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
-                  <div className="pv-cards">
-                    {(blk.cards || []).map((c, i) => (
-                      <div className="pv-card" key={i}>
-                        {c.image && <img src={c.image} alt={c.title} />}
-                        <b contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.cards || [])]; next[i] = { ...c, title: e.currentTarget.textContent || '' }; updateBlock(blk.id, { cards: next }); }}>{c.title}</b>
-                        <p contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.cards || [])]; next[i] = { ...c, text: e.currentTarget.textContent || '' }; updateBlock(blk.id, { cards: next }); }}>{c.text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {blk.type === 'stats' && (
-                <div className="pv-stats">
-                  {(blk.stats || []).map((s, i) => <div className="pv-stat" key={i}><strong contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.stats || [])]; next[i] = { ...s, value: e.currentTarget.textContent || '' }; updateBlock(blk.id, { stats: next }); }}>{s.value}</strong><span contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.stats || [])]; next[i] = { ...s, label: e.currentTarget.textContent || '' }; updateBlock(blk.id, { stats: next }); }}>{s.label}</span></div>)}
-                </div>
-              )}
-              {blk.type === 'quote' && (
-                <blockquote className="pv-quote"><strong contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</strong>{blk.subtitle !== undefined && <small contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { subtitle: e.currentTarget.textContent || '' })}>{blk.subtitle}</small>}</blockquote>
-              )}
-              {blk.type === 'timeline' && (
-                <div>
-                  {blk.title && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
-                  <div className="pv-timeline">
-                    {(blk.timeline || []).map((t, i) => <div className="pv-tl-item" key={i}><span contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, year: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.year}</span><div><b contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, title: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.title}</b><p contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, text: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.text}</p></div></div>)}
-                  </div>
-                </div>
-              )}
-              {blk.type === 'button' && blk.buttonText && <span className="pv-btn" contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { buttonText: e.currentTarget.textContent || '' })}>{blk.buttonText}</span>}
-              {blk.type === 'documents' && (
-                <div>
-                  {blk.title && <b contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</b>}
-                  <p className="muted">Published "{blk.documentsCategory}" documents will be listed here on the live page.</p>
-                </div>
-              )}
+          <div className="pv-bar">
+            <div className="pv-edit-hint">Click any text below to edit it directly, then click <b>Save changes</b>.</div>
+            <div className="pv-seg">
+              <button type="button" className={previewViewport === 'desktop' ? 'on' : ''} onClick={() => setPreviewViewport('desktop')}>Desktop</button>
+              <button type="button" className={previewViewport === 'mobile' ? 'on' : ''} onClick={() => setPreviewViewport('mobile')}>Mobile</button>
+              <button type="button" className={previewViewport === 'json' ? 'on' : ''} onClick={() => setPreviewViewport('json')}>JSON</button>
             </div>
-          ))}
+          </div>
+          {previewViewport === 'json' ? (
+            <pre className="pv-json">{JSON.stringify({ version: 1, template, blocks }, null, 2)}</pre>
+          ) : (
+            <div className={`pv-frame ${previewViewport === 'mobile' ? 'mobile' : ''}`}>
+              {blocks.length === 0 ? <p className="muted">Nothing added yet.</p> : blocks.map((blk) => (
+                <div className="pv-block" key={blk.id}>
+                  {blk.type === 'hero' && (
+                    <div className="pv-hero" style={{ backgroundImage: blk.image ? `linear-gradient(rgba(111,13,17,.88),rgba(111,13,17,.45)),url("${blk.image}")` : undefined }}>
+                      <h3 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h3>
+                      {blk.subtitle !== undefined && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { subtitle: e.currentTarget.textContent || '' })}>{blk.subtitle}</p>}
+                      {blk.buttonText && <span className="pv-btn" contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { buttonText: e.currentTarget.textContent || '' })}>{blk.buttonText}</span>}
+                    </div>
+                  )}
+                  {blk.type === 'heading' && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
+                  {blk.type === 'text' && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { text: e.currentTarget.textContent || '' })}>{blk.text}</p>}
+                  {blk.type === 'image' && blk.image && (
+                    <figure className={`pv-fig align-${blk.align || 'center'}`}>
+                      <img src={blk.image} alt={blk.caption || 'Page image'} />
+                      {blk.caption !== undefined && <figcaption contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { caption: e.currentTarget.textContent || '' })}>{blk.caption}</figcaption>}
+                    </figure>
+                  )}
+                  {blk.type === 'list' && (
+                    <div>
+                      {blk.title && <b contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</b>}
+                      <ul>{(blk.items || []).filter(Boolean).map((it, i) => <li key={i} contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.items || [])]; next[i] = e.currentTarget.textContent || ''; updateBlock(blk.id, { items: next }); }}>{it}</li>)}</ul>
+                    </div>
+                  )}
+                  {blk.type === 'cards' && (
+                    <div>
+                      {blk.title && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
+                      <div className="pv-cards">
+                        {(blk.cards || []).map((c, i) => (
+                          <div className="pv-card" key={i}>
+                            {c.image && <img src={c.image} alt={c.title} />}
+                            <b contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.cards || [])]; next[i] = { ...c, title: e.currentTarget.textContent || '' }; updateBlock(blk.id, { cards: next }); }}>{c.title}</b>
+                            <p contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.cards || [])]; next[i] = { ...c, text: e.currentTarget.textContent || '' }; updateBlock(blk.id, { cards: next }); }}>{c.text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {blk.type === 'stats' && (
+                    <div className="pv-stats">
+                      {(blk.stats || []).map((s, i) => <div className="pv-stat" key={i}><strong contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.stats || [])]; next[i] = { ...s, value: e.currentTarget.textContent || '' }; updateBlock(blk.id, { stats: next }); }}>{s.value}</strong><span contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.stats || [])]; next[i] = { ...s, label: e.currentTarget.textContent || '' }; updateBlock(blk.id, { stats: next }); }}>{s.label}</span></div>)}
+                    </div>
+                  )}
+                  {blk.type === 'quote' && (
+                    <blockquote className="pv-quote"><strong contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</strong>{blk.subtitle !== undefined && <small contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { subtitle: e.currentTarget.textContent || '' })}>{blk.subtitle}</small>}</blockquote>
+                  )}
+                  {blk.type === 'timeline' && (
+                    <div>
+                      {blk.title && <h4 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h4>}
+                      <div className="pv-timeline">
+                        {(blk.timeline || []).map((t, i) => <div className="pv-tl-item" key={i}><span contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, year: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.year}</span><div><b contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, title: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.title}</b><p contentEditable suppressContentEditableWarning onBlur={(e) => { const next = [...(blk.timeline || [])]; next[i] = { ...t, text: e.currentTarget.textContent || '' }; updateBlock(blk.id, { timeline: next }); }}>{t.text}</p></div></div>)}
+                      </div>
+                    </div>
+                  )}
+                  {blk.type === 'button' && blk.buttonText && <span className="pv-btn" contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { buttonText: e.currentTarget.textContent || '' })}>{blk.buttonText}</span>}
+                  {blk.type === 'documents' && (
+                    <div>
+                      {blk.title && <b contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</b>}
+                      <p className="muted">Published "{blk.documentsCategory}" documents will be listed here on the live page.</p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
