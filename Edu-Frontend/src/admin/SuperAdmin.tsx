@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Building2, Copy, ExternalLink, Eye, Globe, KeyRound, LayoutDashboard, LogOut, Monitor, Moon, Plus, RefreshCw, Save, Shield, Smartphone, Sun, Trash2, Users, X } from 'lucide-react';
+import { BookOpen, Building2, Copy, ExternalLink, Eye, FileText, Globe, KeyRound, LayoutDashboard, LogOut, Monitor, Moon, Plus, RefreshCw, Save, Shield, Smartphone, Sun, Trash2, Users, X } from 'lucide-react';
 import Admin, { configs, type ActionPerm, type Resource } from './Admin';
 import AdminCharts from './AdminCharts';
 import AdminProfileMenu from './AdminProfileMenu';
@@ -65,6 +65,7 @@ export default function SuperAdmin() {
   const [modules, setModules] = useState<CatalogModule[]>([]);
   const [sections, setSections] = useState<CatalogSection[]>([]);
   const [masterSlug, setMasterSlug] = useState('our-college');
+  const [masterStats, setMasterStats] = useState<Record<string, number>>({});
 
   const [createOpen, setCreateOpen] = useState(false);
   const [slugTouched, setSlugTouched] = useState(false);
@@ -155,9 +156,10 @@ export default function SuperAdmin() {
     setBusy(true);
     setError('');
     try {
-      const [tRes, cRes] = await Promise.all([
+      const [tRes, cRes, dRes] = await Promise.all([
         fetch(`${API}/platform/tenants/`, { headers }),
         fetch(`${API}/platform/master-catalog/`, { headers }),
+        fetch(`${API}/cms/dashboard/`, { headers: { ...headers, 'X-Tenant-Slug': masterSlug } }).catch(() => null),
       ]);
       if (tRes.status === 401 || tRes.status === 403) {
         logout();
@@ -171,6 +173,9 @@ export default function SuperAdmin() {
         setModules(cData.modules || []);
         setSections(cData.sections || []);
         if (cData.master_slug) setMasterSlug(cData.master_slug);
+      }
+      if (dRes && dRes.ok) {
+        setMasterStats(await dRes.json());
       }
     } catch (err: any) {
       setError(err.message);
@@ -543,6 +548,48 @@ export default function SuperAdmin() {
             <div className="stat-card"><div className="stat-icon"><Users size={18} /></div><span>CMS Modules</span><strong>{modules.length}</strong></div>
             <div className="stat-card"><div className="stat-icon"><Globe size={18} /></div><span>Master Sections</span><strong>{sections.length}</strong></div>
           </section>
+          <div className="sa-dash-grid">
+            <section className="data-card">
+              <div className="data-heading">
+                <div>
+                  <h2>Master content at a glance</h2>
+                  <p>Items in the master college base ({masterSlug}).</p>
+                </div>
+              </div>
+              <div className="sa-bars">
+                {(() => {
+                  const items: [string, number][] = [
+                    ['Content pages', Number(masterStats.pages || 0)],
+                    ['Notices', Number(masterStats.notices || 0)],
+                    ['Departments', Number(masterStats.departments || 0)],
+                    ['Hostels', Number(masterStats.hostels || 0)],
+                    ['Hostel notices', Number(masterStats.hostel_notices || 0)],
+                  ];
+                  const maxVal = Math.max(1, ...items.map(([, v]) => v));
+                  return items.map(([label, val]) => (
+                    <div className="sa-br" key={label}>
+                      <span>{label}</span>
+                      <div className="sa-bar"><i style={{ width: `${Math.round((val / maxVal) * 100)}%` }} /></div>
+                      <b>{val}</b>
+                    </div>
+                  ));
+                })()}
+              </div>
+            </section>
+            <section className="data-card">
+              <div className="data-heading">
+                <div>
+                  <h2>Quick actions</h2>
+                  <p>Common super admin tasks.</p>
+                </div>
+              </div>
+              <div className="sa-quick-actions">
+                <button type="button" className="admin-primary" onClick={openCreate}><Plus size={16} /> Create College</button>
+                <button type="button" className="admin-secondary" onClick={() => setViewMode('colleges')}><Building2 size={16} /> Manage colleges &amp; RBAC</button>
+                <button type="button" className="admin-secondary" onClick={() => setViewMode('pages')}><FileText size={16} /> Edit content pages</button>
+              </div>
+            </section>
+          </div>
           <AdminCharts title="Platform & Multi-College Overview" />
         </main>
       ) : viewMode !== 'colleges' ? (
