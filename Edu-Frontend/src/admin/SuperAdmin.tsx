@@ -3,6 +3,7 @@ import { BookOpen, Building2, Copy, ExternalLink, Eye, FileText, Globe, KeyRound
 import Admin, { configs, type ActionPerm, type Resource } from './Admin';
 import AdminCharts from './AdminCharts';
 import AdminProfileMenu from './AdminProfileMenu';
+import CreateCollegeWizard from './CreateCollegeWizard';
 import './admin.css';
 import './super-admin.css';
 
@@ -699,75 +700,6 @@ export default function SuperAdmin() {
             </div>
           </section>
 
-          {createOpen && (
-            <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setCreateOpen(false); }}>
-              <form className="edit-modal wide-modal" onSubmit={submitCreate}>
-                <div className="modal-title">
-                  <div><span className="eyebrow">REPLICATE FROM MASTER BASE</span><h2>Create College & Assign RBAC</h2></div>
-                  <button type="button" className="admin-icon" onClick={() => setCreateOpen(false)}><X /></button>
-                </div>
-
-                <div className="two-inputs" style={{ marginTop: 12 }}>
-                  <label>College Name *
-                    <input required value={newForm.name} placeholder="e.g. St. Xavier's College" onChange={(e) => {
-                      const val = e.target.value;
-                      const auto = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-                      setNewForm((f) => ({ ...f, name: val, slug: slugTouched ? f.slug : auto }));
-                    }} />
-                  </label>
-                  <label>College ID / Slug *
-                    <input required value={newForm.slug} placeholder="e.g. st-xaviers" onChange={(e) => { setSlugTouched(e.target.value.length > 0); setNewForm({ ...newForm, slug: e.target.value.toLowerCase() }); }} />
-                  </label>
-                </div>
-
-                <div className="two-inputs">
-                  <label>College Admin Username *
-                    <input required value={newForm.admin_username} placeholder="e.g. xavier_admin" onChange={(e) => setNewForm({ ...newForm, admin_username: e.target.value })} />
-                  </label>
-                  <label>College Admin Password *
-                    <input required type="password" value={newForm.admin_password} placeholder="Strong password" onChange={(e) => setNewForm({ ...newForm, admin_password: e.target.value })} />
-                  </label>
-                </div>
-
-                <div className="two-inputs">
-                  <label>Admin Email (optional)
-                    <input type="email" value={newForm.admin_email} placeholder="admin@college.edu" onChange={(e) => setNewForm({ ...newForm, admin_email: e.target.value })} />
-                  </label>
-                  <label>Replicate Master Base From
-                    <select value={newForm.template_slug} onChange={(e) => setNewForm({ ...newForm, template_slug: e.target.value })}>
-                      {tenants.map((t) => <option key={t.slug} value={t.slug}>{t.name} ({t.slug})</option>)}
-                    </select>
-                  </label>
-                </div>
-
-                {renderRbacMatrix(newForm.actions, (next) => setNewForm({ ...newForm, actions: next }))}
-
-                <div className="rbac-box">
-                  <div className="rbac-head">
-                    <b>Allowed Website Menu Sections ({newForm.sections.length}/{sections.length})</b>
-                    <div>
-                      <button type="button" onClick={() => setNewForm({ ...newForm, sections: sections.map((s) => s.slug) })}>Select All</button>
-                      <button type="button" onClick={() => setNewForm({ ...newForm, sections: ['home'] })}>Home Only</button>
-                    </div>
-                  </div>
-                  <div className="rbac-grid">
-                    {sections.map((s) => (
-                      <label key={s.slug} className="rbac-check">
-                        <input type="checkbox" checked={newForm.sections.includes(s.slug)} onChange={() => toggleSection(newForm.sections, s.slug, (next) => setNewForm({ ...newForm, sections: next }))} />
-                        <span>{s.title}</span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="modal-footer">
-                  <button type="button" className="admin-secondary" onClick={() => setCreateOpen(false)}>Cancel</button>
-                  <button className="admin-primary" disabled={busy}><Save size={16} /> {busy ? 'Provisioning…' : 'Create College'}</button>
-                </div>
-              </form>
-            </div>
-          )}
-
           {permTarget && (
             <div className="modal-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) setPermTarget(null); }}>
               <form className="edit-modal wide-modal" onSubmit={savePermissions}>
@@ -850,6 +782,19 @@ export default function SuperAdmin() {
             </div>
           )}
         </main>
+      )}
+      {createOpen && (
+        <CreateCollegeWizard
+          apiBase={API}
+          headers={headers}
+          existingTenants={tenants.map((t) => ({ name: t.name, slug: t.slug }))}
+          masterSlug={masterSlug}
+          onClose={() => setCreateOpen(false)}
+          onCreated={async (createdName) => {
+            setNotice(`Created college "${createdName}" from master format.`);
+            await loadAll();
+          }}
+        />
       )}
     </div>
   );
