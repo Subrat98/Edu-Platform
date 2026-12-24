@@ -116,40 +116,29 @@ function StatCounter({ to, suf, initial, label }: { to: number; suf: string; ini
   );
 }
 
-export function AboutPage() {
-  const [aboutPage, setAboutPage] = useState<any>(null);
-  const [unpublished, setUnpublished] = useState(false);
-
-  useEffect(() => {
-    const loadAbout = () => {
-      const tenant = getActiveTenantSlug();
-      const headers = { 'X-Tenant-Slug': tenant };
-      setUnpublished(false);
-      fetch(`${API}/pages/about/`, { headers, cache: 'no-store' })
-        .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => null) }))
-        .then(({ ok, d }) => {
-          if (ok && d && d.is_published !== false) { setAboutPage(d); return; }
-          if (!ok && d?.unpublished) { setUnpublished(true); setAboutPage(null); return; }
-        })
-        .catch(() => {});
-    };
-    loadAbout();
-    window.addEventListener('focus', loadAbout);
-    return () => window.removeEventListener('focus', loadAbout);
-  }, []);
-
-  const designed = useMemo(() => (aboutPage?.content ? parsePageContent(aboutPage.content) : null), [aboutPage?.content]);
-  const blocks = designed?.blocks || [];
+export function AboutView({
+  blocks,
+  title,
+  metaDescription,
+  isPreview = false,
+}: {
+  blocks: any[];
+  title?: string;
+  metaDescription?: string;
+  isPreview?: boolean;
+}) {
   const heroBlk = blocks.find((b) => b.id === 'ab-hero') || blocks.find((b) => b.type === 'hero');
   const promisesBlk = blocks.find((b) => b.id === 'ab-promises');
   const statsBlk = blocks.find((b) => b.id === 'ab-stats') || blocks.find((b) => b.type === 'stats');
   const mvBlk = blocks.find((b) => b.id === 'ab-mv');
   const pillarsBlk = blocks.find((b) => b.id === 'ab-pillars');
   const ctaBlk = blocks.find((b) => b.id === 'ab-cta') || blocks.find((b) => b.type === 'quote');
+  const usedIds = new Set([heroBlk?.id, promisesBlk?.id, statsBlk?.id, mvBlk?.id, pillarsBlk?.id, ctaBlk?.id].filter(Boolean));
+  const extraBlocks = blocks.filter((b) => !usedIds.has(b.id));
 
-  const promises = promisesBlk?.cards?.length ? promisesBlk.cards.map((c) => ({ title: c.title, desc: c.text })) : PROMISES;
+  const promises = promisesBlk?.cards?.length ? promisesBlk.cards.map((c: any) => ({ title: c.title, desc: c.text })) : PROMISES;
   const stats = statsBlk?.stats?.length
-    ? statsBlk.stats.map((s) => {
+    ? statsBlk.stats.map((s: any) => {
         const num = parseInt(String(s.value).replace(/[^0-9]/g, ''), 10) || 0;
         const suf = String(s.value).replace(/[0-9,.\s]/g, '');
         return { to: num, suf, initial: s.value, label: s.label };
@@ -162,35 +151,37 @@ export function AboutPage() {
         { title: 'Our vision', text: 'To be a college where every student grows in knowledge, character and confidence, and leaves ready to lead.' },
       ];
   const pillars = pillarsBlk?.cards?.length
-    ? pillarsBlk.cards.map((c, idx) => ({ title: c.title, desc: c.text, icon: PILLARS[idx % PILLARS.length].icon }))
+    ? pillarsBlk.cards.map((c: any, idx: number) => ({ title: c.title, desc: c.text, icon: PILLARS[idx % PILLARS.length].icon }))
     : PILLARS;
 
-  if (unpublished) {
-    return (
-      <div className="container inner-page">
-        <div className="content-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
-          <h2>Page Currently Unpublished</h2>
-          <p>This page has been hidden by the college administrator.</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="ab-page">
-      <Helmet>
-        <title>{aboutPage?.title || 'About Us'} | Our College</title>
-        <meta
-          name="description"
-          content={aboutPage?.meta_description || 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.'}
-        />
-      </Helmet>
+    <div className="ab-page" style={isPreview ? { zoom: 0.72 } : undefined}>
+      {!isPreview && (
+        <Helmet>
+          <title>{title || 'About Us'} | Our College</title>
+          <meta
+            name="description"
+            content={metaDescription || 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.'}
+          />
+        </Helmet>
+      )}
 
-      <section className="ab-hero">
+      <section
+        className="ab-hero"
+        style={
+          heroBlk?.image
+            ? {
+                backgroundImage: `linear-gradient(90deg, rgba(140, 17, 22, 0.90) 0%, rgba(140, 17, 22, 0.68) 100%), url("${heroBlk.image}")`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }
+            : undefined
+        }
+      >
         <div className="ab-wrap">
           <div>
             <nav className="ab-crumbs" aria-label="Breadcrumb">
-              <Link to="/">Home</Link>
+              {isPreview ? <span>Home</span> : <Link to="/">Home</Link>}
               <span aria-hidden="true">/</span>
               <span>Our College</span>
               <span aria-hidden="true">/</span>
@@ -201,10 +192,10 @@ export function AboutPage() {
               {heroBlk?.subtitle || 'Our College is dedicated to academic excellence, inclusive learning and the holistic development of every student.'}
             </p>
             <div className="ab-btns">
-              <a className="ab-btn ab-btn-w" href={heroBlk?.link || '#mission'}>
+              <a className="ab-btn ab-btn-w" href={isPreview ? undefined : (heroBlk?.link || '#mission')}>
                 {heroBlk?.buttonText || 'Our mission'}
               </a>
-              <a className="ab-btn ab-btn-o" href="#apply">
+              <a className="ab-btn ab-btn-o" href={isPreview ? undefined : '#apply'}>
                 Contact admissions
               </a>
             </div>
@@ -213,7 +204,7 @@ export function AboutPage() {
           <aside className="ab-promise" aria-labelledby="ab-pr">
             <h2 id="ab-pr">{promisesBlk?.title || 'Our promise to students'}</h2>
             <ul>
-              {promises.map((item) => (
+              {promises.map((item: any) => (
                 <li key={item.title}>
                   <span className="ab-tick">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -233,7 +224,7 @@ export function AboutPage() {
 
       <section className="ab-stats ab-wrap" aria-label="A few facts about our university">
         <div className="ab-sgrid">
-          {stats.map((stat) => (
+          {stats.map((stat: any) => (
             <StatCounter key={stat.label} {...stat} />
           ))}
         </div>
@@ -280,7 +271,7 @@ export function AboutPage() {
           <p>Three principles guide everything we teach and do.</p>
         </div>
         <div className="ab-three">
-          {pillars.map((pillar) => (
+          {pillars.map((pillar: any) => (
             <div className="ab-card" key={pillar.title}>
               <div className="ab-pi">{pillar.icon}</div>
               <h3>{pillar.title}</h3>
@@ -290,6 +281,38 @@ export function AboutPage() {
         </div>
       </section>
 
+      {extraBlocks.length > 0 && (
+        <section className="ab-s ab-wrap">
+          {extraBlocks.map((blk) => (
+            <div key={blk.id} style={{ marginBottom: 24 }}>
+              {blk.type === 'heading' && <h2 style={{ fontFamily: 'var(--serif)', color: 'var(--m)', marginBottom: 8 }}>{blk.title}</h2>}
+              {blk.type === 'text' && <p style={{ margin: 0, lineHeight: 1.75 }}>{blk.text}</p>}
+              {blk.type === 'image' && blk.image && <figure style={{ margin: 0 }}><img src={blk.image} alt={blk.caption || ''} style={{ maxWidth: '100%', borderRadius: 12 }} />{blk.caption && <figcaption style={{ fontSize: 13, color: 'var(--mu)', marginTop: 6 }}>{blk.caption}</figcaption>}</figure>}
+              {blk.type === 'list' && (
+                <div>
+                  {blk.title && <h3 style={{ fontFamily: 'var(--serif)', color: 'var(--m)' }}>{blk.title}</h3>}
+                  <ul>{(blk.items || []).filter(Boolean).map((it: string, i: number) => <li key={i}>{it}</li>)}</ul>
+                </div>
+              )}
+              {blk.type === 'cards' && (
+                <div>
+                  {blk.title && <h3 style={{ fontFamily: 'var(--serif)', color: 'var(--m)', marginBottom: 12 }}>{blk.title}</h3>}
+                  <div className="ab-three">
+                    {(blk.cards || []).map((c: any, ci: number) => (
+                      <div className="ab-card" key={ci}><h3>{c.title}</h3><p>{c.text}</p></div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {blk.type === 'button' && blk.buttonText && (
+                isPreview ? <span className="ab-btn ab-btn-w" style={{ background: 'var(--m)', color: '#fff' }}>{blk.buttonText}</span>
+                  : <Link className="ab-btn ab-btn-w" style={{ background: 'var(--m)', color: '#fff' }} to={blk.link || '#'}>{blk.buttonText}</Link>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+
       <section className="ab-cta ab-wrap" id="apply" aria-labelledby="ab-ct">
         <div className="ab-cbox">
           <div>
@@ -297,15 +320,59 @@ export function AboutPage() {
             <p>{ctaBlk?.subtitle || 'Admissions are open. Talk to our team about programmes, fees and the next steps.'}</p>
           </div>
           <div className="ab-btns">
-            <Link className="ab-btn ab-btn-w" to="/admission/ug">
-              Apply now
-            </Link>
-            <Link className="ab-btn ab-btn-o" to="/contact">
-              Contact us
-            </Link>
+            {isPreview ? (
+              <>
+                <span className="ab-btn ab-btn-w">Apply now</span>
+                <span className="ab-btn ab-btn-o">Contact us</span>
+              </>
+            ) : (
+              <>
+                <Link className="ab-btn ab-btn-w" to="/admission/ug">Apply now</Link>
+                <Link className="ab-btn ab-btn-o" to="/contact">Contact us</Link>
+              </>
+            )}
           </div>
         </div>
       </section>
     </div>
   );
+}
+
+export function AboutPage() {
+  const [aboutPage, setAboutPage] = useState<any>(null);
+  const [unpublished, setUnpublished] = useState(false);
+
+  useEffect(() => {
+    const loadAbout = () => {
+      const tenant = getActiveTenantSlug();
+      const headers = { 'X-Tenant-Slug': tenant };
+      setUnpublished(false);
+      fetch(`${API}/pages/about/`, { headers, cache: 'no-store' })
+        .then(async (r) => ({ ok: r.ok, d: await r.json().catch(() => null) }))
+        .then(({ ok, d }) => {
+          if (ok && d && d.is_published !== false) { setAboutPage(d); return; }
+          if (!ok && d?.unpublished) { setUnpublished(true); setAboutPage(null); return; }
+        })
+        .catch(() => {});
+    };
+    loadAbout();
+    window.addEventListener('focus', loadAbout);
+    return () => window.removeEventListener('focus', loadAbout);
+  }, []);
+
+  const designed = useMemo(() => (aboutPage?.content ? parsePageContent(aboutPage.content) : null), [aboutPage?.content]);
+  const blocks = designed?.blocks || [];
+
+  if (unpublished) {
+    return (
+      <div className="container inner-page">
+        <div className="content-card" style={{ textAlign: 'center', padding: '56px 24px' }}>
+          <h2>Page Currently Unpublished</h2>
+          <p>This page has been hidden by the college administrator.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return <AboutView blocks={blocks} title={aboutPage?.title} metaDescription={aboutPage?.meta_description} />;
 }

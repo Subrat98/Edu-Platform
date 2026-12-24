@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUp, Copy, Plus, Trash2, X } from 'lucide-react';
 import type { BlockType, DesignedPageData, PageBlock } from '../types/pageBlocks';
 import { parsePageContent, plainTextToBlocks } from '../types/pageBlocks';
+import { AboutView } from '../pages/About';
+import ImageCropModal, { type AspectPreset } from './ImageCropModal';
 import '../styles/page-editor.css';
 
 interface MenuSectionItem {
@@ -98,6 +100,7 @@ export default function PageEditorModal({
   const [dirty, setDirty] = useState(false);
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const [uploadError, setUploadError] = useState('');
+  const [cropJob, setCropJob] = useState<{ file: File; keyId: string; onUrl: (url: string) => void; aspect: AspectPreset; w?: number; h?: number; label?: string } | null>(null);
   const [saveNotice, setSaveNotice] = useState('');
   const [savingAll, setSavingAll] = useState(false);
   const [dirtyPages, setDirtyPages] = useState<Record<string, Record<string, any>>>({});
@@ -336,12 +339,14 @@ export default function PageEditorModal({
     try {
       const fd = new FormData();
       fd.append('image', file);
-      const res = await fetch(`${apiBase}/upload-image/`, {
+      const res = await fetchWithAuth(`${apiBase}/upload-image/`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'X-Tenant-Slug': tenantSlug },
         body: fd,
       });
-      if (!res.ok) throw new Error('Image upload failed');
+      if (!res.ok) {
+        const errData = await res.json().catch(() => null);
+        throw new Error(errData?.detail || 'Image upload failed');
+      }
       const data = await res.json();
       if (data?.url) onUrl(data.url);
     } catch (err: any) {
@@ -351,7 +356,23 @@ export default function PageEditorModal({
     }
   }
 
-  function renderImageField(val: string | undefined, keyId: string, onUrl: (url: string) => void, onClear: () => void) {
+  function getSlotDims(kind: 'hero' | 'card' | 'image' | 'quote'): { aspect: AspectPreset; w: number; h: number; label: string } {
+    const s = String(form.section || form.slug || '').toLowerCase();
+    if (kind === 'hero') {
+      if (s === 'home') return { aspect: 'slot', w: 800, h: 600, label: 'Home Hero' };
+      if (s === 'admission') return { aspect: 'slot', w: 960, h: 480, label: 'Admission Hero' };
+      if (s === 'administration') return { aspect: 'slot', w: 1280, h: 440, label: 'Administration Banner' };
+      if (s === 'naac' || s === 'iqac' || s === 'research') return { aspect: 'slot', w: 1280, h: 480, label: `${form.title || s.toUpperCase()} Banner` };
+      if (s === 'sports' || s === 'samarth-portal' || s === 'samarth') return { aspect: 'slot', w: 1280, h: 460, label: `${form.title || s} Banner` };
+      return { aspect: 'slot', w: 1280, h: 500, label: `${form.title || 'Page'} Banner` };
+    }
+    if (kind === 'quote') return { aspect: 'slot', w: 1280, h: 320, label: 'Quote Background' };
+    if (kind === 'card') return { aspect: 'slot', w: 800, h: 600, label: 'Card Image' };
+    return { aspect: 'slot', w: 1200, h: 675, label: 'Content Image' };
+  }
+
+  function renderImageField(val: string | undefined, keyId: string, onUrl: (url: string) => void, onClear: () => void, kind: 'hero' | 'card' | 'image' | 'quote' = 'image') {
+    const dims = getSlotDims(kind);
     return (
       <div className="pe-imgf">
         <div className={`pe-thumb ${val ? 'has' : ''}`} style={val ? { backgroundImage: `url("${val}")` } : undefined}>
@@ -362,7 +383,7 @@ export default function PageEditorModal({
           <div className="pe-acts">
             <label className="pe-btn sm" style={{ cursor: 'pointer' }}>
               {uploadingId === keyId ? 'Uploading…' : 'Upload'}
-              <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImg(f, keyId, onUrl); e.target.value = ''; }} />
+              <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setCropJob({ file: f, keyId, onUrl, aspect: dims.aspect, w: dims.w, h: dims.h, label: dims.label }); e.target.value = ''; }} />
             </label>
             {val && <button type="button" className="pe-btn sm danger" onClick={onClear}>Remove</button>}
           </div>
@@ -474,7 +495,7 @@ export default function PageEditorModal({
                           <>
                             <label className="pe-f"><span>Title</span><input type="text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} /></label>
                             <label className="pe-f"><span>Subtitle</span><input type="text" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} /></label>
-                            <label className="pe-f"><span>Banner image (full width)</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }))}<p className="pe-hint">Wide landscape photo, about 1600 × 600. Keep the main subject on the right half.</p></label>
+                            <div className="pe-f"><span>Banner image (full width)</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }), 'hero')}<p className="pe-hint">Recommended size: {getSlotDims('hero').w} × {getSlotDims('hero').h} px. You can adjust/crop on upload.</p></div>
                             <label className="pe-f"><span>Button text</span><input type="text" value={blk.buttonText || ''} onChange={(e) => updateBlock(blk.id, { buttonText: e.target.value })} /></label>
                             <label className="pe-f"><span>Button link</span><input type="text" value={blk.link || ''} onChange={(e) => updateBlock(blk.id, { link: e.target.value })} /></label>
                           </>
@@ -483,7 +504,7 @@ export default function PageEditorModal({
                         {blk.type === 'text' && <label className="pe-f"><span>Text</span><textarea value={blk.text || ''} onChange={(e) => updateBlock(blk.id, { text: e.target.value })} /></label>}
                         {blk.type === 'image' && (
                           <>
-                            <label className="pe-f"><span>Image</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }))}</label>
+                            <div className="pe-f"><span>Image</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }))}</div>
                             <label className="pe-f"><span>Caption</span><input type="text" value={blk.caption || ''} onChange={(e) => updateBlock(blk.id, { caption: e.target.value })} /></label>
                           </>
                         )}
@@ -507,7 +528,7 @@ export default function PageEditorModal({
                                   </div>
                                   <label className="pe-f" style={{ marginTop: 0 }}><span>Title</span><input type="text" value={c.title} onChange={(e) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, title: e.target.value }; updateBlock(blk.id, { cards: n }); }} /></label>
                                   <label className="pe-f"><span>Text</span><textarea style={{ minHeight: 64 }} value={c.text} onChange={(e) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, text: e.target.value }; updateBlock(blk.id, { cards: n }); }} /></label>
-                                  <label className="pe-f"><span>Card image (optional)</span>{renderImageField(c.image, `${blk.id}-c-${ci}`, (u) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: u }; updateBlock(blk.id, { cards: n }); }, () => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: '' }; updateBlock(blk.id, { cards: n }); })}</label>
+                                  <div className="pe-f"><span>Card image (optional)</span>{renderImageField(c.image, `${blk.id}-c-${ci}`, (u) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: u }; updateBlock(blk.id, { cards: n }); }, () => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: '' }; updateBlock(blk.id, { cards: n }); }, 'card')}</div>
                                 </div>
                               ))}
                               <button type="button" className="pe-btn sm" style={{ justifySelf: 'start' }} onClick={() => updateBlock(blk.id, { cards: [...(blk.cards || []), { title: 'Card title', text: '', image: '' }] })}><Plus size={13} /> Add card</button>
@@ -532,6 +553,7 @@ export default function PageEditorModal({
                           <>
                             <label className="pe-f"><span>Title</span><input type="text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} /></label>
                             <label className="pe-f"><span>Subtitle</span><input type="text" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} /></label>
+                            <div className="pe-f"><span>Background image (optional)</span>{renderImageField(blk.image, `${blk.id}-quote`, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }), 'quote')}</div>
                           </>
                         )}
                         {blk.type === 'timeline' && (
@@ -636,7 +658,10 @@ export default function PageEditorModal({
             <pre className="pe-json">{JSON.stringify({ title: form.title, slug: form.slug, section: form.section, status: isPublished ? 'published' : 'draft', blocks }, null, 2)}</pre>
           ) : (
             <div className={`pe-frame ${view === 'mobile' ? 'mobile' : ''}`}>
-              <div className="pe-pv">
+              {(form.slug === 'about' || form.section === 'about') ? (
+                <AboutView blocks={blocks} title={form.title} metaDescription={form.meta_description} isPreview />
+              ) : (
+              <div className={`pe-pv${(form.section === 'academics' || form.slug === 'academics') ? ' is-acad-preview' : ''}`}>
                 <small style={{ color: 'var(--muted)', letterSpacing: '.14em', fontSize: 10 }}>OUR COLLEGE</small>
                 <div style={{ font: '500 22px Fraunces,Georgia,serif', color: 'var(--m)', margin: '2px 0 6px' }}>{form.title}</div>
                 {blocks.map((blk) => (
@@ -676,7 +701,10 @@ export default function PageEditorModal({
                       <div className="st">{(blk.stats || []).map((s, si) => <div key={si}><b>{s.value}</b><small>{s.label}</small></div>)}</div>
                     )}
                     {blk.type === 'quote' && (
-                      <blockquote>{blk.title}{blk.subtitle && <small>{blk.subtitle}</small>}</blockquote>
+                      <blockquote style={blk.image ? { backgroundImage: `linear-gradient(90deg, rgba(111,13,17,.88), rgba(111,13,17,.45)), url("${blk.image}")`, backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', borderLeft: 0 } : undefined}>
+                        {blk.title}
+                        {blk.subtitle && <small style={blk.image ? { color: '#f6dfe0' } : undefined}>{blk.subtitle}</small>}
+                      </blockquote>
                     )}
                     {blk.type === 'timeline' && (
                       <>
@@ -694,10 +722,26 @@ export default function PageEditorModal({
                   </div>
                 ))}
               </div>
+              )}
             </div>
           )}
         </aside>
       </div>
+      {cropJob && (
+        <ImageCropModal
+          file={cropJob.file}
+          defaultAspect={cropJob.aspect}
+          targetWidth={cropJob.w}
+          targetHeight={cropJob.h}
+          slotLabel={cropJob.label}
+          onCancel={() => setCropJob(null)}
+          onConfirm={(croppedFile) => {
+            const job = cropJob;
+            setCropJob(null);
+            uploadImg(croppedFile, job.keyId, job.onUrl);
+          }}
+        />
+      )}
     </div>
   );
 }

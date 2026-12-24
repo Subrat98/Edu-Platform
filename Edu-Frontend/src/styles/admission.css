@@ -35,9 +35,10 @@
 .is-adm-d .designed-card:first-of-type h4,.is-adm-d .designed-card:first-of-type p{color:#fff}
 
 /* quote: soft rose tile */
-.is-adm-d .designed-quote{display:flex;flex-direction:column;gap:10px;padding:56px clamp(28px,6vw,72px);border-radius:28px;background:var(--m-soft);color:var(--m);margin-top:8px}
+.is-adm-d .designed-quote{display:flex;flex-direction:column;gap:10px;padding:56px clamp(28px,6vw,72px);border-radius:28px;background-color:var(--m-soft);color:var(--m);margin-top:8px}
 .is-adm-d .designed-quote strong{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,58px);line-height:1.1;color:var(--m)}
 .is-adm-d .designed-quote small{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#5A0A0E}
+.is-adm-d .designed-quote[style*="url("] strong,.is-adm-d .designed-quote[style*="url("] small{color:#fff}
 
 /* lists: numbered tiles */
 .is-adm-d>.designed-list{grid-column:span 3;counter-reset:li;padding:32px;border-radius:24px;background:#fff;border:2px solid var(--m)}
