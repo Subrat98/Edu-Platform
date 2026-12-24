@@ -92,7 +92,6 @@
 @media(max-width:1100px){.nav-measure .nav-item>span{padding:0 6px;font-size:.74rem}}
 .designed-article{min-width:0;overflow-wrap:break-word}
 @media(max-width:700px){.designed-hero{min-height:200px;padding:22px 18px}.designed-list{padding:16px}.designed-quote{padding:16px}}
-@media(min-width:760px){.designed-article:not(.is-adm-d):not(.is-sports-b):not(.is-samarth) .designed-hero[style*="url("]{min-height:0;aspect-ratio:8/3;background-size:cover;background-position:center}}
 
 .brand-right-img{height:58px;width:auto;max-width:120px;object-fit:contain;flex-shrink:0}
 @media(max-width:700px){.brand-right-img{display:none}}

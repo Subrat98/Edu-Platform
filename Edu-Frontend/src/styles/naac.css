@@ -24,11 +24,8 @@
 .content-card.designed-article.is-naac .designed-hero p{margin:0;max-width:480px;font-size:18px;line-height:1.65;color:#F2C9CB !important}
 .content-card.designed-article.is-naac .designed-hero .btn,.content-card.designed-article.is-naac .designed-hero .btn-gold{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:999px;background:#fff;border:0;color:var(--m);font-weight:600;font-size:15px;text-decoration:none}
 .content-card.designed-article.is-naac .designed-hero .btn:hover,.content-card.designed-article.is-naac .designed-hero .btn-gold:hover{background:#FBF3F3;color:var(--m)}
-/* when a banner image is set: drop the seal, match 8:3 (1280x480) aspect ratio so nothing is cut off */
+/* when a banner image is set: drop the seal, keep the bar */
 .content-card.designed-article.is-naac .designed-hero[style*="url("]::before{display:none}
-@media (min-width:760px){
-  .content-card.designed-article.is-naac .designed-hero[style*="url("]{min-height:0;aspect-ratio:8/3;background-size:cover;background-position:center}
-}
 @media (max-width:760px){.content-card.designed-article.is-naac .designed-hero::before{opacity:.35;right:-60px}}
 
 /* intro */
