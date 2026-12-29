@@ -4,6 +4,7 @@ export interface PageCardItem {
   title: string;
   text: string;
   image?: string;
+  mobileImage?: string;
 }
 
 export interface PageStatItem {
@@ -24,6 +25,7 @@ export interface PageBlock {
   subtitle?: string;
   text?: string;
   image?: string;
+  mobileImage?: string;
   caption?: string;
   align?: 'full' | 'left' | 'right' | 'center';
   items?: string[];

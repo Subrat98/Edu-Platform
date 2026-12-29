@@ -151,7 +151,7 @@ body{top:0!important}
 .vm-card li{position:relative;padding-left:26px;line-height:1.55}
 .vm-card li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
 
-/* Separate menu bar from content below */
-.main-nav{margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+/* Separate menu bar from content below without leaving an empty gap above updates-bar */
+.main-nav{margin-bottom:0;box-shadow:0 3px 10px rgba(0,0,0,.08)}
 body{overflow-x:clip}
 .site-sticky-header{position:sticky;top:0;z-index:50}

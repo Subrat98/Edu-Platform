@@ -356,8 +356,12 @@ export default function PageEditorModal({
     }
   }
 
-  function getSlotDims(kind: 'hero' | 'card' | 'image' | 'quote'): { aspect: AspectPreset; w: number; h: number; label: string } {
+  function getSlotDims(kind: 'hero' | 'hero-mobile' | 'card' | 'card-mobile' | 'image' | 'image-mobile' | 'quote' | 'quote-mobile'): { aspect: AspectPreset; w: number; h: number; label: string } {
     const s = String(form.section || form.slug || '').toLowerCase();
+    if (kind === 'hero-mobile') return { aspect: 'slot', w: 720, h: 540, label: `${form.title || 'Page'} Mobile Banner` };
+    if (kind === 'quote-mobile') return { aspect: 'slot', w: 720, h: 400, label: 'Mobile Quote Background' };
+    if (kind === 'card-mobile') return { aspect: 'slot', w: 600, h: 450, label: 'Mobile Card Image' };
+    if (kind === 'image-mobile') return { aspect: 'slot', w: 720, h: 540, label: 'Mobile Content Image' };
     if (kind === 'hero') {
       if (s === 'home') return { aspect: 'slot', w: 800, h: 600, label: 'Home Hero' };
       if (s === 'admission') return { aspect: 'slot', w: 960, h: 480, label: 'Admission Hero' };
@@ -371,7 +375,7 @@ export default function PageEditorModal({
     return { aspect: 'slot', w: 1200, h: 675, label: 'Content Image' };
   }
 
-  function renderImageField(val: string | undefined, keyId: string, onUrl: (url: string) => void, onClear: () => void, kind: 'hero' | 'card' | 'image' | 'quote' = 'image') {
+  function renderImageField(val: string | undefined, keyId: string, onUrl: (url: string) => void, onClear: () => void, kind: 'hero' | 'hero-mobile' | 'card' | 'card-mobile' | 'image' | 'image-mobile' | 'quote' | 'quote-mobile' = 'image') {
     const dims = getSlotDims(kind);
     return (
       <div className="pe-imgf">
@@ -496,6 +500,7 @@ export default function PageEditorModal({
                             <label className="pe-f"><span>Title</span><input type="text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} /></label>
                             <label className="pe-f"><span>Subtitle</span><input type="text" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} /></label>
                             <div className="pe-f"><span>Banner image (full width)</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }), 'hero')}<p className="pe-hint">Recommended size: {getSlotDims('hero').w} × {getSlotDims('hero').h} px. You can adjust/crop on upload.</p></div>
+                            <div className="pe-f"><span>Mobile banner image (optional)</span>{renderImageField(blk.mobileImage, `${blk.id}-mob`, (u) => updateBlock(blk.id, { mobileImage: u }), () => updateBlock(blk.id, { mobileImage: '' }), 'hero-mobile')}<p className="pe-hint">Recommended size: {getSlotDims('hero-mobile').w} × {getSlotDims('hero-mobile').h} px. Shown on mobile screens (defaults to desktop image if empty).</p></div>
                             <label className="pe-f"><span>Button text</span><input type="text" value={blk.buttonText || ''} onChange={(e) => updateBlock(blk.id, { buttonText: e.target.value })} /></label>
                             <label className="pe-f"><span>Button link</span><input type="text" value={blk.link || ''} onChange={(e) => updateBlock(blk.id, { link: e.target.value })} /></label>
                           </>
@@ -505,6 +510,7 @@ export default function PageEditorModal({
                         {blk.type === 'image' && (
                           <>
                             <div className="pe-f"><span>Image</span>{renderImageField(blk.image, blk.id, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }))}</div>
+                            <div className="pe-f"><span>Mobile image (optional)</span>{renderImageField(blk.mobileImage, `${blk.id}-mob`, (u) => updateBlock(blk.id, { mobileImage: u }), () => updateBlock(blk.id, { mobileImage: '' }), 'image-mobile')}<p className="pe-hint">Recommended size: {getSlotDims('image-mobile').w} × {getSlotDims('image-mobile').h} px. Shown on mobile screens (defaults to desktop image if empty).</p></div>
                             <label className="pe-f"><span>Caption</span><input type="text" value={blk.caption || ''} onChange={(e) => updateBlock(blk.id, { caption: e.target.value })} /></label>
                           </>
                         )}
@@ -529,6 +535,7 @@ export default function PageEditorModal({
                                   <label className="pe-f" style={{ marginTop: 0 }}><span>Title</span><input type="text" value={c.title} onChange={(e) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, title: e.target.value }; updateBlock(blk.id, { cards: n }); }} /></label>
                                   <label className="pe-f"><span>Text</span><textarea style={{ minHeight: 64 }} value={c.text} onChange={(e) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, text: e.target.value }; updateBlock(blk.id, { cards: n }); }} /></label>
                                   <div className="pe-f"><span>Card image (optional)</span>{renderImageField(c.image, `${blk.id}-c-${ci}`, (u) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: u }; updateBlock(blk.id, { cards: n }); }, () => { const n = [...(blk.cards || [])]; n[ci] = { ...c, image: '' }; updateBlock(blk.id, { cards: n }); }, 'card')}</div>
+                                  <div className="pe-f"><span>Mobile card image (optional)</span>{renderImageField(c.mobileImage, `${blk.id}-c-${ci}-mob`, (u) => { const n = [...(blk.cards || [])]; n[ci] = { ...c, mobileImage: u }; updateBlock(blk.id, { cards: n }); }, () => { const n = [...(blk.cards || [])]; n[ci] = { ...c, mobileImage: '' }; updateBlock(blk.id, { cards: n }); }, 'card-mobile')}<p className="pe-hint">Recommended size: {getSlotDims('card-mobile').w} × {getSlotDims('card-mobile').h} px. Shown on mobile screens (defaults to desktop image if empty).</p></div>
                                 </div>
                               ))}
                               <button type="button" className="pe-btn sm" style={{ justifySelf: 'start' }} onClick={() => updateBlock(blk.id, { cards: [...(blk.cards || []), { title: 'Card title', text: '', image: '' }] })}><Plus size={13} /> Add card</button>
@@ -554,6 +561,7 @@ export default function PageEditorModal({
                             <label className="pe-f"><span>Title</span><input type="text" value={blk.title || ''} onChange={(e) => updateBlock(blk.id, { title: e.target.value })} /></label>
                             <label className="pe-f"><span>Subtitle</span><input type="text" value={blk.subtitle || ''} onChange={(e) => updateBlock(blk.id, { subtitle: e.target.value })} /></label>
                             <div className="pe-f"><span>Background image (optional)</span>{renderImageField(blk.image, `${blk.id}-quote`, (u) => updateBlock(blk.id, { image: u }), () => updateBlock(blk.id, { image: '' }), 'quote')}</div>
+                            <div className="pe-f"><span>Mobile background image (optional)</span>{renderImageField(blk.mobileImage, `${blk.id}-quote-mob`, (u) => updateBlock(blk.id, { mobileImage: u }), () => updateBlock(blk.id, { mobileImage: '' }), 'quote-mobile')}<p className="pe-hint">Recommended size: {getSlotDims('quote-mobile').w} × {getSlotDims('quote-mobile').h} px. Shown on mobile screens (defaults to desktop image if empty).</p></div>
                           </>
                         )}
                         {blk.type === 'timeline' && (
@@ -659,15 +667,17 @@ export default function PageEditorModal({
           ) : (
             <div className={`pe-frame ${view === 'mobile' ? 'mobile' : ''}`}>
               {(form.slug === 'about' || form.section === 'about') ? (
-                <AboutView blocks={blocks} title={form.title} metaDescription={form.meta_description} isPreview />
+                <AboutView blocks={blocks} title={form.title} metaDescription={form.meta_description} isPreview isMobilePreview={view === 'mobile'} />
               ) : (
               <div className={`pe-pv${(form.section === 'academics' || form.slug === 'academics') ? ' is-acad-preview' : ''}`}>
                 <small style={{ color: 'var(--muted)', letterSpacing: '.14em', fontSize: 10 }}>OUR COLLEGE</small>
                 <div style={{ font: '500 22px Fraunces,Georgia,serif', color: 'var(--m)', margin: '2px 0 6px' }}>{form.title}</div>
-                {blocks.map((blk) => (
+                {blocks.map((blk) => {
+                  const activeImg = view === 'mobile' ? (blk.mobileImage || blk.image) : blk.image;
+                  return (
                   <div key={blk.id}>
                     {blk.type === 'hero' && (
-                      <div className={`hero ${blk.image ? 'img' : ''}`} style={blk.image ? { backgroundImage: `url("${blk.image}")` } : undefined}>
+                      <div className={`hero ${activeImg ? 'img' : ''}`} style={activeImg ? { backgroundImage: `url("${activeImg}")` } : undefined}>
                         <h2 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h2>
                         {blk.subtitle !== undefined && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { subtitle: e.currentTarget.textContent || '' })}>{blk.subtitle}</p>}
                         {blk.buttonText && <span className="b" contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { buttonText: e.currentTarget.textContent || '' })}>{blk.buttonText}</span>}
@@ -676,7 +686,7 @@ export default function PageEditorModal({
                     {blk.type === 'heading' && <h3 contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { title: e.currentTarget.textContent || '' })}>{blk.title}</h3>}
                     {blk.type === 'text' && <p contentEditable suppressContentEditableWarning onBlur={(e) => updateBlock(blk.id, { text: e.currentTarget.textContent || '' })}>{blk.text}</p>}
                     {blk.type === 'image' && (
-                      <div className="ims">{blk.image ? <img src={blk.image} alt="" /> : <div className="ph" />}<small>{blk.caption}</small></div>
+                      <div className="ims">{activeImg ? <img src={activeImg} alt="" /> : <div className="ph" />}<small>{blk.caption}</small></div>
                     )}
                     {blk.type === 'list' && (
                       <>
@@ -688,12 +698,15 @@ export default function PageEditorModal({
                       <>
                         {blk.title && <h3>{blk.title}</h3>}
                         <div className="grid">
-                          {(blk.cards || []).map((c, ci) => (
-                            <div className="c" key={ci}>
-                              {c.image && <img src={c.image} alt="" />}
-                              <div className="t"><b>{c.title}</b><span>{c.text}</span></div>
-                            </div>
-                          ))}
+                          {(blk.cards || []).map((c, ci) => {
+                            const cImg = view === 'mobile' ? (c.mobileImage || c.image) : c.image;
+                            return (
+                              <div className="c" key={ci}>
+                                {cImg && <img src={cImg} alt="" />}
+                                <div className="t"><b>{c.title}</b><span>{c.text}</span></div>
+                              </div>
+                            );
+                          })}
                         </div>
                       </>
                     )}
@@ -701,9 +714,9 @@ export default function PageEditorModal({
                       <div className="st">{(blk.stats || []).map((s, si) => <div key={si}><b>{s.value}</b><small>{s.label}</small></div>)}</div>
                     )}
                     {blk.type === 'quote' && (
-                      <blockquote style={blk.image ? { backgroundImage: `linear-gradient(90deg, rgba(111,13,17,.88), rgba(111,13,17,.45)), url("${blk.image}")`, backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', borderLeft: 0 } : undefined}>
+                      <blockquote style={activeImg ? { backgroundImage: `linear-gradient(90deg, rgba(111,13,17,.88), rgba(111,13,17,.45)), url("${activeImg}")`, backgroundSize: 'cover', backgroundPosition: 'center', color: '#fff', borderLeft: 0 } : undefined}>
                         {blk.title}
-                        {blk.subtitle && <small style={blk.image ? { color: '#f6dfe0' } : undefined}>{blk.subtitle}</small>}
+                        {blk.subtitle && <small style={activeImg ? { color: '#f6dfe0' } : undefined}>{blk.subtitle}</small>}
                       </blockquote>
                     )}
                     {blk.type === 'timeline' && (
@@ -720,7 +733,8 @@ export default function PageEditorModal({
                       </>
                     )}
                   </div>
-                ))}
+                );
+                })}
               </div>
               )}
             </div>

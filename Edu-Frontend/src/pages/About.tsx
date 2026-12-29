@@ -6,6 +6,16 @@ import { getActiveTenantSlug } from '../utils/tenant';
 import '../styles/about.css';
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
+function useIsMobile() {
+  const [m, setM] = useState(() => (typeof window !== 'undefined' ? window.matchMedia('(max-width: 760px)').matches : false));
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 760px)');
+    const fn = () => setM(mq.matches);
+    mq.addEventListener('change', fn);
+    return () => mq.removeEventListener('change', fn);
+  }, []);
+  return m;
+}
 
 const PROMISES = [
   {
@@ -121,13 +131,18 @@ export function AboutView({
   title,
   metaDescription,
   isPreview = false,
+  isMobilePreview = false,
 }: {
   blocks: any[];
   title?: string;
   metaDescription?: string;
   isPreview?: boolean;
+  isMobilePreview?: boolean;
 }) {
+  const isViewportMobile = useIsMobile();
+  const useMob = isPreview ? isMobilePreview : isViewportMobile;
   const heroBlk = blocks.find((b) => b.id === 'ab-hero') || blocks.find((b) => b.type === 'hero');
+  const heroBg = useMob ? (heroBlk?.mobileImage || heroBlk?.image) : heroBlk?.image;
   const promisesBlk = blocks.find((b) => b.id === 'ab-promises');
   const statsBlk = blocks.find((b) => b.id === 'ab-stats') || blocks.find((b) => b.type === 'stats');
   const mvBlk = blocks.find((b) => b.id === 'ab-mv');
@@ -169,9 +184,9 @@ export function AboutView({
       <section
         className="ab-hero"
         style={
-          heroBlk?.image
+          heroBg
             ? {
-                backgroundImage: `linear-gradient(90deg, rgba(140, 17, 22, 0.90) 0%, rgba(140, 17, 22, 0.68) 100%), url("${heroBlk.image}")`,
+                backgroundImage: `linear-gradient(90deg, rgba(140, 17, 22, 0.90) 0%, rgba(140, 17, 22, 0.68) 100%), url("${heroBg}")`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }
@@ -287,7 +302,7 @@ export function AboutView({
             <div key={blk.id} style={{ marginBottom: 24 }}>
               {blk.type === 'heading' && <h2 style={{ fontFamily: 'var(--serif)', color: 'var(--m)', marginBottom: 8 }}>{blk.title}</h2>}
               {blk.type === 'text' && <p style={{ margin: 0, lineHeight: 1.75 }}>{blk.text}</p>}
-              {blk.type === 'image' && blk.image && <figure style={{ margin: 0 }}><img src={blk.image} alt={blk.caption || ''} style={{ maxWidth: '100%', borderRadius: 12 }} />{blk.caption && <figcaption style={{ fontSize: 13, color: 'var(--mu)', marginTop: 6 }}>{blk.caption}</figcaption>}</figure>}
+              {blk.type === 'image' && (useMob ? (blk.mobileImage || blk.image) : blk.image) && <figure style={{ margin: 0 }}><img src={useMob ? (blk.mobileImage || blk.image) : blk.image} alt={blk.caption || ''} style={{ maxWidth: '100%', borderRadius: 12 }} />{blk.caption && <figcaption style={{ fontSize: 13, color: 'var(--mu)', marginTop: 6 }}>{blk.caption}</figcaption>}</figure>}
               {blk.type === 'list' && (
                 <div>
                   {blk.title && <h3 style={{ fontFamily: 'var(--serif)', color: 'var(--m)' }}>{blk.title}</h3>}
