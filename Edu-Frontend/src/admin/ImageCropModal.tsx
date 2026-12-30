@@ -59,8 +59,8 @@ export default function ImageCropModal({
   const activePreset = presets.find((p) => p.id === aspect) || presets[0];
   const targetRatio = activePreset.ratio ?? natural.w / Math.max(1, natural.h);
 
-  const stageW = 680;
-  const stageH = 330;
+  const stageW = 640;
+  const stageH = 320;
   let frameW = stageW;
   let frameH = stageW / targetRatio;
   if (frameH > stageH) {
@@ -72,19 +72,29 @@ export default function ImageCropModal({
   const coverScale = imgRatio > targetRatio ? frameH / natural.h : frameW / natural.w;
   const dispW = natural.w * coverScale * zoom;
   const dispH = natural.h * coverScale * zoom;
-
   const clampOffset = (nx: number, ny: number, z = zoom) => {
     const dw = natural.w * coverScale * z;
     const dh = natural.h * coverScale * z;
-    const maxX = Math.max(0, Math.abs(dw - frameW) / 2);
-    const maxY = Math.max(0, Math.abs(dh - frameH) / 2);
+    const keepVisible = 40;
+    const mx = Math.max(0, (frameW + dw) / 2 - keepVisible);
+    const my = Math.max(0, (frameH + dh) / 2 - keepVisible);
     return {
-      x: Math.max(-maxX, Math.min(maxX, nx)),
-      y: Math.max(-maxY, Math.min(maxY, ny)),
+      x: Math.max(-mx, Math.min(mx, nx)),
+      y: Math.max(-my, Math.min(my, ny)),
     };
   };
 
+  function alignHorizontal(mode: 'left' | 'center' | 'right') {
+    if (mode === 'center') {
+      setOffset((o) => ({ ...o, x: 0 }));
+      return;
+    }
+    const edge = (dispW - frameW) / 2;
+    setOffset((o) => clampOffset(mode === 'left' ? edge : -edge, o.y));
+  }
+
   function handlePointerDown(e: React.PointerEvent) {
+    e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     dragRef.current = { x: e.clientX, y: e.clientY, ox: offset.x, oy: offset.y };
   }
@@ -163,7 +173,7 @@ export default function ImageCropModal({
             <h3>Adjust &amp; Crop Image</h3>
             <small>
               {hasSlot ? `Exact size for ${slotLabel || 'this banner'}: ${targetWidth} × ${targetHeight} px. ` : ''}
-              Drag to choose which portion of the image to show, or zoom to resize.
+              Drag the image freely in any direction to position the part you want inside the safe area, or zoom to resize.
             </small>
           </div>
           <button type="button" className="ic-close" onClick={onCancel} aria-label="Close">
@@ -206,11 +216,13 @@ export default function ImageCropModal({
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
+              onLostPointerCapture={handlePointerUp}
             >
               {srcUrl && (
                 <img
                   src={srcUrl}
                   alt="Crop preview"
+                  draggable={false}
                   onLoad={(e) => {
                     const im = e.currentTarget;
                     setNatural({ w: im.naturalWidth || 1, h: im.naturalHeight || 1 });
@@ -244,16 +256,42 @@ export default function ImageCropModal({
               />
               <span>{zoom.toFixed(1)}×</span>
             </label>
-            <button
-              type="button"
-              className="ic-btn"
-              onClick={() => {
-                setZoom(1);
-                setOffset({ x: 0, y: 0 });
-              }}
-            >
-              Reset
-            </button>
+            <div className="ic-align-group">
+              <button
+                type="button"
+                className="ic-btn ic-btn-sm"
+                onClick={() => alignHorizontal('left')}
+                title="Align left edge of the image"
+              >
+                Left
+              </button>
+              <button
+                type="button"
+                className="ic-btn ic-btn-sm"
+                onClick={() => alignHorizontal('center')}
+                title="Center horizontally"
+              >
+                Center
+              </button>
+              <button
+                type="button"
+                className="ic-btn ic-btn-sm"
+                onClick={() => alignHorizontal('right')}
+                title="Align right edge of the image"
+              >
+                Right
+              </button>
+              <button
+                type="button"
+                className="ic-btn ic-btn-sm"
+                onClick={() => {
+                  setZoom(1);
+                  setOffset({ x: 0, y: 0 });
+                }}
+              >
+                Reset
+              </button>
+            </div>
           </div>
         </div>
 

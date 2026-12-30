@@ -100,12 +100,14 @@
 
 .ic-frame {
   position: relative;
+  box-sizing: content-box;
   overflow: hidden;
   border: 2px solid #fff;
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
   cursor: grab;
-  max-width: 92%;
-  max-height: 92%;
+  touch-action: none;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .ic-frame:active {
@@ -145,10 +147,11 @@
 }
 
 .ic-controls {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+  justify-content: space-between;
 }
 
 .ic-zoom {
@@ -158,6 +161,31 @@
   font-size: 13px;
   font-weight: 600;
   color: #6F0D11;
+  flex: 1;
+  min-width: 190px;
+}
+
+.ic-align-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ic-btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.ic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ic-hint {
+  color: #7d5254;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .ic-zoom input[type="range"] {
